@@ -1,0 +1,62 @@
+{
+  "evidence_by_domain": {
+    "cardiovascular": {},
+    "diabetes": {},
+    "hypertension": {},
+    "respiratory": {},
+    "infectious_disease": {
+      "verified": 8
+    },
+    "gastrointestinal": {},
+    "neurological": {},
+    "dermatology": {},
+    "musculoskeletal": {},
+    "mental_health_education": {
+      "verified": 2
+    },
+    "kidney": {},
+    "liver": {},
+    "cancer_education": {},
+    "womens_health": {},
+    "pregnancy": {},
+    "child_health": {},
+    "geriatric": {},
+    "nutritional_deficiency": {},
+    "allergy": {},
+    "eye": {},
+    "ent": {},
+    "preventive_health": {},
+    "seasonal_disease": {},
+    "general_medicine_info": {},
+    "medication_safety": {},
+    "health_reports_terminology": {}
+  },
+  "evidence_in_non_taxonomy_specialties": {},
+  "domains_with_zero_coverage": [
+    "cardiovascular",
+    "diabetes",
+    "hypertension",
+    "respiratory",
+    "gastrointestinal",
+    "neurological",
+    "dermatology",
+    "musculoskeletal",
+    "kidney",
+    "liver",
+    "cancer_education",
+    "womens_health",
+    "pregnancy",
+    "child_health",
+    "geriatric",
+    "nutritional_deficiency",
+    "allergy",
+    "eye",
+    "ent",
+    "preventive_health",
+    "seasonal_disease",
+    "general_medicine_info",
+    "medication_safety",
+    "health_reports_terminology"
+  ],
+  "note": "Counts evidence records, not clinical completeness. Specialty labels are free text and mapped by exact match only."
+}

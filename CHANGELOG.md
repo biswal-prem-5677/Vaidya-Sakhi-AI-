@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0] - 2026-12-21
+### Added
+- India-specific sources: Tele-MANAS (verified), MHA ERSS/112 (partial), NCVBDC dengue 2023 (partial). Two Tele-MANAS evidence records. Verification notes documenting a long-number conflict and unverified 108 status. Coverage tool and matrix.
+### Changed
+- Safety policy emergency-number guidance: lead with 112, do not present 108 as universal, Tele-MANAS is counselling not emergency, use 14416 only.
+- Status unchanged: NOT_READY.
+
 ## [0.2.0] - 2026-12-21
 ### Added
 - Evidence schema, first verified source (WHO dengue fact sheet) and 8 pending-review evidence records, six versioned prompts, review and QA workflows, safety evaluation framework, splitting, data dictionary, limitations, dataset card, tools (manifest, split, dedupe, release gate), CI hardening.
