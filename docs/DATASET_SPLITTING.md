@@ -1,0 +1,3 @@
+# Dataset splitting
+
+70/15/15 train/validation/test by connected group, not by record. Records sharing a `scenario_family_id` or any `evidence.source_ids` value are merged (union-find) so paraphrases, translations and same-source cases never cross splits. `adversarial_unsafe` always goes to `adversarial_eval`. Deterministic salt; `tools/split_dataset.py` emits `leakage_report.json` and exits nonzero on leakage. Splits are provenance-preserving. A record in `train` still needs `approved_for_training` to be used for training. Note: with few source documents, grouping by source can skew proportions; report this honestly.

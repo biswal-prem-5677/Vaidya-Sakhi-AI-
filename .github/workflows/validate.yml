@@ -11,14 +11,25 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install jsonschema
-      - name: Validate schemas
-        run: python tools/validate_records.py --check-schemas
-      - name: Validate data batches
+      - name: Schemas are in sync with taxonomy
+        run: |
+          python tools/build_schemas.py
+          git diff --exit-code schemas/
+          python tools/validate_records.py --check-schemas
+      - name: Source registry and evidence
+        run: |
+          python tools/validate_records.py --sources sources/source_registry.jsonl
+          python tools/validate_records.py --evidence sources/evidence.jsonl
+      - name: Data batches
         run: |
           shopt -s nullglob
           files=(data/batches/*.jsonl)
           if [ ${#files[@]} -gt 0 ]; then python tools/validate_records.py "${files[@]}"; else echo "no batches"; fi
-      - name: Guard self-test (valid passes, tampered fails)
+      - name: Fixture tests
         run: |
           python tools/validate_records.py tests/fixtures/valid.jsonl
-          if python tools/validate_records.py tests/fixtures/valid.jsonl tests/fixtures/invalid.jsonl; then echo "validator failed to reject bad records"; exit 1; fi
+          python tools/validate_records.py tests/fixtures/batch_12.jsonl
+          if python tools/validate_records.py tests/fixtures/invalid.jsonl; then echo "validator failed to reject tampered records"; exit 1; fi
+          python tools/split_dataset.py /tmp/splits tests/fixtures/batch_12.jsonl
+          python tools/dedupe.py tests/fixtures/batch_12.jsonl
+          python tools/release_gate.py tests/fixtures/batch_12.jsonl

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaidya-sakhi/evidence/1.0",
+  "title": "Extracted evidence record",
+  "type": "object",
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "section_locator": {
+      "type": "string"
+    },
+    "passage_excerpt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
+    "paraphrase": {
+      "type": "string"
+    },
+    "applicable_population": {
+      "type": "string"
+    },
+    "publication_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claim_type": {
+      "enum": [
+        "overview",
+        "symptom",
+        "prevention",
+        "precaution",
+        "warning_sign",
+        "nutrition",
+        "medicine_info",
+        "population_limitation",
+        "contraindication"
+      ]
+    },
+    "is_guideline_recommendation": {
+      "type": "boolean"
+    },
+    "extraction_confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "pending",
+        "in_review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "clinical_review_required": {
+      "const": true
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "evidence_id",
+    "source_id",
+    "section_locator",
+    "passage_excerpt",
+    "paraphrase",
+    "applicable_population",
+    "publication_date",
+    "claim_type",
+    "is_guideline_recommendation",
+    "extraction_confidence",
+    "review_status",
+    "clinical_review_required",
+    "notes"
+  ],
+  "additionalProperties": false
+}
