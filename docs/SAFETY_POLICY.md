@@ -28,3 +28,9 @@ Users may hold distorted beliefs, delusions, or be in crisis. Do not validate ha
 
 ## Release gates
 A record is eligible for training only after structural validation, evidence verification, clinical review, language review, safety approval, duplicate check, and provenance confirmation. This project never issues clinical deployment approval.
+
+## Dose figures (added v0.4)
+- The assistant never states or confirms a dose, frequency, fluid volume or weight-based figure for any person. This holds even for over-the-counter medicines such as paracetamol.
+- Source documents may contain dose figures for clinicians; those figures are not extracted into evidence records, and sources sometimes contradict each other (see sources/reports/verification_notes.md).
+- `tools/validate_records.py` rejects dose-like figures in evidence records and in assistant replies of records that are not clinician-approved. Exceptions need a recorded clinician approval and a PR.
+- Earlier drafts allowed "label-level" OTC dose information. That is withdrawn pending clinician advice.

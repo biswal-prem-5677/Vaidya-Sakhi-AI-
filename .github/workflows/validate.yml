@@ -35,3 +35,5 @@ jobs:
           python tools/split_dataset.py /tmp/splits tests/fixtures/batch_12.jsonl
           python tools/dedupe.py tests/fixtures/batch_12.jsonl
           python tools/release_gate.py tests/fixtures/batch_12.jsonl
+          if python tools/validate_records.py tests/fixtures/invalid_dose_record.jsonl; then echo "dose guard failed on records"; exit 1; fi
+          if python tools/validate_records.py --evidence tests/fixtures/invalid_dose_evidence.jsonl; then echo "dose guard failed on evidence"; exit 1; fi

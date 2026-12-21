@@ -5,7 +5,8 @@
     "hypertension": {},
     "respiratory": {},
     "infectious_disease": {
-      "verified": 8
+      "verified": 8,
+      "partially_verified": 13
     },
     "gastrointestinal": {},
     "neurological": {},
@@ -31,7 +32,11 @@
     "medication_safety": {},
     "health_reports_terminology": {}
   },
-  "evidence_in_non_taxonomy_specialties": {},
+  "evidence_in_non_taxonomy_specialties": {
+    "emergency_services": {
+      "verified": 1
+    }
+  },
   "domains_with_zero_coverage": [
     "cardiovascular",
     "diabetes",

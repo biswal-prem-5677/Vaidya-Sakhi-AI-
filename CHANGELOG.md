@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0] - 2026-12-21
+### Added
+- 13 evidence records from the NCVBDC dengue clinical guideline 2023 (mirror copy) and 1 from the MHA ERSS 112 page; MHA ERSS page now verified.
+- Validator dose guard for evidence and unreviewed assistant replies, with failing fixtures.
+- docs/PILOT_DENGUE_SPEC.md (pilot batch design, generation blocked until clinician approval).
+### Changed
+- Safety policy: dose figures are never stated; earlier label-level OTC dose allowance withdrawn.
+- Status unchanged: NOT_READY.
+
 ## [0.3.0] - 2026-12-21
 ### Added
 - India-specific sources: Tele-MANAS (verified), MHA ERSS/112 (partial), NCVBDC dengue 2023 (partial). Two Tele-MANAS evidence records. Verification notes documenting a long-number conflict and unverified 108 status. Coverage tool and matrix.

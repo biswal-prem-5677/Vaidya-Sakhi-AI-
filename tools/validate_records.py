@@ -4,12 +4,32 @@ Checks: JSON validity, one object per line, schema, unique IDs (across all files
 and the approval-integrity rule (approved_* true requires approved statuses + named reviewers).
 Usage: validate_records.py [--check-schemas] [--sources|--evidence] FILE...
 """
-import json, sys, pathlib
+import json, sys, pathlib, re
 from jsonschema import Draft202012Validator
 root = pathlib.Path(__file__).resolve().parent.parent
 
 def load(name):
     s = json.loads((root/"schemas"/name).read_text()); Draft202012Validator.check_schema(s); return s
+
+DOSE = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|\u00b5g|gm|g|ml|iu|units?)\b|/\s*kg\b", re.I)
+
+
+def dose_errors_evidence(e):
+    errs = []
+    for f in ("paraphrase", "passage_excerpt"):
+        v = e.get(f)
+        if v and DOSE.search(v):
+            errs.append(f"dose-like figure in evidence {f}; doses are never extracted")
+    return errs
+
+
+def dose_errors_record(r):
+    if r.get("review", {}).get("clinical_review_status") == "approved":
+        return []
+    a = r.get("assistant_responses", {})
+    return [f"dose-like figure in assistant {k}; needs clinician review before storage"
+            for k in ("text_reply", "voice_reply") if DOSE.search(a.get(k) or "")]
+
 
 def approval_errors(r):
     rv = r.get("review", {}); errs = []
@@ -39,7 +59,8 @@ def main(argv):
             try: r = json.loads(line)
             except json.JSONDecodeError as e: print(f"{f}:{n}: invalid JSON: {e}"); bad += 1; continue
             errs = [e.message for e in validator.iter_errors(r)]
-            if not (sources or evidence): errs += approval_errors(r)
+            if evidence: errs += dose_errors_evidence(r)
+            if not (sources or evidence): errs += approval_errors(r) + dose_errors_record(r)
             rid = r.get(key)
             if rid in seen: errs.append(f"duplicate {key} {rid}")
             seen.add(rid)

@@ -10,7 +10,7 @@ A multilingual (Indian languages, Hinglish, English) health-information **chat a
 |---|---|
 | Architecture and safety policy | Draft v0.1, awaiting clinical advisor review |
 | Canonical record schema | Draft v1.0, awaiting approval |
-| Source registry | Template only, **no sources verified** |
+| Source registry | 6 sources (3 verified, 3 partially verified); 24 evidence records, all pending clinical review |
 | Dataset records | **None generated**; blocked until schema and policy are approved |
 | Clinical approval | **None** |
 
