@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaidya-sakhi/source_registry/1.0",
+  "title": "Source registry entry",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "organization": {
+      "type": "string"
+    },
+    "document_title": {
+      "type": "string"
+    },
+    "document_type": {
+      "enum": [
+        "guideline",
+        "patient_education",
+        "research",
+        "drug_label",
+        "public_health"
+      ]
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "publication_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_updated": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "access_date": {
+      "type": "string"
+    },
+    "license_or_usage_terms": {
+      "type": "string"
+    },
+    "geographic_applicability": {
+      "type": "string"
+    },
+    "population": {
+      "type": "string"
+    },
+    "specialty": {
+      "type": "string"
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "partially_verified",
+        "unavailable"
+      ]
+    },
+    "clinical_review_required": {
+      "const": true
+    }
+  },
+  "required": [
+    "source_id",
+    "organization",
+    "document_title",
+    "document_type",
+    "source_url",
+    "publication_date",
+    "last_updated",
+    "access_date",
+    "license_or_usage_terms",
+    "geographic_applicability",
+    "population",
+    "specialty",
+    "verification_status",
+    "clinical_review_required"
+  ],
+  "additionalProperties": false
+}

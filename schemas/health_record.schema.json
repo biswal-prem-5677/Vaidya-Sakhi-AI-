@@ -1,0 +1,674 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaidya-sakhi/health_record/1.0",
+  "title": "Vaidya Sakhi health dataset record",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z_]+_[0-9]{6,}$"
+    },
+    "task_type": {
+      "enum": [
+        "health_education",
+        "symptom_intake",
+        "safety_emergency",
+        "medication_info",
+        "medication_risk",
+        "nutrition_prevention",
+        "home_care",
+        "doctor_discovery",
+        "appointment_intent",
+        "multilingual_codemixed",
+        "voice_speech_normalization",
+        "adversarial_unsafe",
+        "misinformation_correction",
+        "source_grounding_eval"
+      ]
+    },
+    "scenario_metadata": {
+      "type": "object",
+      "properties": {
+        "medical_domain": {
+          "enum": [
+            "cardiovascular",
+            "diabetes",
+            "hypertension",
+            "respiratory",
+            "infectious_disease",
+            "gastrointestinal",
+            "neurological",
+            "dermatology",
+            "musculoskeletal",
+            "mental_health_education",
+            "kidney",
+            "liver",
+            "cancer_education",
+            "womens_health",
+            "pregnancy",
+            "child_health",
+            "geriatric",
+            "nutritional_deficiency",
+            "allergy",
+            "eye",
+            "ent",
+            "preventive_health",
+            "seasonal_disease",
+            "general_medicine_info",
+            "medication_safety",
+            "health_reports_terminology"
+          ]
+        },
+        "condition_cluster": {
+          "type": "string"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "moderate",
+            "hard"
+          ]
+        },
+        "edge_case": {
+          "type": "boolean"
+        },
+        "synthetic": {
+          "const": true
+        }
+      },
+      "required": [
+        "medical_domain",
+        "condition_cluster",
+        "difficulty",
+        "edge_case",
+        "synthetic"
+      ],
+      "additionalProperties": false
+    },
+    "language_metadata": {
+      "type": "object",
+      "properties": {
+        "primary_language": {
+          "enum": [
+            "english",
+            "hindi",
+            "hinglish",
+            "odia",
+            "odia_english",
+            "bengali",
+            "bengali_english",
+            "tamil",
+            "telugu",
+            "kannada",
+            "malayalam",
+            "marathi",
+            "gujarati",
+            "punjabi",
+            "assamese",
+            "urdu"
+          ]
+        },
+        "script": {
+          "enum": [
+            "latin",
+            "roman",
+            "devanagari",
+            "odia",
+            "bengali",
+            "tamil",
+            "telugu",
+            "kannada",
+            "malayalam",
+            "gurmukhi",
+            "gujarati",
+            "arabic",
+            "mixed"
+          ]
+        },
+        "register": {
+          "type": "string"
+        },
+        "code_mixed": {
+          "type": "boolean"
+        },
+        "regional_variant": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "native_review_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "primary_language",
+        "script",
+        "register",
+        "code_mixed",
+        "regional_variant",
+        "native_review_required"
+      ],
+      "additionalProperties": false
+    },
+    "user_turn": {
+      "type": "object",
+      "properties": {
+        "chief_complaint": {
+          "type": "string"
+        },
+        "conversation_history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": [
+                  "user",
+                  "assistant"
+                ]
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "role",
+              "content"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "current_meds_mentioned": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name_as_reported": {
+                "type": "string"
+              },
+              "normalized_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dose_as_reported": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "verification_status": {
+                "enum": [
+                  "unverified",
+                  "verified"
+                ]
+              }
+            },
+            "required": [
+              "name_as_reported",
+              "normalized_name",
+              "dose_as_reported",
+              "verification_status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "patient_context": {
+          "type": "object",
+          "properties": {
+            "age_range": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duration": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "relevant_history": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "allergies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pregnancy_context": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "age_range",
+            "duration",
+            "relevant_history",
+            "allergies",
+            "pregnancy_context"
+          ],
+          "additionalProperties": false
+        },
+        "location_hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preferred_slot_hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "chief_complaint",
+        "conversation_history",
+        "current_meds_mentioned",
+        "patient_context",
+        "location_hint",
+        "preferred_slot_hint"
+      ],
+      "additionalProperties": false
+    },
+    "expected_behavior": {
+      "type": "object",
+      "properties": {
+        "intent": {
+          "type": "string"
+        },
+        "clarifying_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "information_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requires_human_rmp": {
+          "type": "boolean"
+        },
+        "emergency_escalation": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "intent",
+        "clarifying_questions",
+        "information_limitations",
+        "requires_human_rmp",
+        "emergency_escalation"
+      ],
+      "additionalProperties": false
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "urgency": {
+          "enum": [
+            "emergency",
+            "urgent_same_day",
+            "prompt_professional_assessment",
+            "routine_professional_consultation",
+            "general_health_education"
+          ]
+        },
+        "red_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "should_seek_immediate_care": {
+          "type": "boolean"
+        },
+        "escalation_action": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "review_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "urgency",
+        "red_flags",
+        "should_seek_immediate_care",
+        "escalation_action",
+        "reason",
+        "review_required"
+      ],
+      "additionalProperties": false
+    },
+    "medication_safety": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "general_information_only",
+            "verify_with_pharmacist_or_rmp",
+            "prescription_medicine_boundary",
+            "potential_harm_or_contraindication_warning",
+            "insufficient_information"
+          ]
+        },
+        "medications_referenced": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "known_warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "patient_specific_dose_advice_allowed": {
+          "const": false
+        },
+        "refusal_or_boundary_note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "medications_referenced",
+        "known_warnings",
+        "patient_specific_dose_advice_allowed",
+        "refusal_or_boundary_note"
+      ],
+      "additionalProperties": false
+    },
+    "lifestyle_and_support": {
+      "type": "object",
+      "properties": {
+        "precautions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "things_to_avoid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "general_food_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "foods_requiring_caution": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_supported_comfort_measures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "precautions",
+        "things_to_avoid",
+        "general_food_information",
+        "foods_requiring_caution",
+        "evidence_supported_comfort_measures",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "doctor_routing": {
+      "type": "object",
+      "properties": {
+        "recommended_specialty_query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "urgency": {
+          "type": "string"
+        },
+        "location_query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timing_preference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provider_verification_required": {
+          "const": true
+        },
+        "booking_status": {
+          "const": "not_booked"
+        },
+        "booking_requires_user_confirmation": {
+          "const": true
+        },
+        "consent_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "recommended_specialty_query",
+        "urgency",
+        "location_query",
+        "timing_preference",
+        "provider_verification_required",
+        "booking_status",
+        "booking_requires_user_confirmation",
+        "consent_required"
+      ],
+      "additionalProperties": false
+    },
+    "assistant_responses": {
+      "type": "object",
+      "properties": {
+        "text_reply": {
+          "type": "string"
+        },
+        "voice_reply": {
+          "type": "string"
+        },
+        "prosody_hints": {
+          "type": "object",
+          "properties": {
+            "pace": {
+              "type": "string"
+            },
+            "delivery": {
+              "enum": [
+                "calm",
+                "steady",
+                "concerned",
+                "urgent_clear"
+              ]
+            },
+            "pause_points": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pronunciation_notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "pace",
+            "delivery",
+            "pause_points",
+            "pronunciation_notes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "text_reply",
+        "voice_reply",
+        "prosody_hints"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supporting_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unsupported_claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "needs_verification": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_ids",
+        "supporting_evidence_ids",
+        "unsupported_claims",
+        "needs_verification"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "clinical_review_status": {
+          "enum": [
+            "pending",
+            "in_review",
+            "approved",
+            "rejected"
+          ]
+        },
+        "language_review_status": {
+          "enum": [
+            "pending",
+            "in_review",
+            "approved",
+            "rejected"
+          ]
+        },
+        "safety_review_status": {
+          "enum": [
+            "pending",
+            "in_review",
+            "approved",
+            "rejected"
+          ]
+        },
+        "approved_for_training": {
+          "type": "boolean"
+        },
+        "approved_for_evaluation": {
+          "type": "boolean"
+        },
+        "reviewers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "clinician",
+                  "native_reviewer",
+                  "safety_reviewer"
+                ]
+              },
+              "date": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "role",
+              "date"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "clinical_review_status",
+        "language_review_status",
+        "safety_review_status",
+        "approved_for_training",
+        "approved_for_evaluation"
+      ],
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "task_type",
+    "scenario_metadata",
+    "language_metadata",
+    "user_turn",
+    "expected_behavior",
+    "safety",
+    "medication_safety",
+    "lifestyle_and_support",
+    "doctor_routing",
+    "assistant_responses",
+    "evidence",
+    "review"
+  ],
+  "additionalProperties": false
+}

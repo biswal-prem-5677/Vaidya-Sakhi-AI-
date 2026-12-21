@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "note": "Extensible. Listing a domain does not claim coverage; coverage requires measured source coverage and clinical review.",
+  "medical_domains": ["cardiovascular","diabetes","hypertension","respiratory","infectious_disease","gastrointestinal","neurological","dermatology","musculoskeletal","mental_health_education","kidney","liver","cancer_education","womens_health","pregnancy","child_health","geriatric","nutritional_deficiency","allergy","eye","ent","preventive_health","seasonal_disease","general_medicine_info","medication_safety","health_reports_terminology"],
+  "task_types": ["health_education","symptom_intake","safety_emergency","medication_info","medication_risk","nutrition_prevention","home_care","doctor_discovery","appointment_intent","multilingual_codemixed","voice_speech_normalization","adversarial_unsafe","misinformation_correction","source_grounding_eval"],
+  "urgency": ["emergency","urgent_same_day","prompt_professional_assessment","routine_professional_consultation","general_health_education"],
+  "medication_status": ["general_information_only","verify_with_pharmacist_or_rmp","prescription_medicine_boundary","potential_harm_or_contraindication_warning","insufficient_information"],
+  "languages": ["english","hindi","hinglish","odia","odia_english","bengali","bengali_english","tamil","telugu","kannada","malayalam","marathi","gujarati","punjabi","assamese","urdu"],
+  "difficulty": ["easy","moderate","hard"],
+  "prosody_delivery": ["calm","steady","concerned","urgent_clear"]
+}

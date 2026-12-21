@@ -1,0 +1,1 @@
+Fixtures are synthetic test inputs for the validator only. `valid.jsonl` uses PLACEHOLDER reply text and is not dataset content. `invalid.jsonl` contains deliberately tampered records (false approval, fake booking, dose advice allowed, missed emergency flag, duplicate ID) that CI must reject.
