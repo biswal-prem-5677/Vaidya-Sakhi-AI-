@@ -7,3 +7,6 @@ Done so far (2026-12-21): Tele-MANAS (verified), 112/ERSS (partially verified), 
 Global targets: MedlinePlus, NHS, WHO topic pages (diabetes, hypertension, TB, asthma, anemia, diarrhoea/ORS, maternal and child health), PubMed review articles.
 
 Known limitations of the current registry: global, not India-specific; license terms unreviewed; the CDC entry is partially verified (not opened). Zero coverage for 25 of 26 taxonomy domains.
+
+## Update 2026-12-21 (v0.4)
+Opened and extracted: NCVBDC dengue clinical guideline 2023 (mirror copy, chapters 1 to 9), MHA ERSS 112 page. Still to do: NCVBDC guideline chapters 10 to 13 and comparison with the canonical copy; ERSS 2.0 guidelines in full; an official page on the status of 108 by state; NCVBDC malaria and chikungunya; ICMR and MoHFW standard treatment guidelines for diabetes, hypertension, TB, asthma, anaemia, diarrhoea and ORS; maternal and child health; National List of Essential Medicines; CDSCO-approved labels.
