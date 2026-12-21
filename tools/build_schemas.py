@@ -18,6 +18,7 @@ record = {
   "schema_version":{"const":"1.0"},
   "id":{"type":"string","pattern":"^[a-z_]+_[0-9]{6,}$"},
   "task_type":E(tx["task_types"]),
+  "scenario_family_id":S,
   "scenario_metadata":obj({"medical_domain":E(tx["medical_domains"]),"condition_cluster":S,"difficulty":E(tx["difficulty"]),"edge_case":{"type":"boolean"},"synthetic":{"const":True}}),
   "language_metadata":obj({"primary_language":E(tx["languages"]),"script":E(["latin","roman","devanagari","odia","bengali","tamil","telugu","kannada","malayalam","gurmukhi","gujarati","arabic","mixed"]),"register":S,"code_mixed":{"type":"boolean"},"regional_variant":NS,"native_review_required":{"type":"boolean"}}),
   "user_turn":obj({"chief_complaint":S,"conversation_history":arr(obj({"role":E(["user","assistant"]),"content":S})),"current_meds_mentioned":arr(med_ref),
@@ -43,7 +44,15 @@ source = {
  **obj({"source_id":S,"organization":S,"document_title":S,"document_type":E(["guideline","patient_education","research","drug_label","public_health"]),
   "source_url":S,"publication_date":NS,"last_updated":NS,"access_date":S,"license_or_usage_terms":S,"geographic_applicability":S,"population":S,"specialty":S,
   "verification_status":E(["verified","partially_verified","unavailable"]),"clinical_review_required":{"const":True}})}
+evidence = {
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"vaidya-sakhi/evidence/1.0","title":"Extracted evidence record",
+ **obj({"evidence_id":S,"source_id":S,"section_locator":S,"passage_excerpt":{"type":["string","null"],"maxLength":120},
+  "paraphrase":S,"applicable_population":S,"publication_date":NS,
+  "claim_type":E(["overview","symptom","prevention","precaution","warning_sign","nutrition","medicine_info","population_limitation","contraindication"]),
+  "is_guideline_recommendation":{"type":"boolean"},"extraction_confidence":E(["high","medium","low"]),
+  "review_status":E(["pending","in_review","approved","rejected"]),"clinical_review_required":{"const":True},"notes":NS})}
 (root/"schemas").mkdir(exist_ok=True)
+(root/"schemas/evidence.schema.json").write_text(json.dumps(evidence,indent=2)+"\n")
 (root/"schemas/health_record.schema.json").write_text(json.dumps(record,indent=2)+"\n")
 (root/"schemas/source_registry.schema.json").write_text(json.dumps(source,indent=2)+"\n")
 print("schemas written")

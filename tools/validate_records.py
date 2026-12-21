@@ -2,7 +2,7 @@
 """Validates JSONL batches. Exit code 1 on any failure.
 Checks: JSON validity, one object per line, schema, unique IDs (across all files given),
 and the approval-integrity rule (approved_* true requires approved statuses + named reviewers).
-Usage: validate_records.py [--check-schemas] [--sources] FILE...
+Usage: validate_records.py [--check-schemas] [--sources|--evidence] FILE...
 """
 import json, sys, pathlib
 from jsonschema import Draft202012Validator
@@ -26,11 +26,12 @@ def approval_errors(r):
 def main(argv):
     check_only = "--check-schemas" in argv
     sources = "--sources" in argv
+    evidence = "--evidence" in argv
     files = [a for a in argv if not a.startswith("--")]
-    rec_schema = load("health_record.schema.json"); src_schema = load("source_registry.schema.json")
+    rec_schema = load("health_record.schema.json"); src_schema = load("source_registry.schema.json"); ev_schema = load("evidence.schema.json")
     if check_only: print("schemas OK"); return 0
-    validator = Draft202012Validator(src_schema if sources else rec_schema)
-    key = "source_id" if sources else "id"
+    validator = Draft202012Validator(ev_schema if evidence else src_schema if sources else rec_schema)
+    key = "evidence_id" if evidence else "source_id" if sources else "id"
     seen, bad = set(), 0
     for f in files:
         for n, line in enumerate(pathlib.Path(f).read_text(encoding="utf-8").splitlines(), 1):
@@ -38,7 +39,7 @@ def main(argv):
             try: r = json.loads(line)
             except json.JSONDecodeError as e: print(f"{f}:{n}: invalid JSON: {e}"); bad += 1; continue
             errs = [e.message for e in validator.iter_errors(r)]
-            if not sources: errs += approval_errors(r)
+            if not (sources or evidence): errs += approval_errors(r)
             rid = r.get(key)
             if rid in seen: errs.append(f"duplicate {key} {rid}")
             seen.add(rid)
