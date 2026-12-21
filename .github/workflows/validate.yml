@@ -20,6 +20,8 @@ jobs:
         run: |
           python tools/validate_records.py --sources sources/source_registry.jsonl
           python tools/validate_records.py --evidence sources/evidence.jsonl
+      - name: Evidence references known sources
+        run: python tools/coverage.py > /dev/null
       - name: Data batches
         run: |
           shopt -s nullglob

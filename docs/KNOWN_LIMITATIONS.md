@@ -1,7 +1,7 @@
 # Known limitations (2026-12-21)
 
 - No records have been generated and nothing is clinically approved.
-- One verified source (WHO dengue, global scope) and one partially verified. No India-specific source verified yet. 25 of 26 taxonomy domains have zero source coverage.
+- Two sources fully verified (WHO dengue, global; MoHFW Tele-MANAS release, India) and four partially verified (CDC dengue, MHA ERSS page and guidelines, NCVBDC dengue 2023). No India clinical guideline has been opened and extracted yet. Most taxonomy domains have zero coverage.
 - Source license terms are unreviewed.
 - No clinician, safety reviewer, or native-language reviewer has been engaged.
 - Emergency numbers and helplines must be re-verified from official sources before any use.

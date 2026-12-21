@@ -2,7 +2,7 @@
 
 Only one source is fully verified (WHO dengue fact sheet). Everything below is NOT yet in the registry and must be located, opened, and verified before use. No URLs are listed on purpose; none were verified.
 
-Priority India-specific targets: ICMR guidance; MoHFW/NHM standard treatment guidelines; NCDC and NCVBDC (dengue, malaria, vector-borne disease guidance); National List of Essential Medicines; CDSCO-approved drug labels; Tele-MANAS and 112/108 official pages (emergency numbers must be re-verified).
+Done so far (2026-12-21): Tele-MANAS (verified), 112/ERSS (partially verified), NCVBDC dengue 2023 (located, not opened). Still missing, India-specific: ICMR guidance; MoHFW/NHM standard treatment guidelines; NCDC; NCVBDC malaria and chikungunya; National List of Essential Medicines; CDSCO-approved drug labels; an official page confirming 108 status by state.
 
 Global targets: MedlinePlus, NHS, WHO topic pages (diabetes, hypertension, TB, asthma, anemia, diarrhoea/ORS, maternal and child health), PubMed review articles.
 
