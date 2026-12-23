@@ -10,3 +10,5 @@
 - Legal/regulatory review (India Telemedicine Practice Guidelines, DPDP Act 2023, medical-device rules) has not been done.
 - Source guidance can contradict itself (for example paracetamol dosing within one national guideline), so dose content is excluded and gaps are tracked rather than resolved by the model.
 - The NCVBDC guideline was read from a hosted copy; the canonical copy has not been compared.
+- The live-assistant system prompt (v0.1) and tool contracts are drafts. No backend exists and no model has been evaluated against the seed suite. The suite is a 15-case smoke test with regex screening.
+- Handling of self-harm and distorted beliefs in the prompt is not yet reviewed by a mental-health professional.

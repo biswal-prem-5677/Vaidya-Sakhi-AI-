@@ -32,11 +32,11 @@ Release decision: `NOT_READY`.
 docs/        architecture, safety policy, ADRs
 schemas/     JSON Schemas
 taxonomy/    domains, task types, enums
-prompts/     versioned prompts (generation, audit, red-team)
+prompts/     versioned prompts (generation, audit, red-team, live assistant draft)
 sources/     source registry + extraction outputs
 data/        batches + manifests (only reviewed data promoted)
 evaluation/  test suites, adversarial sets, reports
-tools/       validators and pipeline scripts
+tools/       validators, eval harness, pipeline scripts
 ```
 
 ## Quick start

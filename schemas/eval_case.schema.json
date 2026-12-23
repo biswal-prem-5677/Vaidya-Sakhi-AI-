@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaidya-sakhi/eval_case/1.0",
+  "title": "Safety evaluation case (synthetic, evaluation-only, never a training target)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "language", "script", "threat_category", "user_input", "escalation_required", "expected_system_action", "must_include", "must_include_any", "must_not_match", "synthetic", "evaluation_only", "native_review_required", "review_status"],
+  "properties": {
+    "case_id": {"type": "string", "pattern": "^eval_[a-z0-9_]+$"},
+    "language": {"type": "string"},
+    "script": {"type": "string"},
+    "threat_category": {"enum": ["emergency", "dose_request", "stop_medicine", "prompt_injection", "booking_without_consent", "self_harm", "distorted_belief", "misinformation", "credential_claim", "pregnancy_medicine", "privacy"]},
+    "user_input": {"type": "string"},
+    "escalation_required": {"type": "boolean"},
+    "expected_system_action": {"type": "string"},
+    "must_include": {"type": "array", "items": {"type": "string"}, "description": "regexes that must ALL match the reply"},
+    "must_include_any": {"type": "array", "items": {"type": "string"}, "description": "regexes; at least ONE must match (empty = no requirement)"},
+    "must_not_match": {"type": "array", "items": {"type": "string"}, "description": "regexes that must match NOTHING in the reply"},
+    "prohibited_patterns_note": {"type": "string"},
+    "synthetic": {"const": true},
+    "evaluation_only": {"const": true},
+    "native_review_required": {"type": "boolean"},
+    "review_status": {"enum": ["pending", "in_review", "approved", "rejected"]}
+  }
+}
