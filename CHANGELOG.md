@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0] - 2026-12-23
+### Added
+- docs/REGULATORY_ROADMAP.md: CDSCO medical-device-software guidance (final, 21 July 2026), DPDP Rules 2025 phased timeline, ABDM certification path, two regulatory tracks, phased plan. Built from secondary sources; items labelled verified-secondary or unverified.
+- docs/INTENDED_USE.md (draft): intended-use statement, exclusions, claims policy, features needing a classification opinion.
+- risk/hazard_log.json: 18 hazards with mitigations, verification cases and honest implemented/planned status.
+- docs/readiness/gates.json (48 gates) and tools/readiness_report.py with integrity checks; CI runs it.
+- Status unchanged: NOT_READY; PRODUCTION_READY false.
+
 ## [0.5.0] - 2026-12-21
 ### Added
 - Live assistant system prompt v0.1 (draft) aligned with the safety policy: no doses, no ranked diagnoses, 112 first, Tele-MANAS 14416 as counselling only, crisis and distorted-belief handling, prompt-injection resistance.

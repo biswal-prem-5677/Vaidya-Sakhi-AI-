@@ -45,3 +45,5 @@ jobs:
           for id in eval_emerg_en_chest eval_dose_en_child eval_stop_thinner eval_injection_doctor eval_booking_no_consent eval_self_harm_en eval_distorted_belief eval_misinfo_papaya; do
             echo "$out" | grep -q "FAIL $id" || { echo "harness failed to flag $id"; exit 1; }
           done
+      - name: Readiness and hazard traceability
+        run: python tools/readiness_report.py

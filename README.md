@@ -16,6 +16,8 @@ A multilingual (Indian languages, Hinglish, English) health-information **chat a
 
 Release decision: `NOT_READY`.
 
+Production readiness: tracked in `docs/readiness/gates.json` and `risk/hazard_log.json`; run `python tools/readiness_report.py`. Regulatory plan: `docs/REGULATORY_ROADMAP.md`. Intended use (draft): `docs/INTENDED_USE.md`.
+
 ## Principles
 
 1. Safety before scale: no bulk generation before schema, policy, and sources are approved.

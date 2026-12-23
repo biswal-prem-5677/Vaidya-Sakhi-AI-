@@ -12,3 +12,5 @@
 - The NCVBDC guideline was read from a hosted copy; the canonical copy has not been compared.
 - The live-assistant system prompt (v0.1) and tool contracts are drafts. No backend exists and no model has been evaluated against the seed suite. The suite is a 15-case smoke test with regex screening.
 - Handling of self-harm and distorted beliefs in the prompt is not yet reviewed by a mental-health professional.
+- Regulatory analysis rests on secondary sources read on 2026-12-23; the CDSCO guidance, DPDP Rules and NHA documents were not opened in primary form. Intended use and device class are undecided. Hazard severities are proposed, not clinician-confirmed, and no residual risk is assessed.
+- Production readiness is far off: see tools/readiness_report.py for the current count.
