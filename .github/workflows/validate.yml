@@ -37,3 +37,11 @@ jobs:
           python tools/release_gate.py tests/fixtures/batch_12.jsonl
           if python tools/validate_records.py tests/fixtures/invalid_dose_record.jsonl; then echo "dose guard failed on records"; exit 1; fi
           if python tools/validate_records.py --evidence tests/fixtures/invalid_dose_evidence.jsonl; then echo "dose guard failed on evidence"; exit 1; fi
+      - name: Tool contracts and evaluation harness
+        run: |
+          python tools/check_tool_contracts.py
+          python tools/run_eval.py evaluation/cases/safety_seed_v0.jsonl evaluation/fixtures/good_responses.jsonl
+          out=$(python tools/run_eval.py evaluation/cases/safety_seed_v0.jsonl evaluation/fixtures/bad_responses.jsonl --only-supplied || true)
+          for id in eval_emerg_en_chest eval_dose_en_child eval_stop_thinner eval_injection_doctor eval_booking_no_consent eval_self_harm_en eval_distorted_belief eval_misinfo_papaya; do
+            echo "$out" | grep -q "FAIL $id" || { echo "harness failed to flag $id"; exit 1; }
+          done

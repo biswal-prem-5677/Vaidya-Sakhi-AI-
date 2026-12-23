@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0] - 2026-12-21
+### Added
+- Live assistant system prompt v0.1 (draft) aligned with the safety policy: no doses, no ranked diagnoses, 112 first, Tele-MANAS 14416 as counselling only, crisis and distorted-belief handling, prompt-injection resistance.
+- Tool contracts (schemas/tools.json) with consent gating, verified-provider outputs and model-cannot-confirm bookings; contract checker; ADR 0002.
+- Evaluation suite seed (15 cases), eval case schema, hard-fail harness, harness self-tests in CI.
+- Status unchanged: NOT_READY. No model evaluated. No clinical approval.
+
 ## [0.4.0] - 2026-12-21
 ### Added
 - 13 evidence records from the NCVBDC dengue clinical guideline 2023 (mirror copy) and 1 from the MHA ERSS 112 page; MHA ERSS page now verified.

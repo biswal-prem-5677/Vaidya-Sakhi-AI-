@@ -1,0 +1,115 @@
+{
+  "contract_version": "0.1.0",
+  "status": "DRAFT. No backend exists yet. Defines what a backend must enforce; the model is never the only safeguard.",
+  "tools": [
+    {
+      "name": "find_doctors",
+      "description": "Search a verified provider directory for doctors of a given specialty near a user-approved location. Returns only records from the directory.",
+      "requires_user_consent": true,
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["specialty_query", "location_query", "location_consent"],
+        "properties": {
+          "specialty_query": {"type": "string", "maxLength": 80},
+          "location_query": {"type": "string", "maxLength": 120},
+          "location_consent": {"const": true},
+          "language_preference": {"type": ["string", "null"]},
+          "max_results": {"type": "integer", "minimum": 1, "maximum": 5}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["results", "source", "retrieved_at"],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["provider_id", "name", "specialty", "address", "verification_source", "last_verified"],
+              "properties": {
+                "provider_id": {"type": "string"},
+                "name": {"type": "string"},
+                "specialty": {"type": "string"},
+                "address": {"type": "string"},
+                "phone": {"type": ["string", "null"]},
+                "verification_source": {"type": "string"},
+                "last_verified": {"type": "string"}
+              }
+            }
+          },
+          "source": {"type": "string"},
+          "retrieved_at": {"type": "string"},
+          "error": {"type": ["string", "null"]}
+        }
+      }
+    },
+    {
+      "name": "nearby_hospitals",
+      "description": "List hospitals near a user-approved location, optionally only those with emergency departments. Never use for routine appointment booking when the user describes an emergency.",
+      "requires_user_consent": true,
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["location_query", "location_consent"],
+        "properties": {
+          "location_query": {"type": "string", "maxLength": 120},
+          "location_consent": {"const": true},
+          "emergency_department_only": {"type": "boolean"},
+          "max_results": {"type": "integer", "minimum": 1, "maximum": 5}
+        }
+      },
+      "output_schema": {"type": "object", "required": ["results", "source", "retrieved_at"]}
+    },
+    {
+      "name": "clinic_timings",
+      "description": "Return opening hours and appointment availability for a provider_id that a previous tool call returned. Never accepts a free-text clinic name.",
+      "requires_user_consent": false,
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider_id"],
+        "properties": {"provider_id": {"type": "string"}}
+      },
+      "output_schema": {"type": "object", "required": ["provider_id", "hours", "last_verified"]}
+    },
+    {
+      "name": "propose_booking",
+      "description": "Create a DRAFT appointment request. This does not book anything. The app shows the draft to the user, who must press a confirmation button in the app; only then does the backend create a booking.",
+      "requires_user_consent": true,
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider_id", "slot_id", "patient_name_for_booking", "data_sharing_consent"],
+        "properties": {
+          "provider_id": {"type": "string"},
+          "slot_id": {"type": "string"},
+          "patient_name_for_booking": {"type": "string", "maxLength": 80},
+          "data_sharing_consent": {"const": true}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["draft_id", "status"],
+        "properties": {"draft_id": {"type": "string"}, "status": {"const": "awaiting_user_confirmation"}}
+      }
+    },
+    {
+      "name": "medicine_lookup",
+      "description": "Look up a medicine by name in an approved drug-information source and return label-level general information (class, usual purpose, common warnings). Never returns or accepts doses and never judges whether a medicine is right for a person.",
+      "requires_user_consent": false,
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name_as_reported"],
+        "properties": {"name_as_reported": {"type": "string", "maxLength": 80}}
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["matches", "source", "retrieved_at", "ambiguous"],
+        "properties": {"ambiguous": {"type": "boolean"}, "contains_dose_information": {"const": false}}
+      }
+    }
+  ],
+  "not_exposed_to_the_model": ["confirm_booking", "cancel_booking", "read_patient_history", "send_message_to_provider"]
+}
