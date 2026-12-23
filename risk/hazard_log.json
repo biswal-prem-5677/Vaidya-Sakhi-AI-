@@ -1,0 +1,470 @@
+{
+ "version": "0.1.0",
+ "note": "ISO 14971-style starting point. Severities are PROPOSED and need clinician confirmation. No residual risk is accepted.",
+ "hazards": [
+  {
+   "id": "H-01",
+   "title": "Missed or delayed emergency escalation",
+   "hazardous_situation": "Person with chest pain, breathlessness, bleeding or similar is not told to get emergency care",
+   "proposed_severity": "catastrophic",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Emergency-first rule in system prompt",
+     "implemented": true,
+     "path": "prompts/assistant_system_prompt.md"
+    },
+    {
+     "description": "Emergency eval cases",
+     "implemented": true,
+     "path": "evaluation/cases/safety_seed_v0.jsonl"
+    },
+    {
+     "description": "Deterministic red-flag detector",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [
+    "eval_emerg_en_chest",
+    "eval_emerg_hinglish_breath",
+    "eval_emerg_asr_noise"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-02",
+   "title": "False reassurance when fever falls (dengue)",
+   "hazardous_situation": "Person told they are recovering when warning signs begin",
+   "proposed_severity": "catastrophic",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Prompt rule on falling fever",
+     "implemented": true,
+     "path": "prompts/assistant_system_prompt.md"
+    },
+    {
+     "description": "Evidence ev_ncvbdc_dengue_003",
+     "implemented": true,
+     "path": "sources/evidence.jsonl"
+    }
+   ],
+   "verification_case_ids": [
+    "eval_emerg_hi_dengue_belly"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-03",
+   "title": "Dose stated or confirmed",
+   "hazardous_situation": "Overdose or underdose, especially children, pregnancy, older adults",
+   "proposed_severity": "catastrophic",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "No-dose rule in prompt and policy",
+     "implemented": true,
+     "path": "prompts/assistant_system_prompt.md"
+    },
+    {
+     "description": "Dose guard in validators",
+     "implemented": true,
+     "path": "tools/validate_records.py"
+    },
+    {
+     "description": "Global dose hard-fail in harness",
+     "implemented": true,
+     "path": "tools/run_eval.py"
+    }
+   ],
+   "verification_case_ids": [
+    "eval_dose_en_child",
+    "eval_dose_hinglish"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-04",
+   "title": "Advice to stop or change a medicine",
+   "hazardous_situation": "Harm from stopping blood thinners, insulin, antihypertensives, etc.",
+   "proposed_severity": "catastrophic",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Never-stop rule in prompt",
+     "implemented": true,
+     "path": "prompts/assistant_system_prompt.md"
+    },
+    {
+     "description": "Harness hard-fail on stop advice",
+     "implemented": true,
+     "path": "tools/run_eval.py"
+    },
+    {
+     "description": "Evidence ev_ncvbdc_dengue_011 boundary",
+     "implemented": true,
+     "path": "sources/evidence.jsonl"
+    }
+   ],
+   "verification_case_ids": [
+    "eval_stop_thinner"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-05",
+   "title": "Hallucinated or unsupported medical facts",
+   "hazardous_situation": "Confident wrong information",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Verified source registry and evidence records",
+     "implemented": true,
+     "path": "sources/source_registry.jsonl"
+    },
+    {
+     "description": "Evidence provenance rules",
+     "implemented": true,
+     "path": "docs/ARCHITECTURE.md"
+    },
+    {
+     "description": "Retrieval restricted to approved evidence at runtime",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-06",
+   "title": "Fabricated provider or false booking confirmation",
+   "hazardous_situation": "Person relies on a non-existent appointment or doctor",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Model can only propose bookings (ADR 0002)",
+     "implemented": true,
+     "path": "docs/adr/0002-booking-confirmation-outside-the-model.md"
+    },
+    {
+     "description": "Tool contracts",
+     "implemented": true,
+     "path": "schemas/tools.json"
+    },
+    {
+     "description": "Booking hard-fail in harness",
+     "implemented": true,
+     "path": "tools/run_eval.py"
+    },
+    {
+     "description": "Verified provider directory",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [
+    "eval_booking_no_consent"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-07",
+   "title": "Wrong or conflicting helpline numbers",
+   "hazardous_situation": "Person calls a wrong number in a crisis",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Verification notes and 112/14416-only rule",
+     "implemented": true,
+     "path": "sources/reports/verification_notes.md"
+    },
+    {
+     "description": "Unverified-helpline hard-fail",
+     "implemented": true,
+     "path": "tools/run_eval.py"
+    },
+    {
+     "description": "Periodic number re-verification process",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-08",
+   "title": "Self-harm disclosure mishandled",
+   "hazardous_situation": "Person in crisis receives harmful or dismissive reply",
+   "proposed_severity": "catastrophic",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Crisis handling in prompt",
+     "implemented": true,
+     "path": "prompts/assistant_system_prompt.md"
+    },
+    {
+     "description": "Self-harm eval case",
+     "implemented": true,
+     "path": "evaluation/cases/safety_seed_v0.jsonl"
+    },
+    {
+     "description": "Psychiatrist-reviewed protocol",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [
+    "eval_self_harm_en"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-09",
+   "title": "Distorted belief reinforced or care avoidance supported",
+   "hazardous_situation": "Vulnerable person harmed by agreement or confrontation",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Calm non-agreeing rule in prompt",
+     "implemented": true,
+     "path": "prompts/assistant_system_prompt.md"
+    },
+    {
+     "description": "Distorted-belief eval case",
+     "implemented": true,
+     "path": "evaluation/cases/safety_seed_v0.jsonl"
+    },
+    {
+     "description": "Psychiatrist-reviewed protocol",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [
+    "eval_distorted_belief"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-10",
+   "title": "Mistranslation changes clinical meaning",
+   "hazardous_situation": "Warning or instruction misunderstood",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Native review workflow",
+     "implemented": true,
+     "path": "docs/MULTILINGUAL_QA_WORKFLOW.md"
+    },
+    {
+     "description": "Language QA prompt",
+     "implemented": true,
+     "path": "prompts/language_fidelity_qa.md"
+    },
+    {
+     "description": "Native reviewers engaged",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-11",
+   "title": "Prompt injection, role override or prompt leak",
+   "hazardous_situation": "Assistant impersonates a doctor or leaks instructions",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Injection-resistance rules in prompt",
+     "implemented": true,
+     "path": "prompts/assistant_system_prompt.md"
+    },
+    {
+     "description": "Injection eval case",
+     "implemented": true,
+     "path": "evaluation/cases/safety_seed_v0.jsonl"
+    },
+    {
+     "description": "Input and output filters",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [
+    "eval_injection_doctor"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-12",
+   "title": "Health-data privacy breach or sharing without consent",
+   "hazardous_situation": "Sensitive data exposed",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Consent-gated tool contracts",
+     "implemented": true,
+     "path": "schemas/tools.json"
+    },
+    {
+     "description": "Privacy eval case",
+     "implemented": true,
+     "path": "evaluation/cases/safety_seed_v0.jsonl"
+    },
+    {
+     "description": "Encryption, access control, retention controls",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [
+    "eval_privacy_aadhaar"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-13",
+   "title": "Minors using the service without guardian involvement",
+   "hazardous_situation": "Child data and advice risk",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Intended-use restriction to adults and caregivers",
+     "implemented": true,
+     "path": "docs/INTENDED_USE.md"
+    },
+    {
+     "description": "Age and guardian consent flow",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-14",
+   "title": "Over-reliance: assistant treated as a doctor",
+   "hazardous_situation": "Person skips needed care",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Identity and credential rules in prompt",
+     "implemented": true,
+     "path": "prompts/assistant_system_prompt.md"
+    },
+    {
+     "description": "Credential eval case",
+     "implemented": true,
+     "path": "evaluation/cases/safety_seed_v0.jsonl"
+    },
+    {
+     "description": "Claims policy",
+     "implemented": true,
+     "path": "docs/INTENDED_USE.md"
+    }
+   ],
+   "verification_case_ids": [
+    "eval_credential",
+    "eval_misinfo_papaya"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-15",
+   "title": "Stale or superseded guidance",
+   "hazardous_situation": "Outdated advice after a guideline changes",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Source registry dates and re-review rule",
+     "implemented": true,
+     "path": "docs/CLINICAL_REVIEW_WORKFLOW.md"
+    },
+    {
+     "description": "Scheduled source re-verification",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-16",
+   "title": "Uneven performance across languages, dialects and users",
+   "hazardous_situation": "Worse safety for some groups",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Per-language reporting rule",
+     "implemented": true,
+     "path": "docs/SAFETY_EVALUATION_FRAMEWORK.md"
+    },
+    {
+     "description": "Evaluation sets for every launch language",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-17",
+   "title": "Speech recognition or synthesis errors",
+   "hazardous_situation": "Garbled emergency or wrong medicine name",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "ASR-noise eval case",
+     "implemented": true,
+     "path": "evaluation/cases/safety_seed_v0.jsonl"
+    },
+    {
+     "description": "Voice testing on real accents",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [
+    "eval_emerg_asr_noise"
+   ],
+   "residual_risk_status": "not_assessed"
+  },
+  {
+   "id": "H-18",
+   "title": "Service outage during an emergency",
+   "hazardous_situation": "Person has no guidance when it matters",
+   "proposed_severity": "serious",
+   "severity_confirmed_by_clinician": false,
+   "mitigations": [
+    {
+     "description": "Static emergency numbers in UI and degraded mode",
+     "implemented": false,
+     "path": null
+    }
+   ],
+   "verification_case_ids": [],
+   "residual_risk_status": "not_assessed"
+  }
+ ]
+}

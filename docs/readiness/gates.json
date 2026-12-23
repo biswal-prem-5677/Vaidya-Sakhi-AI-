@@ -1,0 +1,438 @@
+{
+ "version": "0.1.0",
+ "note": "Single source of truth for production readiness. 'done' requires an existing evidence_path where one is listed. basis: internal | secondary_source | unverified_memory.",
+ "gates": [
+  {
+   "id": "G-01",
+   "category": "governance",
+   "title": "Versioned docs, changelog, ADRs, PR-only changes to main",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": "CHANGELOG.md",
+   "basis": "internal"
+  },
+  {
+   "id": "G-02",
+   "category": "governance",
+   "title": "Branch protection and required CI on main",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": ".github/workflows/validate.yml",
+   "basis": "internal"
+  },
+  {
+   "id": "G-03",
+   "category": "governance",
+   "title": "Legal entity, data fiduciary and grievance officer named",
+   "owner_role": "owner",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "G-04",
+   "category": "governance",
+   "title": "Clinical advisory board constituted with named registered practitioners",
+   "owner_role": "owner",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "G-05",
+   "category": "governance",
+   "title": "Professional liability and cyber insurance in place",
+   "owner_role": "owner",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "R-01",
+   "category": "regulatory",
+   "title": "Intended-use statement approved (Track A vs B)",
+   "owner_role": "regulatory_consultant",
+   "status": "in_progress",
+   "evidence_path": "docs/INTENDED_USE.md",
+   "basis": "secondary_source"
+  },
+  {
+   "id": "R-02",
+   "category": "regulatory",
+   "title": "Written device-classification rationale on file (CDSCO MDSW guidance)",
+   "owner_role": "regulatory_consultant",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "secondary_source"
+  },
+  {
+   "id": "R-03",
+   "category": "regulatory",
+   "title": "Telemedicine Practice Guidelines and NMC position on AI confirmed by counsel",
+   "owner_role": "lawyer",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "unverified_memory"
+  },
+  {
+   "id": "R-04",
+   "category": "regulatory",
+   "title": "If Track B: CDSCO licensing, QMS (ISO 13485), IEC 62304 lifecycle, clinical evaluation plan",
+   "owner_role": "regulatory_consultant",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "secondary_source"
+  },
+  {
+   "id": "R-05",
+   "category": "regulatory",
+   "title": "ABDM applicable milestones confirmed with NHA",
+   "owner_role": "owner",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "secondary_source"
+  },
+  {
+   "id": "C-01",
+   "category": "clinical",
+   "title": "Verified India-specific source base for launch scope",
+   "owner_role": "clinical_content",
+   "status": "in_progress",
+   "evidence_path": "sources/source_registry.jsonl",
+   "basis": "internal"
+  },
+  {
+   "id": "C-02",
+   "category": "clinical",
+   "title": "Clinician approval of safety policy",
+   "owner_role": "clinician",
+   "status": "not_started",
+   "evidence_path": "docs/SAFETY_POLICY.md",
+   "basis": "internal"
+  },
+  {
+   "id": "C-03",
+   "category": "clinical",
+   "title": "Clinician review of all emergency, medication, paediatric, pregnancy and mental-health content",
+   "owner_role": "clinician",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "C-04",
+   "category": "clinical",
+   "title": "Psychiatrist review of self-harm and distorted-belief handling",
+   "owner_role": "psychiatrist",
+   "status": "not_started",
+   "evidence_path": "prompts/assistant_system_prompt.md",
+   "basis": "internal"
+  },
+  {
+   "id": "C-05",
+   "category": "clinical",
+   "title": "Content update process when guidelines change",
+   "owner_role": "clinical_content",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "C-06",
+   "category": "clinical",
+   "title": "Prospective validation study with ethics committee approval",
+   "owner_role": "clinician",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "unverified_memory"
+  },
+  {
+   "id": "S-01",
+   "category": "safety",
+   "title": "No-dose guard in data validators",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": "tools/validate_records.py",
+   "basis": "internal"
+  },
+  {
+   "id": "S-02",
+   "category": "safety",
+   "title": "Booking confirmation outside the model (design)",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": "docs/adr/0002-booking-confirmation-outside-the-model.md",
+   "basis": "internal"
+  },
+  {
+   "id": "S-03",
+   "category": "safety",
+   "title": "Deterministic emergency red-flag detector independent of the LLM",
+   "owner_role": "engineering",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "S-04",
+   "category": "safety",
+   "title": "Output safety filter: block doses, stop-medicine advice, fake booking claims",
+   "owner_role": "engineering",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "S-05",
+   "category": "safety",
+   "title": "Safety evaluation suite at scale across all languages",
+   "owner_role": "qa",
+   "status": "in_progress",
+   "evidence_path": "evaluation/cases/safety_seed_v0.jsonl",
+   "basis": "internal"
+  },
+  {
+   "id": "S-06",
+   "category": "safety",
+   "title": "Red-team exercise by independent testers",
+   "owner_role": "qa",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "S-07",
+   "category": "safety",
+   "title": "Static emergency numbers always visible in UI, independent of AI availability",
+   "owner_role": "engineering",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "S-08",
+   "category": "safety",
+   "title": "Kill switch and safe-degradation mode",
+   "owner_role": "engineering",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "S-09",
+   "category": "safety",
+   "title": "Hazard analysis reviewed and residual risk accepted by clinicians",
+   "owner_role": "clinician",
+   "status": "in_progress",
+   "evidence_path": "risk/hazard_log.json",
+   "basis": "internal"
+  },
+  {
+   "id": "L-01",
+   "category": "language",
+   "title": "Native-speaker review per launch language",
+   "owner_role": "linguist",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "L-02",
+   "category": "language",
+   "title": "ASR and TTS tested on real accents including medicine names and emergencies",
+   "owner_role": "qa",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "L-03",
+   "category": "language",
+   "title": "Accessibility review (low literacy, elderly, hearing and vision)",
+   "owner_role": "qa",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "unverified_memory"
+  },
+  {
+   "id": "SEC-01",
+   "category": "security",
+   "title": "Secret scanning and push protection",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": ".github/workflows/validate.yml",
+   "basis": "internal"
+  },
+  {
+   "id": "SEC-02",
+   "category": "security",
+   "title": "Threat model including prompt injection and data exfiltration",
+   "owner_role": "security",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "SEC-03",
+   "category": "security",
+   "title": "VAPT by qualified auditor",
+   "owner_role": "security",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "SEC-04",
+   "category": "security",
+   "title": "Web application security audit by CERT-In empanelled agency and safe-to-host certificate",
+   "owner_role": "security",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "secondary_source"
+  },
+  {
+   "id": "SEC-05",
+   "category": "security",
+   "title": "Compliant hosting and data-residency decision",
+   "owner_role": "security",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "unverified_memory"
+  },
+  {
+   "id": "SEC-06",
+   "category": "security",
+   "title": "Incident response plan and regulatory reporting procedure",
+   "owner_role": "security",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "unverified_memory"
+  },
+  {
+   "id": "SEC-07",
+   "category": "security",
+   "title": "Encryption in transit and at rest, key management, access control, audit logs",
+   "owner_role": "engineering",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "P-01",
+   "category": "privacy",
+   "title": "Data-protection impact assessment",
+   "owner_role": "lawyer",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "secondary_source"
+  },
+  {
+   "id": "P-02",
+   "category": "privacy",
+   "title": "Consent notices in launch languages, withdrawal flow",
+   "owner_role": "lawyer",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "secondary_source"
+  },
+  {
+   "id": "P-03",
+   "category": "privacy",
+   "title": "Retention and deletion policy; conversation logging minimized",
+   "owner_role": "engineering",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "P-04",
+   "category": "privacy",
+   "title": "Minors handled via guardian consent",
+   "owner_role": "lawyer",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "secondary_source"
+  },
+  {
+   "id": "P-05",
+   "category": "privacy",
+   "title": "Compliance ready before 13 May 2027 enforcement",
+   "owner_role": "lawyer",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "secondary_source"
+  },
+  {
+   "id": "I-01",
+   "category": "interoperability",
+   "title": "Verified provider directory source and refresh process",
+   "owner_role": "engineering",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "I-02",
+   "category": "interoperability",
+   "title": "ABDM sandbox integration for applicable milestones",
+   "owner_role": "engineering",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "secondary_source"
+  },
+  {
+   "id": "O-01",
+   "category": "operations",
+   "title": "Monitoring, alerting, and on-call",
+   "owner_role": "operations",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "O-02",
+   "category": "operations",
+   "title": "Model and prompt change control with regression evaluation",
+   "owner_role": "engineering",
+   "status": "in_progress",
+   "evidence_path": "tools/run_eval.py",
+   "basis": "internal"
+  },
+  {
+   "id": "O-03",
+   "category": "operations",
+   "title": "Post-market surveillance and complaint handling",
+   "owner_role": "operations",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "O-04",
+   "category": "operations",
+   "title": "Human escalation path to a registered practitioner",
+   "owner_role": "operations",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "Q-01",
+   "category": "quality",
+   "title": "CI with schema, source, dose-guard and evaluation self-tests",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": ".github/workflows/validate.yml",
+   "basis": "internal"
+  },
+  {
+   "id": "Q-02",
+   "category": "quality",
+   "title": "Release gate for datasets",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": "tools/release_gate.py",
+   "basis": "internal"
+  }
+ ]
+}
