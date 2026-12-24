@@ -4,6 +4,8 @@ A multilingual (Indian languages, Hinglish, English) health-information **chat a
 
 > **Vaidya Sakhi AI is not a doctor.** It does not diagnose, prescribe, or validate doses. It provides general health education, emergency warning-sign recognition, and healthcare navigation, and routes every individual clinical decision to a qualified registered medical practitioner (RMP).
 
+Remaining human steps: `docs/OWNER_HANDOFF.md`. Doctor review file: `docs/review/CLINICAL_REVIEW_PACKET.html` (regenerate with `python tools/build_review_packet.py`; apply a response with `python tools/apply_review.py`). Live model test: `python tools/eval_live.py`.
+
 ## Status
 
 | Area | Status |

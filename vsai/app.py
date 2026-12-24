@@ -22,6 +22,7 @@ from .demo_llm import DemoLLM
 from .llm import AnthropicLLM
 from .modes import Mode, StartupRefused, load_mode
 from .ratelimit import RateLimiter
+from .redflags import detect
 from .service import ChatService
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -68,11 +69,15 @@ def make_llm(mode: Mode):
 
 
 def create_app(service: ChatService | None = None, mode: Mode | None = None, limiter: RateLimiter | None = None,
-               allowed_origins: list | None = None) -> FastAPI:
+               allowed_origins: list | None = None, fast_limiter: RateLimiter | None = None) -> FastAPI:
     _configure_logging()
     mode = mode or load_mode()  # production without a valid approval raises StartupRefused here
     service = service or ChatService(make_llm(mode), mode)
     limiter = limiter or RateLimiter(max_requests=int(os.environ.get("VSAI_RATE_PER_MIN", "20")))
+    # Emergency and crisis messages are answered without the model, so they cost almost nothing. They get their own,
+    # much higher limit and are never blocked because other people behind the same IP (hospital Wi-Fi, mobile
+    # carrier NAT) used up the model limit.
+    fast_limiter = fast_limiter or RateLimiter(max_requests=int(os.environ.get("VSAI_RATE_FAST_PER_MIN", "300")))
     if allowed_origins is None:
         allowed_origins = [o.strip() for o in os.environ.get("VSAI_ALLOWED_ORIGINS", "").split(",") if o.strip()]
 
@@ -102,7 +107,8 @@ def create_app(service: ChatService | None = None, mode: Mode | None = None, lim
     @app.post("/v1/chat")
     def chat(req: ChatRequest, request: Request):
         client = request.client.host if request.client else "unknown"
-        if not limiter.allow(client):
+        urgent = detect(req.message).fired
+        if not (fast_limiter if urgent else limiter).allow(client):
             return JSONResponse(status_code=429, headers={"Retry-After": "30"}, content={
                 "error": "rate_limited", "emergency_numbers": EMERGENCY_NUMBERS,
                 "reply": "Too many messages. Please wait a moment. If this is an emergency, call 112."})

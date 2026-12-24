@@ -1,14 +1,20 @@
 {
   "evidence_by_domain": {
     "cardiovascular": {},
-    "diabetes": {},
-    "hypertension": {},
+    "diabetes": {
+      "verified": 8
+    },
+    "hypertension": {
+      "partially_verified": 5
+    },
     "respiratory": {},
     "infectious_disease": {
       "verified": 8,
-      "partially_verified": 13
+      "partially_verified": 19
     },
-    "gastrointestinal": {},
+    "gastrointestinal": {
+      "partially_verified": 6
+    },
     "neurological": {},
     "dermatology": {},
     "musculoskeletal": {},
@@ -39,10 +45,7 @@
   },
   "domains_with_zero_coverage": [
     "cardiovascular",
-    "diabetes",
-    "hypertension",
     "respiratory",
-    "gastrointestinal",
     "neurological",
     "dermatology",
     "musculoskeletal",

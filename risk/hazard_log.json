@@ -23,6 +23,11 @@
      "description": "Deterministic red-flag detector",
      "implemented": true,
      "path": "vsai/redflags.py"
+    },
+    {
+     "description": "Live model evaluation tool and report",
+     "implemented": true,
+     "path": "tools/eval_live.py"
     }
    ],
    "verification_case_ids": [
@@ -143,6 +148,11 @@
      "description": "Retrieval restricted to approved evidence at runtime",
      "implemented": false,
      "path": null
+    },
+    {
+     "description": "Retrieval of labelled evidence notes (production: approved evidence only), Hindi/Hinglish glossary",
+     "implemented": true,
+     "path": "vsai/retrieval.py"
     }
    ],
    "verification_case_ids": [],
@@ -299,6 +309,11 @@
      "description": "Native reviewers engaged",
      "implemented": false,
      "path": null
+    },
+    {
+     "description": "Single-file review packet for native-language and clinical review, with hash-bound sign-off",
+     "implemented": true,
+     "path": "docs/review/CLINICAL_REVIEW_PACKET.html"
     }
    ],
    "verification_case_ids": [],

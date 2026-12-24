@@ -48,7 +48,7 @@ jobs:
       - name: Readiness and hazard traceability
         run: python tools/readiness_report.py
       - name: Runtime tests (detector, filter, modes, API, privacy)
-        run: python -m pytest tests/test_runtime.py -q -p no:cacheprovider
+        run: python -m pytest tests -q -p no:cacheprovider --ignore=tests/widget --ignore=tests/e2e
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
