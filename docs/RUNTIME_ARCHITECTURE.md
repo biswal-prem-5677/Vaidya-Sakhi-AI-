@@ -45,6 +45,6 @@ Safety that depends on the model can be talked out of. Steps 2, 4 and 5 are plai
 4. **Output filter is regex**: it catches doses, stop-medicine advice, doctor claims, booking claims and invented phone numbers. It will not catch subtly wrong advice.
 5. **Retrieval is English keyword matching**. Hindi questions get no reference notes.
 6. **History is client-supplied and untrusted** (it can be forged). It is sanitised and cannot disable steps 2 and 4, but it can influence the model's tone.
-7. **Rate limiting is per process.** Use shared limits behind several instances.
+7. **Rate limiting is per process and per IP.** Many real users can share one IP (hospital Wi-Fi, mobile carriers), so the model limit may block innocent users; tune `VSAI_RATE_PER_MIN`. Emergency and crisis messages use a separate, higher limit and are not blocked by it. Use shared limits behind several instances.
 8. **No doctor search or booking**: the model is told these are unavailable. The host site should offer its own directory next to the widget.
 9. **Canned replies and the system prompt are drafts** awaiting clinician, psychiatrist and native-language review.

@@ -12,6 +12,7 @@ module.exports = defineConfig({
     cwd: "../..",
     url: `http://127.0.0.1:${PORT}/healthz`,
     reuseExistingServer: false,
+    env: { VSAI_RATE_PER_MIN: "5000", VSAI_RATE_FAST_PER_MIN: "5000" },
     timeout: 60000,
   },
   projects: [

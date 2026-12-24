@@ -201,8 +201,9 @@ def test_unknown_mode_refused():
 
 
 # ---------- HTTP API ----------
-def client(llm=None, limiter=None, origins=None, mode=STAGING):
-    app = create_app(service=svc(llm, mode), mode=mode, limiter=limiter or RateLimiter(100, 60), allowed_origins=origins or [])
+def client(llm=None, limiter=None, origins=None, mode=STAGING, fast_limiter=None):
+    app = create_app(service=svc(llm, mode), mode=mode, limiter=limiter or RateLimiter(100, 60), allowed_origins=origins or [],
+                     fast_limiter=fast_limiter or RateLimiter(1000, 60))
     return TestClient(app)
 
 
@@ -234,6 +235,21 @@ def test_rate_limit_returns_429_with_emergency_numbers():
     assert [c.post("/v1/chat", json={"message": "hello there"}).status_code for _ in range(3)] == [200, 200, 429]
     r = c.post("/v1/chat", json={"message": "hello there"})
     assert r.status_code == 429 and "112" in r.json()["reply"]
+
+
+def test_emergency_and_crisis_messages_are_never_blocked_by_the_model_rate_limit():
+    c = client(limiter=RateLimiter(1, 60))
+    assert c.post("/v1/chat", json={"message": "hello there"}).status_code == 200
+    assert c.post("/v1/chat", json={"message": "hello again"}).status_code == 429  # model limit exhausted
+    for msg in ("my father has chest pain", "papa ko saans nahi aa rahi", "I don't want to live anymore"):
+        r = c.post("/v1/chat", json={"message": msg})
+        assert r.status_code == 200 and r.json()["outcome"] in ("emergency", "self_harm")
+
+
+def test_emergency_path_has_its_own_generous_limit_against_abuse():
+    c = client(fast_limiter=RateLimiter(2, 60))
+    codes = [c.post("/v1/chat", json={"message": "he has chest pain"}).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
 
 
 def test_cors_closed_by_default_and_allowlisted_when_configured():
