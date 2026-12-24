@@ -18,7 +18,12 @@ jobs:
           echo "$out"; echo "$out" | grep -q '"outcome":"emergency"'
           curl -sf localhost:8000/demo > /dev/null
           curl -sf localhost:8000/widget.js | grep -q VaidyaSakhi
-          docker logs vsai | grep "event=chat"
+          docker logs vsai 2>&1 | grep "event=chat"
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          echo "::error title=container logs::$(docker logs vsai 2>&1 | tail -25 | tr '\n' '|' | cut -c1-1500)"
+          echo "::error title=health::$(curl -s localhost:8000/healthz 2>&1 | cut -c1-300)"
       - name: Production must refuse to start without an approval record
         run: |
           if docker run --rm -e VSAI_MODE=production -e ANTHROPIC_API_KEY=x -e VSAI_MODEL=x vsai python -c "from vsai.app import create_app; create_app()"; then

@@ -5,7 +5,7 @@ module.exports = defineConfig({
   testMatch: /.*\.spec\.js/,
   timeout: 30000,
   retries: 1,
-  reporter: [["list"]],
+  reporter: [["list"], ["github"]],
   use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "off" },
   webServer: {
     command: `python run_demo.py --no-browser --port ${PORT}`,
