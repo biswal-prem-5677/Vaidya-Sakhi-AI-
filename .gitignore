@@ -11,3 +11,5 @@ data/private/
 __pycache__/
 .venv/
 .DS_Store
+node_modules/
+.pytest_cache/

@@ -169,8 +169,8 @@
    "category": "safety",
    "title": "Deterministic emergency red-flag detector independent of the LLM",
    "owner_role": "engineering",
-   "status": "not_started",
-   "evidence_path": null,
+   "status": "in_progress",
+   "evidence_path": "vsai/redflags.py",
    "basis": "internal"
   },
   {
@@ -178,8 +178,8 @@
    "category": "safety",
    "title": "Output safety filter: block doses, stop-medicine advice, fake booking claims",
    "owner_role": "engineering",
-   "status": "not_started",
-   "evidence_path": null,
+   "status": "in_progress",
+   "evidence_path": "vsai/filters.py",
    "basis": "internal"
   },
   {
@@ -205,8 +205,8 @@
    "category": "safety",
    "title": "Static emergency numbers always visible in UI, independent of AI availability",
    "owner_role": "engineering",
-   "status": "not_started",
-   "evidence_path": null,
+   "status": "done",
+   "evidence_path": "widget/vaidya-sakhi-widget.js",
    "basis": "internal"
   },
   {
@@ -214,8 +214,8 @@
    "category": "safety",
    "title": "Kill switch and safe-degradation mode",
    "owner_role": "engineering",
-   "status": "not_started",
-   "evidence_path": null,
+   "status": "in_progress",
+   "evidence_path": "vsai/modes.py",
    "basis": "internal"
   },
   {
@@ -340,8 +340,8 @@
    "category": "privacy",
    "title": "Retention and deletion policy; conversation logging minimized",
    "owner_role": "engineering",
-   "status": "not_started",
-   "evidence_path": null,
+   "status": "in_progress",
+   "evidence_path": "vsai/service.py",
    "basis": "internal"
   },
   {
@@ -432,6 +432,33 @@
    "owner_role": "engineering",
    "status": "done",
    "evidence_path": "tools/release_gate.py",
+   "basis": "internal"
+  },
+  {
+   "id": "Q-03",
+   "category": "quality",
+   "title": "Runtime unit tests, API tests and widget (jsdom) tests in CI",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": "tests/test_runtime.py",
+   "basis": "internal"
+  },
+  {
+   "id": "I-03",
+   "category": "interoperability",
+   "title": "Host-site doctor directory and booking integration (host-owned data)",
+   "owner_role": "engineering",
+   "status": "not_started",
+   "evidence_path": null,
+   "basis": "internal"
+  },
+  {
+   "id": "O-05",
+   "category": "operations",
+   "title": "Launch approval record (clinicians + safety reviewer) for production mode",
+   "owner_role": "clinician",
+   "status": "not_started",
+   "evidence_path": "approvals/launch_approval.template.json",
    "basis": "internal"
   }
  ]

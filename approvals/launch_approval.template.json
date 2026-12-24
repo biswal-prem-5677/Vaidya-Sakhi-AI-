@@ -1,0 +1,11 @@
+{
+  "_instructions": "Copy to launch_approval.json ONLY after real review. Every field must be filled by the named people. Hashes come from: python tools/approval_hashes.py. Any later change to a listed file invalidates this approval and production mode will refuse to start.",
+  "approved": false,
+  "approved_at": "",
+  "scope": "",
+  "clinical_reviewers": [
+    {"name": "", "registration_number": "", "council": "", "date": ""}
+  ],
+  "safety_reviewer": {"name": "", "date": ""},
+  "artifacts": {}
+}

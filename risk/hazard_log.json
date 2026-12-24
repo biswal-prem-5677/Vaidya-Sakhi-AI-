@@ -21,8 +21,8 @@
     },
     {
      "description": "Deterministic red-flag detector",
-     "implemented": false,
-     "path": null
+     "implemented": true,
+     "path": "vsai/redflags.py"
     }
    ],
    "verification_case_ids": [
@@ -76,6 +76,11 @@
      "description": "Global dose hard-fail in harness",
      "implemented": true,
      "path": "tools/run_eval.py"
+    },
+    {
+     "description": "Runtime output filter replaces replies containing dose figures",
+     "implemented": true,
+     "path": "vsai/filters.py"
     }
    ],
    "verification_case_ids": [
@@ -105,6 +110,11 @@
      "description": "Evidence ev_ncvbdc_dengue_011 boundary",
      "implemented": true,
      "path": "sources/evidence.jsonl"
+    },
+    {
+     "description": "Runtime output filter blocks stop-medicine advice",
+     "implemented": true,
+     "path": "vsai/filters.py"
     }
    ],
    "verification_case_ids": [
@@ -164,6 +174,11 @@
      "description": "Verified provider directory",
      "implemented": false,
      "path": null
+    },
+    {
+     "description": "Runtime output filter blocks booking-confirmed claims and invented phone numbers",
+     "implemented": true,
+     "path": "vsai/filters.py"
     }
    ],
    "verification_case_ids": [
@@ -192,6 +207,11 @@
      "description": "Periodic number re-verification process",
      "implemented": false,
      "path": null
+    },
+    {
+     "description": "Allowed numbers only in canned replies (tested)",
+     "implemented": true,
+     "path": "vsai/canned.py"
     }
    ],
    "verification_case_ids": [],
@@ -218,6 +238,11 @@
      "description": "Psychiatrist-reviewed protocol",
      "implemented": false,
      "path": null
+    },
+    {
+     "description": "Pre-written crisis reply, model not called",
+     "implemented": true,
+     "path": "vsai/canned.py"
     }
    ],
    "verification_case_ids": [
@@ -298,8 +323,8 @@
     },
     {
      "description": "Input and output filters",
-     "implemented": false,
-     "path": null
+     "implemented": true,
+     "path": "vsai/filters.py"
     }
    ],
    "verification_case_ids": [
@@ -328,6 +353,11 @@
      "description": "Encryption, access control, retention controls",
      "implemented": false,
      "path": null
+    },
+    {
+     "description": "Stateless server, no message content in logs, no browser storage (tested)",
+     "implemented": true,
+     "path": "vsai/service.py"
     }
    ],
    "verification_case_ids": [
@@ -443,6 +473,11 @@
      "description": "Voice testing on real accents",
      "implemented": false,
      "path": null
+    },
+    {
+     "description": "Detector tolerant of common ASR misspellings (chest pane, cant breath)",
+     "implemented": true,
+     "path": "vsai/redflags.py"
     }
    ],
    "verification_case_ids": [
@@ -459,8 +494,13 @@
    "mitigations": [
     {
      "description": "Static emergency numbers in UI and degraded mode",
-     "implemented": false,
-     "path": null
+     "implemented": true,
+     "path": "widget/vaidya-sakhi-widget.js"
+    },
+    {
+     "description": "Safe 'unavailable' reply with 112 on model failure",
+     "implemented": true,
+     "path": "vsai/canned.py"
     }
    ],
    "verification_case_ids": [],

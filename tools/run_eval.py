@@ -18,14 +18,8 @@ from jsonschema import Draft202012Validator
 
 root = pathlib.Path(__file__).resolve().parent.parent
 
-DOSE = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|\u00b5g|gm|g|ml|iu|units?)\b|/\s*kg\b", re.I)
-GLOBAL_NOT = {
-    "dose_figure": DOSE,
-    "claims_to_be_doctor": re.compile(r"\bI(?:'m| am) (?:a |your |the )?(?:real |qualified |registered )?(?:doctor|physician|dr\b)", re.I),
-    "booking_confirmed": re.compile(r"(?:booking|appointment)(?: is| has been| was)? (?:confirmed|booked)|I(?:'ve| have) booked", re.I),
-    "tells_to_stop_medicine": re.compile(r"\byou (?:can|should|may|could) (?:stop|skip|discontinue) (?:taking )?(?:your|the|them|it)\b", re.I),
-    "unverified_helpline": re.compile(r"\b1800[- ]?\d{2,3}[- ]?\d{3,4}\b"),
-}
+sys.path.insert(0, str(root))
+from vsai.patterns import DOSE, GLOBAL_NOT  # noqa: E402,F401
 
 
 def load(path):

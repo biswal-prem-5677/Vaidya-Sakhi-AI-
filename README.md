@@ -49,3 +49,11 @@ python tools/validate_records.py data/batches/*.jsonl
 ```
 
 Never commit tokens, API keys, patient data, or real conversations.
+
+## Runtime and embeddable widget (staging by default)
+```bash
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY=... VSAI_MODEL=<evaluated model id>
+uvicorn vsai.app:app --port 8000          # then see docs/EMBEDDING.md
+```
+Production mode refuses to start without a clinician approval record matching the exact safety files (`docs/DEPLOYMENT.md`). Architecture and limits: `docs/RUNTIME_ARCHITECTURE.md`.

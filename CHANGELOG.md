@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.0] - 2026-12-24
+### Added
+- Runtime server (`vsai/`): deterministic multilingual red-flag detector (English, Hindi, Hinglish) that answers with pre-written 112/crisis messages without calling the model; output filter; model client; evidence retrieval by mode; stateless, no content logging; rate limiting; security headers; CORS allowlist.
+- Staging/production modes: production fails closed unless a clinician approval record matches the SHA-256 of the safety-critical files.
+- Embeddable accessible widget (Shadow DOM, text-only rendering, no storage, always-visible tap-to-call 112).
+- 106 Python tests and 11 jsdom widget tests, CI-wired; eval harness now shares patterns with the runtime.
+- Docs: RUNTIME_ARCHITECTURE, EMBEDDING, DEPLOYMENT. Dockerfile, CODEOWNERS.
+- Status: staging only. No clinician approval exists, so production mode cannot start.
+
 ## [0.6.0] - 2026-12-23
 ### Added
 - docs/REGULATORY_ROADMAP.md: CDSCO medical-device-software guidance (final, 21 July 2026), DPDP Rules 2025 phased timeline, ABDM certification path, two regulatory tracks, phased plan. Built from secondary sources; items labelled verified-secondary or unverified.
