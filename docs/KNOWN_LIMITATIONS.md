@@ -14,3 +14,4 @@
 - Handling of self-harm and distorted beliefs in the prompt is not yet reviewed by a mental-health professional.
 - Regulatory analysis rests on secondary sources read on 2026-12-23; the CDSCO guidance, DPDP Rules and NHA documents were not opened in primary form. Intended use and device class are undecided. Hazard severities are proposed, not clinician-confirmed, and no residual risk is assessed.
 - Production readiness is far off: see tools/readiness_report.py for the current count.
+- Runtime: detector covers English, Hindi and Hinglish only, ignores negation (over-escalates), and is a tripwire not a guarantee; output filter is regex; retrieval is English keywords; the widget has been tested in jsdom, not yet on real browsers and phones; no provider directory or booking exists. See docs/RUNTIME_ARCHITECTURE.md.

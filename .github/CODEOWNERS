@@ -1,0 +1,7 @@
+# Safety-critical paths. Add a named clinical reviewer handle to these lines before go-live.
+/approvals/                         @biswal-prem-5677
+/prompts/assistant_system_prompt.md @biswal-prem-5677
+/docs/SAFETY_POLICY.md              @biswal-prem-5677
+/vsai/                              @biswal-prem-5677
+/evaluation/                        @biswal-prem-5677
+/risk/                              @biswal-prem-5677

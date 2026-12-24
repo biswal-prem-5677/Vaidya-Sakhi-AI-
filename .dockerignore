@@ -1,0 +1,7 @@
+.git
+.github
+tests
+data
+node_modules
+*.md
+!docs/SAFETY_POLICY.md
