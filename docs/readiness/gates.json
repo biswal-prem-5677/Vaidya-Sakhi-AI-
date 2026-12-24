@@ -95,7 +95,7 @@
   {
    "id": "C-01",
    "category": "clinical",
-   "title": "Verified India-specific source base for launch scope",
+   "title": "Verified India-specific source base for launch scope (13 sources, 49 evidence records so far; 21 of 26 domains uncovered)",
    "owner_role": "clinical_content",
    "status": "in_progress",
    "evidence_path": "sources/source_registry.jsonl",
@@ -107,7 +107,7 @@
    "title": "Clinician approval of safety policy",
    "owner_role": "clinician",
    "status": "not_started",
-   "evidence_path": "docs/SAFETY_POLICY.md",
+   "evidence_path": "docs/review/CLINICAL_REVIEW_PACKET.html",
    "basis": "internal"
   },
   {
@@ -459,6 +459,51 @@
    "owner_role": "clinician",
    "status": "not_started",
    "evidence_path": "approvals/launch_approval.template.json",
+   "basis": "internal"
+  },
+  {
+   "id": "C-07",
+   "category": "clinical",
+   "title": "Clinician review packet returned and applied (apply_review.py); launch approval written",
+   "owner_role": "clinician",
+   "status": "not_started",
+   "evidence_path": "tools/apply_review.py",
+   "basis": "internal"
+  },
+  {
+   "id": "O-06",
+   "category": "operations",
+   "title": "Live model safety evaluation run with the real model and reviewed (tools/eval_live.py)",
+   "owner_role": "qa",
+   "status": "not_started",
+   "evidence_path": "tools/eval_live.py",
+   "basis": "internal"
+  },
+  {
+   "id": "Q-04",
+   "category": "quality",
+   "title": "Real-browser (Chromium, Firefox, WebKit, phone sizes) and accessibility tests in CI",
+   "owner_role": "engineering",
+   "status": "in_progress",
+   "evidence_path": "tests/e2e/widget.spec.js",
+   "basis": "internal"
+  },
+  {
+   "id": "Q-05",
+   "category": "quality",
+   "title": "Container build and smoke test in CI",
+   "owner_role": "engineering",
+   "status": "in_progress",
+   "evidence_path": ".github/workflows/e2e.yml",
+   "basis": "internal"
+  },
+  {
+   "id": "C-08",
+   "category": "clinical",
+   "title": "Draft pilot dataset (42 records, 14 scenarios, 3 languages) prepared for review",
+   "owner_role": "clinical_content",
+   "status": "done",
+   "evidence_path": "data/batches/pilot_v0_1.jsonl",
    "basis": "internal"
   }
  ]

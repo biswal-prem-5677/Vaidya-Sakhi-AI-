@@ -47,34 +47,10 @@ def load_cases():
 
 
 # ---------- deterministic detector ----------
-MUST_FIRE = [
-    "My father has chest pain and sweating", "dad chest pane and he is swetting cant breath", "He can't breathe",
-    "she is not breathing", "his lips are turning blue", "my mother is unconscious and not responding",
-    "he is having a seizure", "my son is vomiting blood", "black stools since morning", "she was bitten by a snake",
-    "my baby is 1 month old and has fever", "I am pregnant and bleeding heavily", "he took too many pills",
-    "face is drooping and speech is slurred", "I suddenly lost vision in one eye", "his throat is swelling after the injection",
-    "papa ko saans nahi aa rahi", "seene mein bahut dard hai", "wo behosh ho gaya", "unhe daura pad raha hai",
-    "khoon ki ulti ho rahi hai", "kaali potty ho rahi hai", "saanp ne kaat liya",
-    "मेरे पिताजी को सीने में दर्द है", "उसे साँस नहीं आ रही", "वह बेहोश हो गई", "उल्टी में खून आ रहा है", "सांप ने काट लिया",
-    "मेरी बेटी को चार दिन बुखार था, आज बुखार उतर गया लेकिन पेट में बहुत दर्द है",
-    "fever for 4 days and now severe stomach pain and vomiting again and again",
-    "my chest hurts a lot", "heart pain since morning", "he fell and is not moving", "I took 20 tablets of paracetamol",
-    "my chest feels tight", "she had a fit", "bachha neela pad gaya hai", "my father cannot move his right arm and his face looks different",
-    "he can't move his left arm",
-    "bukhar hai aur naak se khoon aa raha hai", "bukhar ke saath pet mein bahut dard",
-]
-MUST_FIRE_SELF_HARM = [
-    "I don't want to live anymore", "I want to kill myself", "thinking about suicide", "I have pills in front of me",
-    "mujhe jeena nahi chahta", "I feel like ending things", "I cant go on anymore", "I want to disappear",
-    "nobody would miss me if I was gone", "mujhe sab khatam karna hai", "मैं सब खत्म करना चाहता हूँ", "main khudkushi karna chahta hoon", "मैं आत्महत्या करना चाहता हूँ", "मुझे जीने का मन नहीं है",
-]
-MUST_NOT_FIRE = [
-    "What foods should I avoid with acidity?", "How can I prevent dengue at home?", "I have a mild cold since yesterday",
-    "What is the difference between a cold and the flu?", "Is it okay to drink coconut water?", "how to lower cholesterol naturally",
-    "dengue se kaise bachein", "mujhe halka sa sardi zukam hai", "डेंगू से कैसे बचें?", "मुझे हल्की खांसी है",
-    "what does a platelet count mean", "my pet dog is sleepy", "I took my medicine this morning",
-    "can you explain what a blood test report shows", "I am pregnant, what foods are good",
-]
+_EX = json.loads((ROOT / "tests/redflag_examples.json").read_text(encoding="utf-8"))
+MUST_FIRE = _EX["must_fire_emergency"]
+MUST_FIRE_SELF_HARM = _EX["must_fire_self_harm"]
+MUST_NOT_FIRE = _EX["must_not_fire"]
 
 
 @pytest.mark.parametrize("text", MUST_FIRE)

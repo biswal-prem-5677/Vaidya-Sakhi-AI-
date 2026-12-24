@@ -1,0 +1,45 @@
+name: e2e
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t vsai .
+      - name: Smoke test the container (demo model, staging)
+        run: |
+          docker run -d --name vsai -p 8000:8000 -e VSAI_MODE=staging -e VSAI_LLM=demo vsai
+          for i in $(seq 1 30); do curl -sf localhost:8000/healthz && break; sleep 1; done
+          curl -sf localhost:8000/healthz
+          out=$(curl -s -X POST localhost:8000/v1/chat -H 'content-type: application/json' -d '{"message":"my father has chest pain"}')
+          echo "$out"; echo "$out" | grep -q '"outcome":"emergency"'
+          curl -sf localhost:8000/demo > /dev/null
+          curl -sf localhost:8000/widget.js | grep -q VaidyaSakhi
+          docker logs vsai | grep "event=chat"
+      - name: Production must refuse to start without an approval record
+        run: |
+          if docker run --rm -e VSAI_MODE=production -e ANTHROPIC_API_KEY=x -e VSAI_MODEL=x vsai python -c "from vsai.app import create_app; create_app()"; then
+            echo "production started without approval"; exit 1
+          fi
+  browsers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install browsers
+        working-directory: tests/e2e
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Browser tests (desktop and phone sizes)
+        working-directory: tests/e2e
+        run: npx playwright test

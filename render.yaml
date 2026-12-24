@@ -1,0 +1,20 @@
+# One-click deploy on Render (render.com): New > Blueprint > pick this repo.
+# Starts in STAGING (labelled test version). Production mode requires an approval record (docs/DEPLOYMENT.md).
+services:
+  - type: web
+    name: vaidya-sakhi
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: VSAI_MODE
+        value: staging
+      - key: VSAI_LLM
+        value: demo          # change to "anthropic" and set the two secrets below to use a real model
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: VSAI_MODEL
+        sync: false
+      - key: VSAI_ALLOWED_ORIGINS
+        sync: false          # e.g. https://yourhospital.example

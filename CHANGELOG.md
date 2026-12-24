@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.0] - 2026-12-24
+### Added
+- Knowledge base: WHO diabetes fact sheet (opened in full), WHO hypertension, tuberculosis and diarrhoeal disease (excerpts); 49 evidence records across 5 domains, no doses extracted.
+- Draft pilot dataset (`data/batches/pilot_v0_1.jsonl`): 42 records (14 scenarios x English, Hindi, Hinglish), all unreviewed; cross-checked against the runtime detector and output filter.
+- Single-file clinician and language review packet with a download button, and `tools/apply_review.py` which applies the response, refuses stale or incomplete sign-offs and can write the launch approval.
+- `tools/eval_live.py`: one-command live model safety evaluation with a JSON report.
+- Hindi/Hinglish glossary and stemming for evidence retrieval.
+- CI: container build and smoke test; real-browser tests (Chromium, Firefox, WebKit, phone sizes) with an accessibility scan.
+- Render blueprint, `.env.example`, `docs/OWNER_HANDOFF.md`.
+- Status: staging only. No clinician has reviewed anything.
+
 ## [0.7.1] - 2026-12-24
 ### Added
 - `python run_demo.py`: one-command local staging demo (127.0.0.1 only). Default uses a stand-in model, no API key; `--live` uses the real model.

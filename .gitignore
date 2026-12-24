@@ -13,3 +13,6 @@ __pycache__/
 .DS_Store
 node_modules/
 .pytest_cache/
+evaluation/reports/
+test-results/
+playwright-report/
