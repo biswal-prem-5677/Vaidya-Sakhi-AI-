@@ -484,7 +484,7 @@
    "category": "quality",
    "title": "Real-browser (Chromium, Firefox, WebKit, phone sizes) and accessibility tests in CI",
    "owner_role": "engineering",
-   "status": "in_progress",
+   "status": "done",
    "evidence_path": "tests/e2e/widget.spec.js",
    "basis": "internal"
   },
@@ -493,7 +493,7 @@
    "category": "quality",
    "title": "Container build and smoke test in CI",
    "owner_role": "engineering",
-   "status": "in_progress",
+   "status": "done",
    "evidence_path": ".github/workflows/e2e.yml",
    "basis": "internal"
   },
