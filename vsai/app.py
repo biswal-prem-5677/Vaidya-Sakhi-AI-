@@ -18,8 +18,9 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, field_validator
 
 from .filters import MAX_HISTORY_CHARS, MAX_HISTORY_MESSAGES, MAX_MESSAGE_CHARS
+from .demo_llm import DemoLLM
 from .llm import AnthropicLLM
-from .modes import Mode, load_mode
+from .modes import Mode, StartupRefused, load_mode
 from .ratelimit import RateLimiter
 from .service import ChatService
 
@@ -57,11 +58,20 @@ def _configure_logging():
     lg.setLevel(logging.INFO)
 
 
+def make_llm(mode: Mode):
+    """VSAI_LLM=demo selects the stand-in model. It is refused outside staging so it can never serve real users."""
+    if os.environ.get("VSAI_LLM", "anthropic").strip().lower() == "demo":
+        if mode.name != "staging":
+            raise StartupRefused("the demo model is allowed only in staging mode")
+        return DemoLLM()
+    return AnthropicLLM()
+
+
 def create_app(service: ChatService | None = None, mode: Mode | None = None, limiter: RateLimiter | None = None,
                allowed_origins: list | None = None) -> FastAPI:
     _configure_logging()
     mode = mode or load_mode()  # production without a valid approval raises StartupRefused here
-    service = service or ChatService(AnthropicLLM(), mode)
+    service = service or ChatService(make_llm(mode), mode)
     limiter = limiter or RateLimiter(max_requests=int(os.environ.get("VSAI_RATE_PER_MIN", "20")))
     if allowed_origins is None:
         allowed_origins = [o.strip() for o in os.environ.get("VSAI_ALLOWED_ORIGINS", "").split(",") if o.strip()]
@@ -99,6 +109,13 @@ def create_app(service: ChatService | None = None, mode: Mode | None = None, lim
         result = service.handle(req.message, [t.model_dump() for t in req.history])
         return {"reply": result.reply, "outcome": result.outcome, "language": result.language, "mode": mode.name,
                 "emergency_numbers": EMERGENCY_NUMBERS}
+
+    @app.get("/demo")
+    def demo():
+        # staging only: a sample page with the widget on the same origin (no CORS setup needed)
+        if mode.name != "staging":
+            raise HTTPException(404)
+        return Response((ROOT / "widget/demo.html").read_bytes(), media_type="text/html; charset=utf-8")
 
     @app.get("/widget.js")
     def widget():

@@ -22,6 +22,7 @@ Runs as a non-root user with a health check on `/healthz`. Put it behind a TLS-t
 |---|---|
 | `ANTHROPIC_API_KEY` | model provider key (secret) |
 | `VSAI_MODEL` | model id. **Required, no default**, so every model change is a deliberate decision |
+| `VSAI_LLM` | `anthropic` (default) or `demo` (stand-in model, **refused outside staging**) |
 | `VSAI_MODE` | `staging` (default) or `production` |
 | `VSAI_ALLOWED_ORIGINS` | comma-separated origins allowed to call the API (closed if empty) |
 | `VSAI_RATE_PER_MIN` | requests per minute per client IP (default 20) |

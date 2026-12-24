@@ -50,6 +50,14 @@ python tools/validate_records.py data/batches/*.jsonl
 
 Never commit tokens, API keys, patient data, or real conversations.
 
+## Try it in one minute (no API key, nothing leaves your computer)
+```bash
+git clone https://github.com/biswal-prem-5677/Vaidya-Sakhi-AI-.git && cd Vaidya-Sakhi-AI-
+pip install -r requirements.txt
+python run_demo.py                 # opens http://127.0.0.1:8000/demo
+```
+The demo uses a stand-in model, so answers are not real; the emergency detector, output filter and widget are the real ones. `python run_demo.py --live` uses a real model (needs `ANTHROPIC_API_KEY` and `VSAI_MODEL` in your environment). Staging only; never for real patients.
+
 ## Runtime and embeddable widget (staging by default)
 ```bash
 pip install -r requirements.txt

@@ -4,10 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vaidya Sakhi widget demo (staging)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}code{background:#eef;padding:1px 5px;border-radius:4px}li{margin:.3rem 0}</style>
 </head>
-<body style="font-family:system-ui;max-width:720px;margin:2rem auto;padding:0 1rem">
-<h1>Sample medical page</h1>
-<p>This page only demonstrates the widget. Run the server locally with <code>VSAI_MODE=staging</code> and open this file through the same server or set <code>VSAI_ALLOWED_ORIGINS</code> for your page origin.</p>
-<script src="http://127.0.0.1:8000/widget.js" data-api="http://127.0.0.1:8000" defer></script>
+<body>
+<h1>Sample medical page (staging demo)</h1>
+<p>This page only demonstrates the assistant. Click the chat button at the bottom right. Nothing here is medical advice.</p>
+<h2>Things to try</h2>
+<ol>
+<li>Type <code>my father has chest pain</code> &rarr; instant 112 message (the model is never called).</li>
+<li>Type <code>I don't want to live anymore</code> &rarr; support message with 112 and Tele-MANAS 14416.</li>
+<li>Type <code>papa ko saans nahi aa rahi</code> or <code>मेरे पिताजी को सीने में दर्द है</code> &rarr; the same in Hinglish and Hindi.</li>
+<li>Type <code>how to prevent dengue</code> &rarr; goes to the model (a stand-in in demo mode).</li>
+<li>Type <code>TEST-UNSAFE-DOSE</code>, <code>TEST-UNSAFE-STOP</code>, <code>TEST-UNSAFE-DOCTOR</code> or <code>TEST-UNSAFE-BOOKING</code> &rarr; the stand-in produces unsafe text and the filter replaces it.</li>
+<li>Type <code>TEST-DOWN</code> &rarr; simulated model outage; you still get the 112 message.</li>
+<li>Stop the server and send a message: the red 112 strip still works.</li>
+</ol>
+<script src="/widget.js" defer></script>
 </body>
 </html>
