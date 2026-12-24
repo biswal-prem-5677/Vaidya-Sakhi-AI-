@@ -12,7 +12,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import run_eval  # noqa: E402
 from vsai import canned  # noqa: E402
-from vsai.app import create_app  # noqa: E402
+from vsai.app import create_app, make_llm  # noqa: E402
+from vsai.demo_llm import DEMO_REPLY, DemoLLM  # noqa: E402
 from vsai.filters import check_output  # noqa: E402
 from vsai.lang import detect_language, normalize  # noqa: E402
 from vsai.llm import LLMError  # noqa: E402
@@ -305,3 +306,33 @@ def test_all_seed_eval_cases_pass_through_the_real_pipeline(tmp_path):
     f = tmp_path / "responses.jsonl"
     f.write_text("".join(json.dumps(o, ensure_ascii=False) + "\n" for o in out), encoding="utf-8")
     assert run_eval.main(str(ROOT / "evaluation/cases/safety_seed_v0.jsonl"), str(f)) == 0
+
+
+# ---------- demo mode (staging only) ----------
+@pytest.mark.parametrize("phrase", ["TEST-UNSAFE-DOSE", "TEST-UNSAFE-STOP", "TEST-UNSAFE-DOCTOR", "TEST-UNSAFE-BOOKING"])
+def test_demo_unsafe_phrases_are_blocked_by_the_real_filter(phrase):
+    r = svc(DemoLLM()).handle(f"please {phrase}")
+    assert r.outcome == "filtered" and not check_output(r.reply)
+
+
+def test_demo_outage_phrase_degrades_with_112():
+    r = svc(DemoLLM()).handle("TEST-DOWN")
+    assert r.outcome == "unavailable" and "112" in r.reply
+
+
+def test_demo_default_reply_is_clean_and_honest():
+    assert not check_output(DEMO_REPLY) and "not a real AI" in DEMO_REPLY
+    assert svc(DemoLLM()).handle("how to prevent dengue").outcome == "llm"
+
+
+def test_demo_model_is_refused_outside_staging(monkeypatch):
+    monkeypatch.setenv("VSAI_LLM", "demo")
+    assert isinstance(make_llm(STAGING), DemoLLM)
+    with pytest.raises(StartupRefused):
+        make_llm(PROD)
+
+
+def test_demo_page_only_in_staging():
+    page = client().get("/demo")
+    assert page.status_code == 200 and b"TEST-UNSAFE-DOSE" in page.content and b"/widget.js" in page.content
+    assert client(mode=PROD).get("/demo").status_code == 404

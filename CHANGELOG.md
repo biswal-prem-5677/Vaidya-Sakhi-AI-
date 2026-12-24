@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.1] - 2026-12-24
+### Added
+- `python run_demo.py`: one-command local staging demo (127.0.0.1 only). Default uses a stand-in model, no API key; `--live` uses the real model.
+- `/demo` sample page (staging only) with guided test phrases; stand-in model can emit deliberately unsafe text (TEST-UNSAFE-*) to show the output filter working, and simulate an outage (TEST-DOWN).
+- Demo model is refused in production mode. 8 more tests (114 total).
+
 ## [0.7.0] - 2026-12-24
 ### Added
 - Runtime server (`vsai/`): deterministic multilingual red-flag detector (English, Hindi, Hinglish) that answers with pre-written 112/crisis messages without calling the model; output filter; model client; evidence retrieval by mode; stateless, no content logging; rate limiting; security headers; CORS allowlist.
