@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and why
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and privacy considerations
+      description: Could this affect emergencies, medicine advice, data stored or the review process? (Features that diagnose, prescribe, give doses, store conversations or weaken safety layers will not be accepted.)

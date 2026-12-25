@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.0] - 2026-12-25
+### Added
+- Documentation overhaul: new README (status, diagram, quick start, map), `docs/README.md` index, `docs/MODEL.md` (what the model is and is not), `docs/TESTING.md`, `docs/TOOLS.md`, `docs/GLOSSARY.md`, `docs/LICENSING.md`, `ROADMAP.md`, ADRs 0003 to 0006 with an index, banner image.
+- Rewritten: CONTRIBUTING, SECURITY (private reporting, scope, properties), KNOWN_LIMITATIONS (organised, current), CLINICAL_REVIEW_WORKFLOW, MULTILINGUAL_QA_WORKFLOW, SAFETY_EVALUATION_FRAMEWORK, DATASET_SPLITTING, REPRODUCING, DATASET_CARD; expanded DATA_DICTIONARY.
+- Community files: CODE_OF_CONDUCT, issue templates (unsafe reply, content correction, bug, feature), pull request template, dependabot.
+- `tools/check_docs.py` (links, docs index, tool documentation) enforced by tests and CI.
+- Repository metadata: description, topics, labels, branch clean-up.
+- Status unchanged: staging only, no clinical review.
+
 ## [0.8.0] - 2026-12-24
 ### Added
 - Knowledge base: WHO diabetes fact sheet (opened in full), WHO hypertension, tuberculosis and diarrhoeal disease (excerpts); 49 evidence records across 5 domains, no doses extracted.
