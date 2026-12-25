@@ -1,0 +1,41 @@
+name: ui-review
+# Takes screenshots for human UI/UX review and publishes them to the ui-screenshots branch. Not a required check.
+on:
+  push:
+    branches: [ui-review]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fonts for Indian scripts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-ui-core
+      - name: Install browsers
+        working-directory: tests/e2e
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium webkit
+      - name: Start demo server
+        run: |
+          VSAI_RATE_PER_MIN=5000 VSAI_RATE_FAST_PER_MIN=5000 python run_demo.py --no-browser --port 8790 > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf localhost:8790/healthz && break; sleep 1; done
+      - name: Take screenshots
+        working-directory: tests/e2e
+        run: node screenshots.js
+      - name: Publish screenshots to the ui-screenshots branch
+        run: |
+          cd tests/e2e/shots
+          git init -q -b ui-screenshots
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add . && git commit -q -m "UI screenshots for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ui-screenshots
