@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="t d">
+  <title id="t">Vaidya Sakhi AI</title>
+  <desc id="d">Multilingual health information assistant with a safety-first design</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b5cad"/>
+      <stop offset="1" stop-color="#0f8f8f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="260" rx="22" fill="url(#g)"/>
+  <g transform="translate(70 60)" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="70" cy="70" r="66"/>
+    <path d="M70 34v72M34 70h72"/>
+  </g>
+  <text x="250" y="122" font-family="system-ui, 'Segoe UI', Roboto, 'Noto Sans', sans-serif" font-size="62" font-weight="700" fill="#fff">Vaidya Sakhi AI</text>
+  <text x="252" y="170" font-family="system-ui, 'Segoe UI', Roboto, 'Noto Sans', sans-serif" font-size="26" fill="#e6f3ff">Safety-first health information in Indian languages</text>
+  <text x="252" y="212" font-family="system-ui, 'Segoe UI', Roboto, 'Noto Sans', sans-serif" font-size="20" fill="#cfe6ff">Chat and voice · English · Hindi · Hinglish · more to come · Not a doctor</text>
+</svg>

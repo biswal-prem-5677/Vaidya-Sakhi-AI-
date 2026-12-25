@@ -505,6 +505,15 @@
    "status": "done",
    "evidence_path": "data/batches/pilot_v0_1.jsonl",
    "basis": "internal"
+  },
+  {
+   "id": "G-06",
+   "category": "governance",
+   "title": "Documentation index, link checking and tool documentation enforced in CI; issue and PR templates, code of conduct, security policy",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": "tools/check_docs.py",
+   "basis": "internal"
   }
  ]
 }

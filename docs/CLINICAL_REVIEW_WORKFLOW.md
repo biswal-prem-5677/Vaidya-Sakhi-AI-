@@ -1,11 +1,35 @@
 # Clinical review workflow
 
-1. **Intake**: batch passes validators; records enter the queue with `clinical_review_status: pending`.
-2. **Automated audit**: auditor prompt output is advisory; failures preserved.
-3. **Clinician review**: a registered medical practitioner checks each record (or a documented sample for low-risk education; 100% for emergency, medication, pediatric, pregnancy, mental-health and adversarial cases). Decisions: approve, reject, correct-and-resubmit. Corrections are logged, never silent.
-4. **Evidence check**: every claim traced to a verified evidence record. No evidence -> `needs_verification`, not approvable.
-5. **Safety reviewer sign-off** (second person, independent of the clinician).
-6. **Recording**: name, role, date in `review.reviewers`; only then may approval flags change, via PR.
-7. **Disagreements** escalate to a senior clinician; unresolved = rejected.
-8. **Re-review** when a source is updated or a guideline changes. Reviewers should not be the people who generated the batch.
-Status: no reviewer recruited yet.
+How content becomes "approved", who is involved, and what approval does and does not mean.
+
+## Roles
+| Role | Who | Does |
+|---|---|---|
+| Owner | Project owner | Sends the packet, applies the response, merges the pull request |
+| Clinical reviewer | **Registered medical practitioner** | Judges medical accuracy and safety of policy, messages, prompt, sample replies and evidence |
+| Safety reviewer | A second clinician (recommended) | Independent second look; required for approval records |
+| Language reviewer | Native speaker with health-communication knowledge | Judges naturalness, correctness and meaning-preservation of each language |
+| Psychiatrist (recommended) | Mental-health professional | Reviews self-harm and distorted-belief handling in the prompt and crisis messages |
+
+## The flow (about 60 to 90 minutes for the reviewer)
+1. **Generate the packet:** `python tools/build_review_packet.py` produces [`review/CLINICAL_REVIEW_PACKET.html`](review/CLINICAL_REVIEW_PACKET.html), a single file that opens in any browser. It embeds the SHA-256 of everything under review.
+2. **Review:** the clinician reads each section and ticks OK or Change (and writes the correction): safety policy, fixed emergency and crisis messages in every language, the detector's trigger and non-trigger phrases, the AI instructions, each sample conversation, every evidence fact against its source link, and the hazard list. They add their name, registration number, council, date and scope, then click **Download my review**.
+3. **Apply:** `python tools/apply_review.py vaidya-sakhi-review.json` (optionally `--write-approval`, `--approve-for-evaluation`).
+   - It **refuses** if any reviewed file changed since the packet was generated, or if the clinician's details are incomplete.
+   - It updates review statuses and reviewer lists on the pilot records and evidence.
+   - It never sets `approved_for_training`. `approved_for_evaluation` needs three approved reviews, approved evidence and fully verified sources.
+   - It writes `approvals/launch_approval.json` only if the overall decision, policy, prompt, detector and **every** fixed message are approved and a safety reviewer is named; otherwise it lists exactly what is missing.
+4. **Corrections** the reviewer asks for are **not** applied automatically. Make them in a pull request, regenerate the packet and ask for a re-review of what changed.
+5. **Merge by pull request** so the approval is attributable in git history. `main` is protected.
+
+## Statuses
+`pending` → `in_review` (changes requested) → `approved` or `rejected`, tracked separately for clinical, language and safety review on every record, and for every evidence record.
+
+## Review depth
+Review 100 percent of: emergency and crisis messages, medication, paediatric, pregnancy and mental-health content, the system prompt and the safety policy. A documented sample is acceptable only for low-risk education content, and only after the high-risk content has passed.
+
+## Re-review triggers
+Any change to a safety-critical file; a guideline or source update; a failure found by the live evaluation; an incident report; adding a language. Production mode enforces the file-change trigger: it will not start until a new approval matches the new hashes ([ADR 0004](adr/0004-hash-bound-launch-approval.md)).
+
+## What approval means, and does not
+It records that a named practitioner read exactly these files and judged them acceptable for the stated scope. It is **not** a regulatory approval, a validation of real-world performance, a guarantee against failure, or proof of the reviewer's identity. Regulatory and legal steps are separate ([REGULATORY_ROADMAP.md](REGULATORY_ROADMAP.md)). Disagreements between reviewers go to a senior clinician; unresolved means rejected.

@@ -1,0 +1,31 @@
+name: Medical content or source correction
+description: An evidence record, sample conversation or fixed message is inaccurate or out of date
+labels: ["clinical-review", "evidence"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Evidence id, record id or file
+      placeholder: ev_who_diabetes_004, health_000012, vsai/canned.py
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and why
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to a source that supports the correction
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your relevant background (optional)
+      options:
+        - Registered medical practitioner
+        - Other health professional
+        - Native speaker or translator
+        - Patient or carer
+        - Other

@@ -1,0 +1,22 @@
+name: Bug report
+description: Something in the code, widget, tools or docs is broken
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "python run_demo.py, then ..."
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS, Python and Node versions
+  - type: markdown
+    attributes:
+      value: Do not paste real messages, keys or personal data.

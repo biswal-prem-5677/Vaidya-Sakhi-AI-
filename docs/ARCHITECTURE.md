@@ -1,4 +1,6 @@
-# Architecture (v0.1 draft)
+# Dataset and evidence architecture
+
+Status: implemented in `tools/` and `schemas/`; content awaiting clinical review. The **runtime** (chat server and widget) is described in [RUNTIME_ARCHITECTURE.md](RUNTIME_ARCHITECTURE.md).
 
 ## Goal
 Synthetic, evidence-grounded, multilingual dataset for supervised experiments, RAG evaluation, intent classification, safety testing, and voice-agent testing. It is **not** an independently verified clinical knowledge base.

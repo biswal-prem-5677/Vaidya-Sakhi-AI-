@@ -1,20 +1,40 @@
-# Known limitations (2026-12-21)
+# Known limitations
 
-- No records have been generated and nothing is clinically approved.
-- Three sources fully verified (WHO dengue fact sheet, MoHFW Tele-MANAS release, MHA 112 page) and three partially verified (CDC dengue page, ERSS 2.0 guidelines, NCVBDC dengue 2023 mirror copy). 24 evidence records, all pending clinical review. Only infectious disease (dengue) and mental health (Tele-MANAS only) have any evidence; 24 of 26 taxonomy domains have none.
-- Source license terms are unreviewed.
-- No clinician, safety reviewer, or native-language reviewer has been engaged.
-- Emergency numbers and helplines must be re-verified from official sources before any use.
-- Validators check structure and metadata integrity only; they cannot judge clinical correctness.
-- Synthetic data cannot establish real-world safety. Mentally unwell or vulnerable users need dedicated expert-designed evaluation.
-- Legal/regulatory review (India Telemedicine Practice Guidelines, DPDP Act 2023, medical-device rules) has not been done.
-- Source guidance can contradict itself (for example paracetamol dosing within one national guideline), so dose content is excluded and gaps are tracked rather than resolved by the model.
-- The NCVBDC guideline was read from a hosted copy; the canonical copy has not been compared.
-- The live-assistant system prompt (v0.1) and tool contracts are drafts. No backend exists and no model has been evaluated against the seed suite. The suite is a 15-case smoke test with regex screening.
-- Handling of self-harm and distorted beliefs in the prompt is not yet reviewed by a mental-health professional.
-- Regulatory analysis rests on secondary sources read on 2026-12-23; the CDSCO guidance, DPDP Rules and NHA documents were not opened in primary form. Intended use and device class are undecided. Hazard severities are proposed, not clinician-confirmed, and no residual risk is assessed.
-- Production readiness is far off: see tools/readiness_report.py for the current count.
-- Runtime: detector covers English, Hindi and Hinglish only, ignores negation (over-escalates), and is a tripwire not a guarantee; output filter is regex; retrieval is English keywords; the widget has been tested in jsdom, not yet on real browsers and phones; no provider directory or booking exists. See docs/RUNTIME_ARCHITECTURE.md.
-- Knowledge base (v0.8): 13 sources, 49 evidence records, 5 of 26 domains, all pending clinical review, most from global WHO pages rather than Indian guidelines, 9 of 13 sources only partly verified (search excerpts). Pilot dataset: 42 AI-written draft records, unreviewed.
-- No fine-tuned or trained medical model exists; the assistant is a general model plus safety layers and a small verified knowledge base.
-- The live model evaluation tool exists but has not been run (needs a real API key).
+Honest list, organised by area, as of the current `main`. If something here is wrong or stale, fix it in the same pull request as the change.
+
+## Product status
+- **Staging only.** No registered clinician, psychiatrist or native-language reviewer has approved any content, so production mode cannot start.
+- **Not a medical device, not medical advice.** Regulatory path (information service vs device), legal review, security audit and DPDP compliance are not done ([REGULATORY_ROADMAP.md](REGULATORY_ROADMAP.md)).
+
+## The model
+- **No trained or fine-tuned medical model exists.** The assistant is a general model, steered by a prompt, with retrieval and guardrails ([MODEL.md](MODEL.md)).
+- **No real model has been evaluated.** The live evaluation tool (`tools/eval_live.py`) exists but has not been run (needs an API key). Quality in Hindi, Hinglish and especially other Indian languages is unknown.
+- The system prompt, including its self-harm and distorted-belief handling, is an unreviewed draft.
+
+## Knowledge and evidence
+- 13 sources and 49 evidence records cover 5 of 26 medical areas (dengue, diabetes, hypertension, tuberculosis, diarrhoea, plus the Tele-MANAS and 112 services). 21 areas have none.
+- Most sources are global WHO pages, not Indian clinical guidelines. Only 4 sources were opened in full; the others were seen as search excerpts (`partially_verified`). All evidence is `pending` clinical review.
+- Acute diabetes emergencies, heart attack and stroke first response, malaria, anaemia, asthma, maternal and child health and more are not covered ([missing sources](../sources/reports/missing_sources.md)).
+- Source licences are unreviewed. Sources can contradict themselves (for example paracetamol dosing within one national guideline), so dose content is excluded rather than resolved.
+- The NCVBDC dengue guideline was read from an AIIMS-hosted copy; the canonical copy was not compared.
+
+## Safety layers
+- **Emergency detector:** English, Hindi and Hinglish only; ignores negation (so "no chest pain" still triggers); misses unusual phrasing; a tripwire, not a guarantee ([ADR 0003](adr/0003-deterministic-emergency-layer.md)).
+- **Output filter:** regex only; catches doses, stop-medicine advice, doctor claims, booking claims, invented phone numbers; will miss subtly wrong advice.
+- **Fixed messages** exist only in English, Hindi and Hinglish; other Indian scripts get an English plus Hindi fallback.
+- Retrieval is English keyword matching plus a small glossary; other languages usually retrieve nothing.
+- Client-supplied conversation history is untrusted and can influence the model's tone.
+
+## Runtime and widget
+- No doctor search or booking exists; the assistant says so and points to the host site's own directory ([TOOL_CONTRACTS.md](TOOL_CONTRACTS.md)).
+- Rate limiting is per process and per IP; shared IPs may hit the model limit (emergencies are exempt).
+- Voice uses the browser's built-in speech features, whose quality varies by device and language.
+- Browser tests run in CI on Chromium, Firefox, WebKit and two phone sizes. Real phones, slow networks and screen readers have not been tested by people.
+
+## Dataset
+- The 42 pilot records are AI-drafted and unreviewed; splits of such a small set are not meaningful ([DATASET_SPLITTING.md](DATASET_SPLITTING.md)).
+- Synthetic data cannot establish real-world safety. Vulnerable and mentally unwell users need an expert-designed, ethics-approved evaluation.
+
+## Process
+- The approval gate is procedural, not cryptographic ([ADR 0004](adr/0004-hash-bound-launch-approval.md)).
+- Hazard severities in the hazard log are proposed, not clinician-confirmed; no residual risk is assessed. `python tools/readiness_report.py` shows the current gate count.

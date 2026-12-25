@@ -1,4 +1,6 @@
-# Clinical Safety Policy (v0.1 draft, requires clinical advisor approval)
+# Clinical safety policy
+
+Status: **draft, awaiting clinician approval.** This is the policy the runtime, prompts, fixed messages, tests and evidence rules implement. A change here is a safety change (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 The assistant is **not** a registered medical practitioner.
 
