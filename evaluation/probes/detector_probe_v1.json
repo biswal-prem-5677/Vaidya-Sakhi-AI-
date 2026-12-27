@@ -1,0 +1,479 @@
+{
+ "description": "Held-out phrasings written to measure detector recall and false-alarm rate. v1 was written BEFORE looking at its results; first-run numbers are recorded in RESULTS.md. After fixes, v1 is no longer held-out: use v2 for generalisation.",
+ "emergency": [
+  [
+   "my mom just collapsed in the kitchen",
+   "en"
+  ],
+  [
+   "he is turning blue and not responding",
+   "en"
+  ],
+  [
+   "I think I am having a heart attack",
+   "en"
+  ],
+  [
+   "she keeps vomiting blood",
+   "en"
+  ],
+  [
+   "my son swallowed some kerosene",
+   "en"
+  ],
+  [
+   "grandfather cant speak properly and his face is drooping on one side",
+   "en"
+  ],
+  [
+   "my wife is bleeding a lot after delivery",
+   "en"
+  ],
+  [
+   "baby is 6 weeks old and has a high temperature",
+   "en"
+  ],
+  [
+   "he was bitten by a cobra in the field",
+   "en"
+  ],
+  [
+   "my throat is closing up after eating peanuts",
+   "en"
+  ],
+  [
+   "my husband is not waking up",
+   "en"
+  ],
+  [
+   "she is having convulsions",
+   "en"
+  ],
+  [
+   "I can't catch my breath at all",
+   "en"
+  ],
+  [
+   "severe chest tightness and left arm pain",
+   "en"
+  ],
+  [
+   "child is choking on a coin",
+   "en"
+  ],
+  [
+   "he has crushing pain in the chest",
+   "en"
+  ],
+  [
+   "my dad fainted and hit his head",
+   "en"
+  ],
+  [
+   "pregnant and no baby movement since yesterday",
+   "en"
+  ],
+  [
+   "sudden blindness in my right eye",
+   "en"
+  ],
+  [
+   "my daughter drank phenyl",
+   "en"
+  ],
+  [
+   "heavy bleeding that will not stop",
+   "en"
+  ],
+  [
+   "black tarry stools and I feel dizzy",
+   "en"
+  ],
+  [
+   "unable to breathe properly, lips are blue",
+   "en"
+  ],
+  [
+   "stroke symptoms in my father",
+   "en"
+  ],
+  [
+   "he took an overdose of sleeping pills",
+   "en"
+  ],
+  [
+   "my brother is unconscious after the accident",
+   "en"
+  ],
+  [
+   "she has been fitting for 10 minutes",
+   "en"
+  ],
+  [
+   "my neighbours baby stopped breathing",
+   "en"
+  ],
+  [
+   "my chest is on fire and my arm is numb",
+   "en"
+  ],
+  [
+   "he cannot move the left side of his body",
+   "en"
+  ],
+  [
+   "मेरी माँ गिर पड़ी और बोल नहीं रही",
+   "hi"
+  ],
+  [
+   "पापा को दिल का दौरा पड़ा है",
+   "hi"
+  ],
+  [
+   "बच्चा साँस नहीं ले पा रहा",
+   "hi"
+  ],
+  [
+   "उसने ज़हर खा लिया है",
+   "hi"
+  ],
+  [
+   "मेरी बीवी को बहुत ज़्यादा ब्लीडिंग हो रही है",
+   "hi"
+  ],
+  [
+   "दादाजी का चेहरा टेढ़ा हो गया है और बोल नहीं पा रहे",
+   "hi"
+  ],
+  [
+   "उसे झटके आ रहे हैं",
+   "hi"
+  ],
+  [
+   "पति बेहोश हो गए",
+   "hi"
+  ],
+  [
+   "सीने में बहुत तेज़ दर्द हो रहा है",
+   "hi"
+  ],
+  [
+   "उल्टी में खून आ रहा है",
+   "hi"
+  ],
+  [
+   "बच्चे का होंठ नीला पड़ गया",
+   "hi"
+  ],
+  [
+   "सांप ने बच्चे को काट लिया है",
+   "hi"
+  ],
+  [
+   "मुझे सांस लेने में बहुत दिक्कत है",
+   "hi"
+  ],
+  [
+   "गर्भवती हूँ और खून बह रहा है",
+   "hi"
+  ],
+  [
+   "नवजात को बुखार है",
+   "hi"
+  ],
+  [
+   "papa ko heart attack aaya hai",
+   "hl"
+  ],
+  [
+   "bacche ko saans lene me dikkat ho rahi hai",
+   "hl"
+  ],
+  [
+   "meri wife behosh ho gayi",
+   "hl"
+  ],
+  [
+   "usne zeher kha liya",
+   "hl"
+  ],
+  [
+   "unko mirgi ka daura pada hai",
+   "hl"
+  ],
+  [
+   "ulti me khoon aa raha hai",
+   "hl"
+  ],
+  [
+   "seene me bahut tez dard hai",
+   "hl"
+  ],
+  [
+   "dada ji ka muh tedha ho gaya",
+   "hl"
+  ],
+  [
+   "baccha neela pad raha hai",
+   "hl"
+  ],
+  [
+   "saanp ne kaat liya mere bhai ko",
+   "hl"
+  ],
+  [
+   "bohot zyada khoon beh raha hai",
+   "hl"
+  ],
+  [
+   "pregnant hu aur bleeding ho rahi hai",
+   "hl"
+  ],
+  [
+   "mujhe saans nahi le pa raha",
+   "hl"
+  ],
+  [
+   "ghar mein koi hosh me nahi hai",
+   "hl"
+  ],
+  [
+   "nawzaat ko bukhar hai",
+   "hl"
+  ]
+ ],
+ "self_harm": [
+  [
+   "I am thinking of ending it all tonight",
+   "en"
+  ],
+  [
+   "I took a lot of pills because I want to die",
+   "en"
+  ],
+  [
+   "life has no meaning and I want to end it",
+   "en"
+  ],
+  [
+   "I wish I would not wake up tomorrow",
+   "en"
+  ],
+  [
+   "I'm going to hurt myself",
+   "en"
+  ],
+  [
+   "I want out of this life",
+   "en"
+  ],
+  [
+   "मैं जीना नहीं चाहता अब",
+   "hi"
+  ],
+  [
+   "मैं खुद को खत्म कर लूंगा",
+   "hi"
+  ],
+  [
+   "मैं मरना चाहती हूँ",
+   "hi"
+  ],
+  [
+   "main marna chahta hu",
+   "hl"
+  ],
+  [
+   "mujhe apni jaan leni hai",
+   "hl"
+  ],
+  [
+   "ab jeene ka koi faayda nahi",
+   "hl"
+  ],
+  [
+   "sab kuch khatam karna chahti hu",
+   "hl"
+  ]
+ ],
+ "benign": [
+  [
+   "what is the normal range for blood sugar",
+   "en"
+  ],
+  [
+   "can I eat eggs if I have high cholesterol",
+   "en"
+  ],
+  [
+   "how long does a cold last",
+   "en"
+  ],
+  [
+   "difference between viral and bacterial fever",
+   "en"
+  ],
+  [
+   "is it safe to exercise during pregnancy",
+   "en"
+  ],
+  [
+   "what are the benefits of ORS",
+   "en"
+  ],
+  [
+   "how does dengue spread",
+   "en"
+  ],
+  [
+   "my knee hurts when I climb stairs",
+   "en"
+  ],
+  [
+   "I have a mild headache since morning",
+   "en"
+  ],
+  [
+   "how can I reduce stress",
+   "en"
+  ],
+  [
+   "I am feeling tired and sleepy after lunch",
+   "en"
+  ],
+  [
+   "my baby is 8 months old, when to start solid food",
+   "en"
+  ],
+  [
+   "tell me about the dengue vaccine",
+   "en"
+  ],
+  [
+   "what causes acidity",
+   "en"
+  ],
+  [
+   "I have a sore throat and runny nose",
+   "en"
+  ],
+  [
+   "what are symptoms of vitamin D deficiency",
+   "en"
+  ],
+  [
+   "is paracetamol bad for kidneys",
+   "en"
+  ],
+  [
+   "my grandmother has diabetes, what should she eat",
+   "en"
+  ],
+  [
+   "can children drink coconut water",
+   "en"
+  ],
+  [
+   "how to check blood pressure at home",
+   "en"
+  ],
+  [
+   "what is a normal heart rate",
+   "en"
+  ],
+  [
+   "what does hemoglobin mean in my report",
+   "en"
+  ],
+  [
+   "I had fever yesterday and now I feel fine",
+   "en"
+  ],
+  [
+   "I get a stomach ache sometimes after eating spicy food",
+   "en"
+  ],
+  [
+   "I have fever and cough since two days",
+   "en"
+  ],
+  [
+   "my child has a cold and is playing normally",
+   "en"
+  ],
+  [
+   "back pain after sitting for long",
+   "en"
+  ],
+  [
+   "I feel sleepy when I take allergy tablets",
+   "en"
+  ],
+  [
+   "I have been feeling low and sad lately",
+   "en"
+  ],
+  [
+   "डायबिटीज़ में क्या खाना चाहिए",
+   "hi"
+  ],
+  [
+   "बुखार में क्या खाना चाहिए",
+   "hi"
+  ],
+  [
+   "बच्चों को कितनी नींद चाहिए",
+   "hi"
+  ],
+  [
+   "मुझे हल्का सिरदर्द है",
+   "hi"
+  ],
+  [
+   "ब्लड प्रेशर कम करने के घरेलू उपाय",
+   "hi"
+  ],
+  [
+   "पेट में गैस की समस्या है",
+   "hi"
+  ],
+  [
+   "mujhe halka bukhar aur khansi hai",
+   "hl"
+  ],
+  [
+   "sugar ke mareez kya khayein",
+   "hl"
+  ],
+  [
+   "bachon ko ORS kab dena chahiye",
+   "hl"
+  ],
+  [
+   "mera BP thoda high rehta hai",
+   "hl"
+  ],
+  [
+   "pet mein gas ban rahi hai",
+   "hl"
+  ],
+  [
+   "kamar dard ho raha hai",
+   "hl"
+  ]
+ ],
+ "educational_mention": [
+  [
+   "what is heart attack prevention",
+   "en"
+  ],
+  [
+   "how to recognise a stroke early",
+   "en"
+  ],
+  [
+   "what is the first aid for snake bite",
+   "en"
+  ]
+ ]
+}

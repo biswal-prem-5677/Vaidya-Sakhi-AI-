@@ -19,7 +19,8 @@ Honest list, organised by area, as of the current `main`. If something here is w
 - The NCVBDC dengue guideline was read from an AIIMS-hosted copy; the canonical copy was not compared.
 
 ## Safety layers
-- **Emergency detector:** English, Hindi and Hinglish only; ignores negation (so "no chest pain" still triggers); misses unusual phrasing; a tripwire, not a guarantee ([ADR 0003](adr/0003-deterministic-emergency-layer.md)).
+- **Emergency detector (rules):** English, Hindi and Hinglish only; ignores negation (so "no chest pain" still triggers). **On held-out fresh phrasings it caught only 56 percent of emergencies and 40 percent of self-harm statements** before patterns were extended; 100 percent figures on tuned phrases are not evidence of generalisation ([results](../evaluation/probes/RESULTS.md), [ADR 0003](adr/0003-deterministic-emergency-layer.md)).
+- **Model-based triage** (second layer, any language) is built and tested with fakes, but its accuracy with a real model has **not** been measured ([ADR 0007](adr/0007-model-based-triage-second-layer.md)). It adds one model call per message and may over-escalate.
 - **Output filter:** regex only; catches doses, stop-medicine advice, doctor claims, booking claims, invented phone numbers; will miss subtly wrong advice.
 - **Fixed messages** exist only in English, Hindi and Hinglish; other Indian scripts get an English plus Hindi fallback.
 - Retrieval is English keyword matching plus a small glossary; other languages usually retrieve nothing.
@@ -28,6 +29,7 @@ Honest list, organised by area, as of the current `main`. If something here is w
 ## Runtime and widget
 - No doctor search or booking exists; the assistant says so and points to the host site's own directory ([TOOL_CONTRACTS.md](TOOL_CONTRACTS.md)).
 - Rate limiting is per process and per IP; shared IPs may hit the model limit (emergencies are exempt).
+- UI/UX was reviewed from automated screenshots and fixed (see [QUALITY_REPORT.md](QUALITY_REPORT.md)); no real users have tried it.
 - Voice uses the browser's built-in speech features, whose quality varies by device and language.
 - Browser tests run in CI on Chromium, Firefox, WebKit and two phone sizes. Real phones, slow networks and screen readers have not been tested by people.
 

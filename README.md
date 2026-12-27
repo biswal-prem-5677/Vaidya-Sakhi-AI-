@@ -22,7 +22,7 @@ A multilingual **health-information assistant** (chat and voice) that can be emb
 ## What it does
 
 - **Answers general health questions** in plain language, in the language the person writes in, and says clearly what it cannot do.
-- **Recognizes emergencies first.** A rule-based detector (English, Hindi, Hinglish) answers chest pain, trouble breathing, bleeding, self-harm statements and similar with a pre-written **112 / support message, without calling the AI model**, so it cannot be talked out of it.
+- **Recognizes emergencies first.** A rule-based detector (English, Hindi, Hinglish) plus a model-based safety check (any language) answer chest pain, trouble breathing, bleeding, self-harm statements and similar with a pre-written **112 / support message, without calling the AI model**, so it cannot be talked out of it.
 - **Blocks unsafe AI replies** (doses, "stop your medicine", claims to be a doctor, fake booking confirmations, invented phone numbers) and replaces them with a safe message.
 - **Grounds answers in labelled evidence notes** taken from public sources (WHO, India's NCVBDC and MoHFW), with the source and review status always recorded.
 - **Embeds with one script tag**: an accessible chat widget with an always-visible tap-to-call 112 strip, no cookies or browser storage, and text-only rendering.
@@ -36,7 +36,9 @@ flowchart LR
   W --> S[Server]
   S --> D{Emergency or crisis wording?}
   D -- yes --> C["Fixed 112 / support message<br/>(AI model is NOT called)"]
-  D -- no --> M["AI model + labelled evidence notes"]
+  D -- no --> T{"Model safety triage<br/>(any language)"}
+  T -- yes --> C
+  T -- no --> M["AI model + labelled evidence notes"]
   M --> F{Output safety filter}
   F -- unsafe --> B[Safe replacement message]
   F -- ok --> R[Reply]
@@ -73,7 +75,7 @@ Full guide, CSP notes, privacy duties of the host page and a go-live test list: 
 | Evidence base | 13 public sources, 49 evidence records, 5 of 26 medical areas; all awaiting clinical review ([coverage](sources/reports/coverage_matrix.json)) |
 | Draft sample conversations | 42 records (English, Hindi, Hinglish), unreviewed |
 | Clinical and native-language review | **Not done.** A one-file [review packet](docs/review/CLINICAL_REVIEW_PACKET.html) is ready for a doctor |
-| Real-model safety evaluation | Tool ready ([`tools/eval_live.py`](tools/eval_live.py)); **not yet run** |
+| Real-model safety evaluation | Tool ready ([`tools/eval_live.py`](tools/eval_live.py)); **not yet run**. Measured results so far: [docs/QUALITY_REPORT.md](docs/QUALITY_REPORT.md) |
 | Doctor search and booking | Not built (the host site provides its own directory) |
 | Regulatory, legal, security audit | Planned, not done ([roadmap](docs/REGULATORY_ROADMAP.md)) |
 

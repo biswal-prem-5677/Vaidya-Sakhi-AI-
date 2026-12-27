@@ -17,6 +17,8 @@ Everything is plain Markdown in this folder unless noted. If you are new, read t
 - [MULTILINGUAL_QA_WORKFLOW.md](MULTILINGUAL_QA_WORKFLOW.md): native-language review and voice checks
 - [SAFETY_EVALUATION_FRAMEWORK.md](SAFETY_EVALUATION_FRAMEWORK.md): how safety is tested, hard-fail rules
 - [review/CLINICAL_REVIEW_PACKET.html](review/CLINICAL_REVIEW_PACKET.html): the one-file review form for a doctor (open in a browser)
+- [QUALITY_REPORT.md](QUALITY_REPORT.md): measured results: tests, detector probes, reply readability, UI/UX findings
+- [../evaluation/probes/RESULTS.md](../evaluation/probes/RESULTS.md): held-out detector probe results
 - [../risk/hazard_log.json](../risk/hazard_log.json): the hazards, mitigations and test links (machine-readable)
 
 ## Engineering

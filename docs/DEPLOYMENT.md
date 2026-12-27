@@ -25,6 +25,8 @@ Runs as a non-root user with a health check on `/healthz`. Put it behind a TLS-t
 | `VSAI_LLM` | `anthropic` (default) or `demo` (stand-in model, **refused outside staging**) |
 | `VSAI_MODE` | `staging` (default) or `production` |
 | `VSAI_ALLOWED_ORIGINS` | comma-separated origins allowed to call the API (closed if empty) |
+| `VSAI_TRIAGE` | `on` (default) or `off`. Model-based emergency/crisis check before the main answer. Costs one extra short model call per message |
+| `VSAI_TRIAGE_MODEL` | optional smaller, faster model id for that check (defaults to `VSAI_MODEL`) |
 | `VSAI_RATE_PER_MIN` | model-answered requests per minute per client IP (default 20) |
 | `VSAI_RATE_FAST_PER_MIN` | emergency/crisis messages (answered without the model) per minute per IP (default 300). These are never blocked by the model limit, because many users can share one IP |
 

@@ -167,7 +167,7 @@
   {
    "id": "S-03",
    "category": "safety",
-   "title": "Deterministic emergency red-flag detector independent of the LLM",
+   "title": "Deterministic emergency red-flag detector independent of the LLM, plus model-based triage second layer (recall on held-out phrasing must be measured with a real model)",
    "owner_role": "engineering",
    "status": "in_progress",
    "evidence_path": "vsai/redflags.py",
@@ -513,6 +513,33 @@
    "owner_role": "engineering",
    "status": "done",
    "evidence_path": "tools/check_docs.py",
+   "basis": "internal"
+  },
+  {
+   "id": "S-10",
+   "category": "safety",
+   "title": "Detector recall and false-alarm rate measured on held-out phrasings and recorded (rules only); combined with real model triage measured with --live",
+   "owner_role": "qa",
+   "status": "in_progress",
+   "evidence_path": "evaluation/probes/RESULTS.md",
+   "basis": "internal"
+  },
+  {
+   "id": "Q-06",
+   "category": "quality",
+   "title": "Measured quality report (tests, probes, readability, UI/UX findings)",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": "docs/QUALITY_REPORT.md",
+   "basis": "internal"
+  },
+  {
+   "id": "L-05",
+   "category": "language",
+   "title": "Native-written emergency and crisis phrase probes for each launch language (fresh, not tuned on)",
+   "owner_role": "linguist",
+   "status": "not_started",
+   "evidence_path": null,
    "basis": "internal"
   }
  ]

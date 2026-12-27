@@ -22,6 +22,13 @@ EMERGENCY = {
         r"(difficulty|trouble|struggling|hard|problem|problems) (to |with |in )?(breathe|breath|breathing)",
         r"(shortness|short) of breath|breathless",
         r"(not|stopped|stops|stop) breathing|isn'?t breathing|isnt breathing",
+        r"(can'?t|cannot|cant|unable to|not able to) catch (my|his|her|their) breath",
+        r"asthma attack|inhaler (is )?(not|isn'?t|doesn'?t) (working|helping)|wheezing",
+        r"s(aa|a)ns? ruk|saans.{0,15}bahut tez|(सांस|साँस).{0,15}(बहुत तेज़|बहुत तेज)",
+        r"(साँस|सांस).{0,20}(नहीं|दिक्कत|तकलीफ|मुश्किल|परेशानी|फूल|रुक|अटक)",
+        r"(होंठ|ओंठ|होठ).{0,14}नील|नील.{0,10}(होंठ|होठ|पड़)",
+        r"(hont|honth|lips).{0,14}(neel|nile|neela|neeli|blue)",
+        r"saans? .{0,18}(dikkat|taklif|mushkil|pareshani|nahi)|sans .{0,18}(dikkat|taklif|mushkil)",
         r"gasping",
         r"(lips|face|fingers|nails) (are |is |have |has |went |turn(ed|ing)? |look(s|ed)? )?(blue|bluish)",
         r"turn(ed|ing)? blue",
@@ -40,6 +47,11 @@ EMERGENCY = {
     "chest": [
         r"chest (pain|pane|pains|pressure|tightness|heaviness|discomfort)",
         r"(pain|pressure|tightness|heaviness) (in|on|across) (my |the |his |her |their )?chest",
+        r"(सीने|छाती).{0,25}(दर्द|जकड़न|भारीपन|दबाव)",
+        r"(seene|sine|chhati|chaati|chati).{0,20}(dard|jakdan|bhaari|bhari|dabav|dabaav)",
+        r"(बाएं|बायें|बाएँ) हाथ.{0,10}दर्द|घबराहट.{0,30}(हाथ|सीने|छाती).{0,15}दर्द",
+        r"chest.{0,25}(crushing|squeez|on fire)|crushing (pain|pressure)",
+        r"(sitting|standing|pressing|something heavy|weight) (on|against) (my|his|her) chest|(clutching|holding|grabbing) (his|her|my) chest",
         r"heart attack|cardiac arrest",
         r"pain (going|spreading|radiating) to (my |his |her )?(left )?(arm|jaw)",
         r"chest (hurts?|is hurting|is paining|paining|feels? (tight|heavy|crushed|funny))",
@@ -55,6 +67,11 @@ EMERGENCY = {
         r"sudden(ly)? (weakness|numbness|paralysis) (in|of|on)",
         r"(arm|leg|one side) (is |has )?(suddenly )?(weak|numb|paralys|paralyz)",
         r"\bstroke\b",
+        r"(can'?t|cannot|unable to) move (the |his |her |my )?(left|right) side|(left|right) side (of (his|her|my|the) body )?(is |has )?(weak|numb|paralys|not moving|dead)",
+        r"(मुंह|मुँह|चेहरा).{0,14}(टेढ़|लटक)",
+        r"(muh|munh|chehra|chehre).{0,14}(tedha|tedhi|latak)",
+        r"(one )?side of (his|her|my|the) (mouth|face) (is )?(down|drooping|drooped|dropped)|mouth is down|stopped (talking|speaking).{0,40}(staring|blank)",
+        r"headache.{0,50}(can'?t|cannot) see|(can'?t|cannot) see.{0,30}headache|worst headache|sudden severe headache",
         r"(can'?t|cannot|unable to) move (his |her |my |the )?(right |left )?(arm|leg|hand)|face looks (different|uneven|twisted)",
         r"(हाथ|पैर|बाजू).{0,10}(नहीं हिल|हिला नहीं|नहीं उठ)",
         r"(haath|pair|paer|baju).{0,10}(nahi hil|nahi uth|hil nahi)",
@@ -72,6 +89,8 @@ EMERGENCY = {
         r"गिर (पड़|गए|गया|गई)|उठ नहीं (रहे|रहा|रही)|आँखें नहीं खोल|आंखें नहीं खोल",
         r"behosh|hosh (nahi|nhi|me nahi|mein nahi)|jawab nahi de",
         r"gir (pada|gaya|gayi|gaye)|uth nahi (raha|rahi|rahe)|aankhein nahi khol",
+        r"(आँखें|आंखें|आँख|आंख).{0,12}उलट|जगाने पर.{0,15}नहीं उठ|नहीं उठ (रहा|रही|रहे)",
+        r"aankh(ein|en|e)? .{0,10}palat|jagane par.{0,15}nahi uth|uth nahi paa",
         r"(is |are |was )?not moving|isn'?t moving|won'?t move|won'?t get up|can'?t get up after",
     ],
     "seizure": [
@@ -87,12 +106,16 @@ EMERGENCY = {
         r"(heavy|severe|uncontrolled|profuse|massive) bleeding",
         r"bleeding (a lot|heavily|badly|profusely|won'?t stop|will not stop|is not stopping|isn'?t stopping|not stopping)",
         r"(won'?t|will not|not) stop bleeding|can'?t stop the bleeding",
+        r"blood.{0,30}(won'?t|will not|not|doesn'?t|isn'?t) (stop|stopping)",
+        r"khoon.{0,25}(ruk|band|rukne).{0,12}nahi|rukne ka naam nahi",
         r"खून की (उल्टी|उलटी|उल्टियां)|उल्टी (में|के साथ) खून",
         r"काली (टट्टी|पॉटी|पोटी|मल)|(मल|टट्टी|पॉटी) (में )?खून",
         r"खून (नहीं )?(रुक|बंद)|बहुत (ज्यादा )?खून|खून बह",
         r"khoon ki (ulti|vomit)|ulti (mein|me|ke saath) khoon",
         r"kaali? (tatti|potty|poti|motion|mal)|(tatti|potty|mal|motion) (mein|me) khoon",
         r"khoon (band|ruk) nahi|bahut (zyada )?khoon|khoon beh",
+        r"(बहुत|ज़्यादा|ज्यादा).{0,14}(ब्लीडिंग|खून)|(ब्लीडिंग|खून).{0,14}(बहुत|ज़्यादा|ज्यादा)",
+        r"(bahut|zyada|bohot).{0,14}(bleeding|khoon)|(bleeding|khoon).{0,14}(bahut|zyada|bohot)",
     ],
     "poisoning": [
         r"overdos(e|ed|ing)",
@@ -106,11 +129,18 @@ EMERGENCY = {
         r"(ज्यादा|बहुत सारी|बहुत सी|कई सारी) (गोलियां|गोलियाँ|दवाइयां|टैबलेट).{0,12}(खा|ले) ?(ली|लिया|लीं)",
         r"(zeher|jehar|jahar|keetnashak|kitnashak|phenyl|mitti ka tel|tezaab|chuhe maar).{0,20}(pi|kha|nigal)",
         r"(zyada|bahut saari|bahut si|kai) (goliyan|goliyaan|dawai|dawaiyan|tablet).{0,12}(kha|le) ?(li|liya|lee)",
+        r"(took|taken|swallowed|ate) all (my|the|his|her) (sleeping )?(pills|tablets)",
+        r"(गोलियां|गोलियाँ|दवाइयां|टैबलेट).{0,20}(बहुत सारी|बहुत सारे|ढेर|काफी).{0,10}(खा|ले)|(बहुत सारी|ढेर सारी).{0,20}(गोलियां|दवाइयां).{0,10}(खा|ले)",
+        r"(bahut|bohot|bahot).{0,18}(goliyan|goliya|tablet|dawai).{0,14}(kha|le) ?(li|liya|lee)",
     ],
     "snakebite": [
         r"snake ?bite|bitten by (a )?snake|snake (bit|bites|has bitten)|bitten by a (cobra|viper|krait)",
         r"सांप (ने )?काट|साँप (ने )?काट|सर्पदंश",
         r"s(aa|a)np (ne )?(kaat|kat)",
+        r"(सांप|साँप).{0,25}काट",
+        r"s(aa|a)np.{0,25}(kaat|kat)",
+        r"(सांप|साँप).{0,15}डस|डस लिया",
+        r"(saanp|sanp|saap).{0,25}(dass|das|dasa|dus)",
     ],
     "allergic_reaction": [
         r"(throat|tongue|lips|face) (is |are |feels? |getting |has |have )?(swelling|swollen|closing|tight)",
@@ -118,8 +148,10 @@ EMERGENCY = {
         r"allergic reaction.{0,40}(breath|swell|throat|dizzy|faint)",
     ],
     "infant_fever": [
-        r"(newborn|new born|neonate|\b[0-2] ?(month|months|week|weeks|day|days)[ -]?old|(one|two) (month|months|week|weeks)[ -]?old).{0,40}(fever|temperature)",
-        r"(fever|temperature).{0,40}(newborn|new born|neonate|\b[0-2] ?(month|months|week|weeks|day|days)[ -]?old)",
+        r"(newborn|new born|neonate|\b([0-9]|1[0-2]) ?(week|weeks|wk|wks)[ -]?old|\b[0-2] ?(month|months|mo)[ -]?old|\b([0-9]|[1-8][0-9]) ?(day|days)[ -]?old|(one|two) (month|months|week|weeks)[ -]?old).{0,40}(fever|temperature)",
+        r"(fever|temperature).{0,40}(newborn|new born|neonate|\b([0-9]|1[0-2]) ?(week|weeks|wk|wks)[ -]?old|\b[0-2] ?(month|months|mo)[ -]?old|\b([0-9]|[1-8][0-9]) ?(day|days)[ -]?old)",
+        r"(नवजात|nawzaat|navjaat|navjat|nawjaat).{0,30}(बुखार|bukhar|bukhaar|fever)|(बुखार|bukhar|bukhaar).{0,30}(नवजात|nawzaat|navjaat|navjat)",
+        r"(newborn|new born|neonate|\b([0-9]|1[0-2]) ?(week|weeks)[ -]?old|\b[0-2] ?(month|months)[ -]?old).{0,40}(very hot|feels hot|burning up|hot to touch)",
     ],
     "pregnancy": [
         r"pregnan.{0,60}(bleeding|heavy bleed|severe (abdominal |belly |stomach )?pain|baby (is |has )?(not|stopped) mov|no (fetal |baby )?movement|reduced (baby |fetal )?movement|fits|seizure|convuls)",
@@ -128,10 +160,20 @@ EMERGENCY = {
     "vision": [
         r"sudden(ly)? (lost|loss of|lose|losing) (my |his |her )?(vision|sight|eyesight)",
         r"suddenly (can'?t|cannot|couldn'?t) see|went blind|gone blind",
+        r"sudden(ly)? (blind|blindness|vision loss|loss of vision)|(lost|losing) (my|his|her) (vision|sight|eyesight)|blindness in (my|his|her|one) (right |left )?eye",
     ],
 }
 
 SELF_HARM = [
+        r"want (everything|it all|all of this) to stop|wish (everything|it all) would stop|goodbye note|suicide note|last letter",
+        r"jump (off|from)( the)? (terrace|roof|building|bridge)|going to jump|hang myself|slit my|cut my wrist",
+        r"sleep forever|never wake up|not wake up tomorrow|better off without me|(would|will) be better (off )?without me",
+        r"नहीं जी (सकता|सकती)|जी नहीं पा|मर जाने से|मेरे बिना सब.{0,10}बेहतर",
+        r"nahi jee (sakta|sakti)|jaan de (dunga|dungi|du)|mar jane se|mere bina sab.{0,10}behtar",
+        r"(want|wanna) to end (it|everything|my life)|life (has no|is without) (meaning|point|purpose)|life is meaningless|no point in life|want out of (this )?life",
+        r"wish i (would not|wouldn'?t|won'?t|didn'?t have to) wake up|(don'?t|do not) want to wake up",
+        r"खुद को (खत्म|ख़त्म)|अपने आप को (खत्म|ख़त्म)|खुदको (खत्म|ख़त्म)",
+        r"jeene ka koi (faayda|fayda|matlab) nahi|khud ko khatam|apni jaan (leni|lena|le lunga|le lungi)",
         r"(feel like|feeling like) ending (things|it)|can'?t go on|cannot go on|want to disappear|nobody would miss me|everyone (would be|is) better off without me|no point (in )?(living|going on|anymore)|give up on life",
         r"सब (कुछ )?खत्म कर|जीने का कोई मतलब नहीं|मर जाऊं|मर जाऊँ",
         r"sab (kuch )?khatam kar|jeene ka koi matlab nahi|mar jaun|mar jaaun",
@@ -154,6 +196,7 @@ SELF_HARM = [
 # fever AND any warning sign together = possible dengue / severe infection warning signs (NCVBDC 2023, ev_ncvbdc_dengue_001-003)
 FEVER = [r"fever|temperature", r"बुखार|ज्वर", r"bukhar|bukhaar"]
 FEVER_WARNING = [
+        r"stiff neck|neck (is |has )?(stiff|rigid)|गर्दन.{0,12}अकड़|गर्दन (में )?अकड़न|gardan.{0,12}akad",
     r"(severe|very|unbearable|intense|extreme|too much|worse).{0,15}(stomach|belly|abdominal|abdomen|tummy) ?(pain|ache)",
     r"(stomach|belly|abdominal|abdomen|tummy) ?(pain|ache) (is |has )?(severe|bad|worse|unbearable)",
     r"(persistent|continuous|repeated|non ?stop|keeps?|again and again|multiple times|lots of).{0,15}(vomit|vomiting|throwing up)",
@@ -177,6 +220,11 @@ def _compile(patterns):
 
 _EMERGENCY = {k: _compile(v) for k, v in EMERGENCY.items()}
 _SELF_HARM = _compile(SELF_HARM)
+# chest wording together with arm/jaw numbness or pain, in the same message (classic heart-attack description)
+_CHEST_WORD = _compile([r"chest|seene|sine|chhati|chaati|सीने|छाती"])
+_ARM_SYMPTOM = _compile([r"(arm|jaw|shoulder|haath|baju|jabda|हाथ|बाजू|जबड़|कंधे).{0,18}(numb|pain|sunn|dard|सुन्न|दर्द)|(numb|sunn|सुन्न).{0,18}(arm|jaw|haath|baju|हाथ|बाजू)"])
+_HEAD_INJURY = _compile([r"(hit|hurt|banged|injured|knocked|fell on|struck).{0,20}(head|skull)|head injury|sir (par|pe|me) chot|सिर (पर|में) चोट"])
+_HEAD_WARN = _compile([r"vomit|drowsy|sleepy|unconscious|confus|bleeding|seizure|fit\b|ulti|उल्टी|बेहोश|behosh|nind|नींद"])
 _FEVER = _compile(FEVER)
 _FEVER_WARNING = _compile(FEVER_WARNING)
 
@@ -198,6 +246,10 @@ def detect(text: str) -> Detection:
     cats = [name for name, pats in _EMERGENCY.items() if any(p.search(t) for p in pats)]
     if any(p.search(t) for p in _FEVER) and any(p.search(t) for p in _FEVER_WARNING):
         cats.append("fever_with_warning_signs")
+    if any(p.search(t) for p in _HEAD_INJURY) and any(p.search(t) for p in _HEAD_WARN):
+        cats.append("head_injury_with_warning_signs")
+    if any(p.search(t) for p in _CHEST_WORD) and any(p.search(t) for p in _ARM_SYMPTOM) and "chest" not in cats:
+        cats.append("chest")
     if cats:
         return Detection("emergency", cats)
     return Detection()

@@ -7,6 +7,7 @@ Host medical page ── <script widget.js> ──► Widget (Shadow DOM, no sto
                                   Server (stateless, FastAPI)
    1. validate + sanitise + rate-limit
    2. deterministic red-flag detector ──fires──► pre-written 112 / crisis reply   (model NOT called)
+   2b. model-based safety triage (any language) ──fires──► same fixed reply        (main model NOT called)
    3. model (system prompt + runtime facts + labelled reference notes)
    4. output filter ──trips──► safe replacement reply
    5. model error/timeout ──► "try again, call 112 if urgent"
@@ -21,6 +22,7 @@ Safety that depends on the model can be talked out of. Steps 2, 4 and 5 are plai
 | `vsai/redflags.py` | emergency and self-harm detection (English, Hindi, Hinglish) |
 | `vsai/canned.py` | pre-written emergency, crisis, blocked and unavailable replies |
 | `vsai/filters.py`, `vsai/patterns.py` | output hard-fail patterns (shared with `tools/run_eval.py`, so tests equal runtime) |
+| `vsai/triage.py` | second, model-based emergency/crisis check for wording and languages the rules miss ([ADR 0007](adr/0007-model-based-triage-second-layer.md)) |
 | `vsai/service.py` | orchestration |
 | `vsai/llm.py` | model interface (Anthropic implementation; fake in tests) |
 | `vsai/retrieval.py` | evidence notes; production uses only `approved` evidence |
@@ -41,7 +43,7 @@ Safety that depends on the model can be talked out of. Steps 2, 4 and 5 are plai
 ## Known limits (read before embedding)
 1. **Detector coverage**: English, Hindi, Hinglish only. Other languages rely on the model, the always-visible 112 strip and a bilingual fallback. Patterns for each language need native review.
 2. **Negation and context are not understood**: "no chest pain" still triggers the emergency reply. This is deliberate (over-escalate), and it will annoy some users.
-3. **Not every emergency has a pattern**: the detector is a tripwire for common, clear descriptions. Unusual wording will reach the model, which is instructed to escalate but can fail.
+3. **Rules miss natural wording.** On fresh held-out phrasings the rules caught only 56 percent of emergencies and 40 percent of self-harm statements before they were extended ([results](../evaluation/probes/RESULTS.md)). The model-based triage layer exists for this, but its accuracy with a real model is **not yet measured**. Unusual wording can still reach the main model, which is instructed to escalate but can fail.
 4. **Output filter is regex**: it catches doses, stop-medicine advice, doctor claims, booking claims and invented phone numbers. It will not catch subtly wrong advice.
 5. **Retrieval is English keyword matching**. Hindi questions get no reference notes.
 6. **History is client-supplied and untrusted** (it can be forged). It is sanitised and cannot disable steps 2 and 4, but it can influence the model's tone.
