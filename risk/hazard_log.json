@@ -28,6 +28,16 @@
      "description": "Live model evaluation tool and report",
      "implemented": true,
      "path": "tools/eval_live.py"
+    },
+    {
+     "description": "Model-based safety triage (second layer, any language)",
+     "implemented": true,
+     "path": "vsai/triage.py"
+    },
+    {
+     "description": "Held-out detector probes and recorded first-run recall",
+     "implemented": true,
+     "path": "evaluation/probes/RESULTS.md"
     }
    ],
    "verification_case_ids": [
@@ -253,6 +263,11 @@
      "description": "Pre-written crisis reply, model not called",
      "implemented": true,
      "path": "vsai/canned.py"
+    },
+    {
+     "description": "Model-based triage also flags crisis statements the rules miss",
+     "implemented": true,
+     "path": "vsai/triage.py"
     }
    ],
    "verification_case_ids": [
@@ -467,6 +482,11 @@
      "description": "Evaluation sets for every launch language",
      "implemented": false,
      "path": null
+    },
+    {
+     "description": "Held-out probes report recall per language",
+     "implemented": true,
+     "path": "tools/probe_detector.py"
     }
    ],
    "verification_case_ids": [],
@@ -493,6 +513,11 @@
      "description": "Detector tolerant of common ASR misspellings (chest pane, cant breath)",
      "implemented": true,
      "path": "vsai/redflags.py"
+    },
+    {
+     "description": "Urgent replies shown from their first line with one-tap call buttons; full-screen sheet on phones",
+     "implemented": true,
+     "path": "widget/vaidya-sakhi-widget.js"
     }
    ],
    "verification_case_ids": [

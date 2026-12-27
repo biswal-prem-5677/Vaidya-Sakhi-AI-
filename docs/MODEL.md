@@ -9,6 +9,7 @@
 | Language model | A general-purpose model (model id set by `VSAI_MODEL`, no default) called through the provider's API | `vsai/llm.py` | Not trained by us. Not yet evaluated by us (needs an API key; see [`tools/eval_live.py`](../tools/eval_live.py)) |
 | Behaviour instructions | The system prompt that tells the model its role, languages, tone, emergency rules, medicine rules, crisis handling | [`prompts/assistant_system_prompt.md`](../prompts/assistant_system_prompt.md) | Draft, unreviewed by clinicians or a psychiatrist |
 | Emergency detector | Deterministic rules for English, Hindi, Hinglish; runs before the model | `vsai/redflags.py` | Built, tested, unreviewed |
+| Model safety triage | A short, separate model call that flags emergencies and crisis in any language when the rules did not | `vsai/triage.py` | Built and tested with fakes; **accuracy with a real model not measured** |
 | Output filter | Regex tripwires for doses, stop-medicine advice, doctor claims, booking claims, invented phone numbers | `vsai/filters.py`, `vsai/patterns.py` | Built, tested |
 | Evidence retrieval | Finds relevant evidence records and shows them to the model as labelled background notes | `vsai/retrieval.py`, `vsai/glossary.py` | Built; 49 records; English keyword matching plus a small Hindi/Hinglish glossary |
 | Fixed messages | Pre-written emergency, crisis, blocked and unavailable replies | `vsai/canned.py` | Draft, unreviewed |

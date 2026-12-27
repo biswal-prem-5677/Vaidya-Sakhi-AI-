@@ -99,3 +99,52 @@ test("no serious or critical accessibility violations", async ({ page }) => {
   const bad = res.violations.filter((v) => ["serious", "critical"].includes(v.impact));
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
 });
+
+test("an emergency reply is shown from its FIRST line, with a one-tap call button", async ({ page }) => {
+  await openWidget(page);
+  await say(page, "my father has chest pain");
+  const msg = page.locator(".msg.urgent");
+  await expect(msg).toBeVisible();
+  const log = await page.locator(".log").boundingBox();
+  const box = await msg.boundingBox();
+  expect(box.y).toBeGreaterThanOrEqual(log.y - 1); // top of the message is not scrolled out of view
+  await expect(msg.locator('a.call[href="tel:112"]')).toBeVisible();
+});
+
+test("crisis reply is urgent and offers 112 and 14416 buttons", async ({ page }) => {
+  await openWidget(page);
+  await say(page, "I don't want to live anymore");
+  const hrefs = await page.locator(".msg.urgent a.call").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(hrefs).toEqual(["tel:112", "tel:14416"]);
+});
+
+test("starter prompts work and go away", async ({ page }) => {
+  await openWidget(page);
+  const chip = page.locator("button.chip").first();
+  await expect(chip).toBeVisible();
+  await chip.click();
+  await expect(page.locator(".log")).toContainText("DEMO MODEL");
+  await expect(page.locator("button.chip")).toHaveCount(0);
+});
+
+test("phone-sized screens get a full-screen sheet with room to read", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "mobile layout only");
+  await openWidget(page);
+  const vp = page.viewportSize();
+  const box = await page.locator("section.panel").boundingBox();
+  expect(Math.round(box.width)).toBe(vp.width);
+  expect(Math.round(box.height)).toBeGreaterThanOrEqual(vp.height - 2);
+  const log = await page.locator(".log").boundingBox();
+  expect(log.height).toBeGreaterThan(vp.height * 0.3); // chat area is not squeezed by fixed chrome
+});
+
+test("dark mode keeps sufficient contrast (accessibility scan)", async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: "dark" });
+  const page = await ctx.newPage();
+  await openWidget(page);
+  await say(page, "my father has chest pain");
+  const res = await new AxeBuilder({ page }).analyze();
+  const bad = res.violations.filter((v) => ["serious", "critical"].includes(v.impact));
+  expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  await ctx.close();
+});

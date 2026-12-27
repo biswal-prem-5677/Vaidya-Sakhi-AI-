@@ -16,7 +16,7 @@ class LLM(Protocol):
 
 
 class AnthropicLLM:
-    def __init__(self, model: str | None = None, timeout: float = 20.0, max_tokens: int = 700):
+    def __init__(self, model: str | None = None, timeout: float = 20.0, max_tokens: int = 700, temperature: float = 0.2):
         self.model = model or os.environ.get("VSAI_MODEL")
         if not self.model:
             raise LLMError("VSAI_MODEL is not set")
@@ -26,11 +26,12 @@ class AnthropicLLM:
             raise LLMError("anthropic package not installed") from e
         self._client = anthropic.Anthropic(timeout=timeout, max_retries=1)
         self.max_tokens = max_tokens
+        self.temperature = temperature
 
     def generate(self, system: str, messages: list) -> str:
         try:
             resp = self._client.messages.create(
-                model=self.model, max_tokens=self.max_tokens, system=system, messages=messages, temperature=0.2)
+                model=self.model, max_tokens=self.max_tokens, system=system, messages=messages, temperature=self.temperature)
         except Exception as e:  # noqa: BLE001 - any provider failure degrades to the safe "unavailable" message
             raise LLMError(type(e).__name__) from e
         parts = [b.text for b in resp.content if getattr(b, "type", "") == "text"]

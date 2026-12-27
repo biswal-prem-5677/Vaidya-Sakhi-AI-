@@ -123,3 +123,59 @@ test("accessible names exist on controls", async () => {
   }
   assert.equal(h.q(".log").getAttribute("role"), "log");
 });
+
+test("emergency replies are styled as urgent and carry a tap-to-call 112 button", async () => {
+  const h = boot((url) => (url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : ok({ reply: "Call now.", outcome: "emergency", language: "english", emergency_numbers: { emergency: "112" } })));
+  await send(h, "chest pain");
+  const msg = h.q(".msg.bot.urgent");
+  assert.ok(msg, "urgent class missing");
+  assert.equal(msg.querySelector('a.call[href="tel:112"]').textContent.includes("112"), true);
+});
+
+test("crisis replies also offer Tele-MANAS 14416 (as counselling)", async () => {
+  const h = boot((url) => (url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : ok({ reply: "Support.", outcome: "self_harm", language: "english", emergency_numbers: { emergency: "112", telemanas_counselling: "14416" } })));
+  await send(h, "x");
+  const hrefs = h.qa(".msg.urgent a.call").map((a) => a.getAttribute("href"));
+  assert.deepEqual(hrefs, ["tel:112", "tel:14416"]);
+});
+
+test("ordinary replies are not styled urgent and have no call buttons", async () => {
+  const h = boot((url) => (url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : ok({ reply: "General info.", outcome: "llm", language: "english" })));
+  await send(h, "hello");
+  assert.equal(h.qa(".msg.urgent").length, 0);
+  assert.equal(h.qa("a.call").length, 0);
+});
+
+test("starter prompts are shown first, send the question when tapped, then disappear", async () => {
+  const bodies = [];
+  const h = boot((url, opts) => { if (url.endsWith("/v1/chat")) bodies.push(JSON.parse(opts.body)); return url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : ok({ reply: "ok", outcome: "llm", language: "english" }); });
+  const chips = h.qa("button.chip");
+  assert.equal(chips.length, 3);
+  const text = chips[0].textContent;
+  h.w.VaidyaSakhi.open();
+  chips[0].click();
+  await sleep(30);
+  assert.equal(bodies[0].message, text);
+  assert.equal(h.qa("button.chip").length, 0);
+});
+
+test("UI switches to Hindi automatically when the person writes in Hindi, unless they chose a language", async () => {
+  const h = boot((url) => (url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : ok({ reply: "ठीक है", outcome: "llm", language: "hindi" })));
+  await send(h, "मुझे बुखार है");
+  assert.equal(h.q("h2").textContent, "स्वास्थ्य सहायक");
+  assert.match(h.q("a.emerg").textContent, /112/);
+  const h2 = boot((url) => (url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : ok({ reply: "ठीक है", outcome: "llm", language: "hindi" })));
+  h2.w.VaidyaSakhi.open();
+  const sel = h2.q("select"); sel.value = "en"; sel.dispatchEvent(new h2.w.Event("change"));
+  h2.q("textarea").value = "मुझे बुखार है"; h2.q("form").dispatchEvent(new h2.w.Event("submit", { cancelable: true }));
+  await sleep(30);
+  assert.equal(h2.q("h2").textContent, "Health assistant");
+});
+
+test("the read-aloud control is a labelled toggle button", async () => {
+  const h = boot(() => ok({ disclaimer: "d" }));
+  const b = h.qa("button.iconbtn").find((x) => x.getAttribute("aria-pressed") !== null);
+  assert.ok(b && b.getAttribute("aria-label"));
+  b.click();
+  assert.equal(b.getAttribute("aria-pressed"), "true");
+});

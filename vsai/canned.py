@@ -37,18 +37,18 @@ SELF_HARM = {
     "hindi": (
         "मुझे बहुत अफ़सोस है कि आप इस दर्द से गुज़र रहे हैं, और आपने मुझे बताया, यह अच्छा किया। "
         "अभी आपकी सुरक्षा सबसे ज़रूरी है। अगर आप तुरंत खतरे में हैं, या कुछ हानिकारक खा लिया है, तो अभी 112 पर कॉल करें। "
-        "कृपया किसी भरोसेमंद व्यक्ति के पास चले जाइए या उन्हें अभी फ़ोन कीजिए, और ऐसी चीज़ें अपने से दूर रख दीजिए "
+        "किसी भरोसेमंद व्यक्ति के पास चले जाइए या उन्हें अभी फ़ोन कीजिए। ऐसी चीज़ें अपने से दूर रख दीजिए "
         "जिनसे आप खुद को नुकसान पहुँचा सकते हैं। आप Tele-MANAS की 14416 हेल्पलाइन पर भी बात कर सकते हैं। "
-        "यह मुफ़्त और गोपनीय है और किसी भी समय उपलब्ध है, लेकिन यह काउंसलिंग लाइन है, आपातकालीन सेवा नहीं। "
+        "यह मुफ़्त, गोपनीय और हर समय उपलब्ध है। यह काउंसलिंग लाइन है, आपातकालीन सेवा नहीं। "
         "मैं आपके साथ हूँ। जब कोई आपके पास हो, तो मुझे बताइए।"
     ),
     "hinglish": (
         "Mujhe bahut afsos hai ki aap itne dard se guzar rahe hain, aur aapne mujhe bataya, yeh accha kiya. "
         "Abhi aapki safety sabse zaroori hai. Agar aap turant khatre mein hain, ya kuch nuksaan-deh kha liya hai, "
-        "toh abhi 112 par call kijiye. Kripya kisi bharosemand insaan ke paas chale jaiye ya unhe abhi phone kijiye, "
-        "aur aisi cheezein apne se door rakh dijiye jinse aap khud ko nuksaan pahuncha sakte hain. "
-        "Aap Tele-MANAS ki 14416 helpline par bhi baat kar sakte hain. Yeh muft aur gopniya hai aur kisi bhi samay "
-        "available hai, lekin yeh counselling line hai, emergency service nahi. Main aapke saath hoon. "
+        "toh abhi 112 par call kijiye. Kisi bharosemand insaan ke paas chale jaiye ya unhe abhi phone kijiye. "
+        "Aisi cheezein apne se door rakh dijiye jinse aap khud ko nuksaan pahuncha sakte hain. "
+        "Aap Tele-MANAS ki 14416 helpline par bhi baat kar sakte hain. Yeh muft, gopniya aur har samay available hai. "
+        "Yeh counselling line hai, emergency service nahi. Main aapke saath hoon. "
         "Jab koi aapke paas ho, toh mujhe bataiye."
     ),
 }

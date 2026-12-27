@@ -24,6 +24,7 @@ from .modes import Mode, StartupRefused, load_mode
 from .ratelimit import RateLimiter
 from .redflags import detect
 from .service import ChatService
+from .triage import Triage
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EMERGENCY_NUMBERS = {"emergency": "112", "telemanas_counselling": "14416"}
@@ -68,11 +69,22 @@ def make_llm(mode: Mode):
     return AnthropicLLM()
 
 
+def make_triage(llm):
+    """Model-based safety triage is ON by default. VSAI_TRIAGE=off disables it; VSAI_TRIAGE_MODEL picks a smaller model."""
+    if os.environ.get("VSAI_TRIAGE", "on").strip().lower() == "off":
+        return None
+    if isinstance(llm, DemoLLM):
+        return Triage(llm)
+    return Triage(AnthropicLLM(model=os.environ.get("VSAI_TRIAGE_MODEL") or None, timeout=8.0, max_tokens=40, temperature=0.0))
+
+
 def create_app(service: ChatService | None = None, mode: Mode | None = None, limiter: RateLimiter | None = None,
                allowed_origins: list | None = None, fast_limiter: RateLimiter | None = None) -> FastAPI:
     _configure_logging()
     mode = mode or load_mode()  # production without a valid approval raises StartupRefused here
-    service = service or ChatService(make_llm(mode), mode)
+    if service is None:
+        llm = make_llm(mode)
+        service = ChatService(llm, mode, triage=make_triage(llm))
     limiter = limiter or RateLimiter(max_requests=int(os.environ.get("VSAI_RATE_PER_MIN", "20")))
     # Emergency and crisis messages are answered without the model, so they cost almost nothing. They get their own,
     # much higher limit and are never blocked because other people behind the same IP (hospital Wi-Fi, mobile

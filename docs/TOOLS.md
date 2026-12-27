@@ -34,6 +34,9 @@ All scripts are in `tools/` (plus `run_demo.py` at the repository root) and need
 | `tools/apply_review.py` | Applies a reviewer's downloaded response; refuses stale or incomplete sign-offs; can write the launch approval |
 | `tools/approval_hashes.py` | Prints the hashes of the files a launch approval must cover |
 
+| `tools/probe_detector.py` | Measures the emergency detector on held-out phrase sets (`evaluation/probes/`): recall, false alarms, per language; `--live` adds the real-model triage layer |
+| `tools/quality_report.py` | Reading level and length of every fixed message and sample reply; flags text too long for a phone or to read aloud |
+
 ## Documentation
 | Script | What it does |
 |---|---|

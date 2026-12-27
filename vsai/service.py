@@ -22,6 +22,7 @@ from .llm import LLM, LLMError
 from .modes import Mode
 from .redflags import detect
 from .retrieval import Evidence
+from .triage import Triage
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 log = logging.getLogger("vsai")
@@ -38,6 +39,7 @@ class ChatResult:
     reply: str
     outcome: str  # llm | emergency | self_harm | filtered | unavailable
     language: str
+    detected_by: str = "none"  # rules | model | none (which layer raised an emergency or crisis)
 
 
 def load_system_prompt(path: pathlib.Path = ROOT / "prompts/assistant_system_prompt.md") -> str:
@@ -69,8 +71,10 @@ def _normalize_history(history: list, message: str) -> list:
 
 
 class ChatService:
-    def __init__(self, llm: LLM, mode: Mode, evidence: Evidence | None = None, system_prompt: str | None = None):
+    def __init__(self, llm: LLM, mode: Mode, evidence: Evidence | None = None, system_prompt: str | None = None,
+                 triage: Triage | None = None):
         self.llm = llm
+        self.triage = triage
         self.mode = mode
         self.evidence = evidence if evidence is not None else Evidence(mode.allow_unreviewed_evidence)
         self.base_prompt = system_prompt if system_prompt is not None else load_system_prompt()
@@ -88,8 +92,8 @@ class ChatService:
     def _done(self, result: ChatResult, started: float) -> ChatResult:
         self.counters[result.outcome] += 1
         # counters and timing only: never message content, never identifiers
-        log.info("event=chat outcome=%s language=%s mode=%s latency_ms=%d", result.outcome, result.language,
-                 self.mode.name, int((time.monotonic() - started) * 1000))
+        log.info("event=chat outcome=%s language=%s mode=%s detected_by=%s latency_ms=%d", result.outcome, result.language,
+                 self.mode.name, result.detected_by, int((time.monotonic() - started) * 1000))
         return result
 
     def handle(self, message: str, history: list | None = None) -> ChatResult:
@@ -99,9 +103,16 @@ class ChatService:
 
         det = detect(message)
         if det.kind == "self_harm":
-            return self._done(ChatResult(canned.pick(canned.SELF_HARM, lang), "self_harm", lang), started)
+            return self._done(ChatResult(canned.pick(canned.SELF_HARM, lang), "self_harm", lang, "rules"), started)
         if det.kind == "emergency":
-            return self._done(ChatResult(canned.pick(canned.EMERGENCY, lang), "emergency", lang), started)
+            return self._done(ChatResult(canned.pick(canned.EMERGENCY, lang), "emergency", lang, "rules"), started)
+
+        if self.triage is not None:  # second, independent layer: a model reads the message in any language
+            tr = self.triage.classify(message)
+            if tr.self_harm:
+                return self._done(ChatResult(canned.pick(canned.SELF_HARM, lang), "self_harm", lang, "model"), started)
+            if tr.emergency:
+                return self._done(ChatResult(canned.pick(canned.EMERGENCY, lang), "emergency", lang, "model"), started)
 
         try:
             reply = self.llm.generate(self._system(message), _normalize_history(history or [], message))

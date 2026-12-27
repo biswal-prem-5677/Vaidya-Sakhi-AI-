@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.10.0] - 2026-12-25
+### Added
+- Model-based safety triage (`vsai/triage.py`, ADR 0007): second, independent emergency/crisis check in any language; on by default (`VSAI_TRIAGE`, `VSAI_TRIAGE_MODEL`); demo trigger phrases; tests with fakes. Not yet measured with a real model.
+- Held-out detector probes (`evaluation/probes/`) and `tools/probe_detector.py` (optionally `--live`); honest first-run results recorded: 56 percent emergency and 40 percent self-harm recall on fresh phrasing before fixes.
+- `tools/quality_report.py` (reading level and length), `docs/QUALITY_REPORT.md` (measured results, UI/UX findings).
+- UI screenshot workflow (`ui-review` branch) and `tests/e2e/screenshots.js`.
+### Changed
+- Widget v0.2: urgent replies shown from their first line with one-tap call buttons (112, and 14416 for crisis); full-screen sheet on phones; compact header and collapsible disclaimer; starter prompts; automatic Hindi UI when the person writes in Hindi; inherited fonts; fixed contrast of the red strip in dark mode; clearer launcher label.
+- Emergency detector patterns broadened (word order, inflection, composites for chest plus arm, head injury, fever plus neck stiffness, infants under 3 months).
+- Hindi and Hinglish replies and crisis messages shortened and long sentences split.
+- Status unchanged: staging only, no clinical review.
+
 ## [0.9.0] - 2026-12-25
 ### Added
 - Documentation overhaul: new README (status, diagram, quick start, map), `docs/README.md` index, `docs/MODEL.md` (what the model is and is not), `docs/TESTING.md`, `docs/TOOLS.md`, `docs/GLOSSARY.md`, `docs/LICENSING.md`, `ROADMAP.md`, ADRs 0003 to 0006 with an index, banner image.
