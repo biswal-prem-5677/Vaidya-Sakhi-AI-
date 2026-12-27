@@ -49,7 +49,7 @@ jobs:
         run: python tools/readiness_report.py
       - name: Runtime tests (detector, filter, modes, API, privacy)
         run: python -m pytest tests -q -p no:cacheprovider --ignore=tests/widget --ignore=tests/e2e
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Widget tests (jsdom)
