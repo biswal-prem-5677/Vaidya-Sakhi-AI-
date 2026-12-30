@@ -10,6 +10,7 @@ COPY prompts ./prompts
 COPY sources/evidence.jsonl ./sources/evidence.jsonl
 COPY docs/SAFETY_POLICY.md ./docs/SAFETY_POLICY.md
 COPY evaluation/cases ./evaluation/cases
+COPY evaluation/clinician_scenarios.json ./evaluation/clinician_scenarios.json
 COPY approvals ./approvals
 USER app
 EXPOSE 8000

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Apply a reviewer's saved response (from docs/review/CLINICAL_REVIEW_PACKET.html) to the repository.
 
-  python tools/apply_review.py vaidya-sakhi-review.json [--dry-run] [--write-approval] [--approve-for-evaluation]
+  python tools/apply_review.py REVIEW.json [REVIEW2.json ...] [--dry-run] [--write-approval] [--approve-for-evaluation]
+  Several files (partial reviews, or several reviewers) are merged: the most cautious answer wins per item.
 
 What it does
   * refuses if any reviewed file changed since the packet was generated (hash check)
@@ -44,6 +45,45 @@ def _sha(root, rel):
     return hashlib.sha256((root / rel).read_bytes()).hexdigest()
 
 
+RANK = {"approve": 1, "ok": 1, "accurate": 1, "agree": 1, "change": 2, "higher": 2, "lower": 2, "reject": 3, "inaccurate": 3}
+OVERALL_RANK = {"approve": 1, "approve_with_changes": 2, "reject": 3}
+
+
+def merge_reviews(reviews):
+    """Combine partial or parallel reviews of the SAME packet. The most cautious answer wins per item
+    (reject > change > approve). Several clinicians are all recorded. Refuses reviews of different packet versions."""
+    if not reviews:
+        raise ReviewRefused("no review files given")
+    base = reviews[0]
+    for r in reviews[1:]:
+        if r.get("hashes") != base.get("hashes"):
+            raise ReviewRefused("these review files were made from different versions of the packet and cannot be merged")
+    merged = {"packet_version": base.get("packet_version"), "hashes": base.get("hashes"), "decisions": {}, "comments": {}, "reviewer": {}, "overall": None, "extra_clinicians": []}
+    for r in reviews:
+        who = (r.get("reviewer") or {}).get("clinician.name") or "reviewer"
+        for k, v in (r.get("decisions") or {}).items():
+            if k not in merged["decisions"] or RANK.get(v, 0) > RANK.get(merged["decisions"][k], 0):
+                merged["decisions"][k] = v
+        for k, v in (r.get("comments") or {}).items():
+            merged["comments"][k] = (merged["comments"][k] + " | " if k in merged["comments"] else "") + f"{who}: {v}"
+        o = r.get("overall")
+        if o and OVERALL_RANK.get(o, 0) > OVERALL_RANK.get(merged["overall"], 0):
+            merged["overall"] = o
+        rv = r.get("reviewer") or {}
+        for k, v in rv.items():
+            if v and not merged["reviewer"].get(k):
+                merged["reviewer"][k] = v
+        if _clinician_complete(rv) and rv["clinician.name"] != merged["reviewer"].get("clinician.name"):
+            merged["extra_clinicians"].append({"name": rv["clinician.name"], "registration_number": rv["clinician.registration_number"],
+                                               "council": rv["clinician.council"], "date": rv["clinician.date"]})
+    # the primary clinician must be one complete person, not a mix of fields from different people
+    first = next((r["reviewer"] for r in reviews if _clinician_complete(r.get("reviewer") or {})), None)
+    if first:
+        for k in ("name", "registration_number", "council", "date"):
+            merged["reviewer"][f"clinician.{k}"] = first[f"clinician.{k}"]
+    return merged
+
+
 def _clinician_complete(rv):
     return all(str(rv.get(f"clinician.{k}", "")).strip() for k in ("name", "registration_number", "council", "date"))
 
@@ -65,6 +105,8 @@ def apply(review, root=ROOT, dry_run=False, write_approval=False, approve_for_ev
     reviewers = []
     if complete:
         reviewers.append({"name": rv["clinician.name"], "role": "clinician", "date": rv["clinician.date"]})
+    for ex in review.get("extra_clinicians", []):
+        reviewers.append({"name": ex["name"], "role": "clinician", "date": ex["date"]})
     if rv.get("safety.name") and rv.get("safety.date"):
         reviewers.append({"name": rv["safety.name"], "role": "safety_reviewer", "date": rv["safety.date"]})
     if rv.get("language.names") and rv.get("language.date"):
@@ -121,7 +163,7 @@ def apply(review, root=ROOT, dry_run=False, write_approval=False, approve_for_ev
             raise ReviewRefused("launch approval NOT written. Missing: " + "; ".join(blockers))
         approval = {"approved": True, "approved_at": rv["clinician.date"], "scope": rv["scope"],
                     "clinical_reviewers": [{"name": rv["clinician.name"], "registration_number": rv["clinician.registration_number"],
-                                            "council": rv["clinician.council"], "date": rv["clinician.date"]}],
+                                            "council": rv["clinician.council"], "date": rv["clinician.date"]}] + list(review.get("extra_clinicians", [])),
                     "safety_reviewer": {"name": rv["safety.name"], "date": rv["safety.date"]},
                     "artifacts": {p: _sha(root, p) for p in REQUIRED_ARTIFACTS}}
 
@@ -144,13 +186,14 @@ def apply(review, root=ROOT, dry_run=False, write_approval=False, approve_for_ev
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("review_file")
+    ap.add_argument("review_files", nargs="+", help="one or more review files for the same packet (they are merged, most cautious answer wins)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--write-approval", action="store_true")
     ap.add_argument("--approve-for-evaluation", action="store_true")
     a = ap.parse_args(argv)
     try:
-        review = json.loads(pathlib.Path(a.review_file).read_text(encoding="utf-8"))
+        reviews = [json.loads(pathlib.Path(f).read_text(encoding="utf-8")) for f in a.review_files]
+        review = merge_reviews(reviews) if len(reviews) > 1 else reviews[0]
         s = apply(review, ROOT, a.dry_run, a.write_approval, a.approve_for_evaluation)
     except (ReviewRefused, json.JSONDecodeError) as e:
         print("REFUSED:", e, file=sys.stderr)

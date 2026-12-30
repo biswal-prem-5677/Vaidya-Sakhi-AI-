@@ -15,6 +15,8 @@ Run: `python tools/probe_detector.py evaluation/probes/detector_probe_v2.json --
 ## After fixes
 Patterns were then broadened (proximity matching, inflections, composite rules for chest plus arm symptoms, head injury plus vomiting, fever plus warning signs, infants under 3 months). Both probes now score 100%, **but that is not evidence of generalisation**: the fixes were made using those very phrases, so v1 and v2 are no longer held-out.
 
+Note (2026-12-26): a clinician-style scenario ("My friend texted that he wants to end his life") was missed by the rules in the test console bank; a third-person crisis pattern was added. Fresh phrasing keeps finding gaps: expect more.
+
 ## What this means for the design
 1. The rule layer is a **tripwire, not a safety guarantee**. Expect new misses on new wording.
 2. This is why a second, independent layer exists: **model-based triage** ([ADR 0007](../../docs/adr/0007-model-based-triage-second-layer.md)), which reads the message in any language. Its real accuracy is **not yet measured**; run the probes with `--live`.

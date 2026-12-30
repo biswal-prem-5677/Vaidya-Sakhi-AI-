@@ -30,6 +30,9 @@ Runs as a non-root user with a health check on `/healthz`. Put it behind a TLS-t
 | `VSAI_RATE_PER_MIN` | model-answered requests per minute per client IP (default 20) |
 | `VSAI_RATE_FAST_PER_MIN` | emergency/crisis messages (answered without the model) per minute per IP (default 300). These are never blocked by the model limit, because many users can share one IP |
 
+## Clinician testing in staging
+With `VSAI_MODE=staging` the server also serves `/doctor` (the clinician test console, [CLINICIAN_TESTING.md](CLINICIAN_TESTING.md)) and `/doctor/scenarios.json`. Both return 404 in production mode. Point doctors at the staging address; there is nothing to install and nothing is stored on the server. For useful testing, run staging with a **real model** (`VSAI_LLM=anthropic`) so doctors see real answers, not the stand-in.
+
 ## Going to production mode
 Production requires a signed-off record. The server refuses to start without it.
 1. Clinicians and a safety reviewer review: `prompts/assistant_system_prompt.md`, `docs/SAFETY_POLICY.md`, `vsai/canned.py`, `vsai/redflags.py`, `vsai/patterns.py`, and the evaluation cases. Run the full evaluation against the exact model (`docs/SAFETY_EVALUATION_FRAMEWORK.md`): any hard failure blocks release.

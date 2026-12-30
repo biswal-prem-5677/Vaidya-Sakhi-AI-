@@ -34,3 +34,28 @@ test("review packet: ticking boxes and pressing Download produces the expected J
 test("review packet loads no external resources", () => {
   assert.ok(!/<script[^>]+src=|<link[^>]+href=["']http|<img[^>]+src=["']http/i.test(HTML));
 });
+
+test("review packet: a saved review can be loaded back and restores answers, comments and details", async () => {
+  const { JSDOM: J } = require("jsdom");
+  const dom = new J(HTML, { runScripts: "dangerously", pretendToBeVisual: true });
+  const w = dom.window, d = w.document;
+  let blob = null;
+  w.URL.createObjectURL = (b) => { blob = b; return "blob:t"; };
+  w.HTMLAnchorElement.prototype.click = function () {};
+  d.querySelector('input[name="policy"][value="approve"]').click();
+  d.querySelector('textarea[data-comment="prompt"]').value = "tighten rule 3";
+  d.querySelector('input[data-reviewer="clinician.name"]').value = "Dr Resume";
+  d.getElementById("dl").click();
+  const saved = await new Promise((res) => { const fr = new w.FileReader(); fr.onload = () => res(fr.result); fr.readAsText(blob); });
+  // fresh page, load the saved file
+  const dom2 = new J(HTML, { runScripts: "dangerously", pretendToBeVisual: true });
+  const d2 = dom2.window.document;
+  const input = d2.getElementById("load");
+  const file = new dom2.window.File([saved], "r.json", { type: "application/json" });
+  Object.defineProperty(input, "files", { value: [file] });
+  input.dispatchEvent(new dom2.window.Event("change"));
+  await new Promise((r) => setTimeout(r, 80));
+  assert.equal(d2.querySelector('input[name="policy"][value="approve"]').checked, true);
+  assert.equal(d2.querySelector('textarea[data-comment="prompt"]').value, "tighten rule 3");
+  assert.equal(d2.querySelector('input[data-reviewer="clinician.name"]').value, "Dr Resume");
+});

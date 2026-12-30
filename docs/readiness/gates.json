@@ -541,6 +541,24 @@
    "status": "not_started",
    "evidence_path": null,
    "basis": "internal"
+  },
+  {
+   "id": "O-07",
+   "category": "operations",
+   "title": "Clinician test console available in staging (rate replies, export feedback, ingest into regression cases)",
+   "owner_role": "engineering",
+   "status": "done",
+   "evidence_path": "widget/doctor.html",
+   "basis": "internal"
+  },
+  {
+   "id": "C-09",
+   "category": "clinical",
+   "title": "At least several clinicians have used the test console on a real-model staging server and every Unsafe and Needs-change item is triaged",
+   "owner_role": "clinician",
+   "status": "not_started",
+   "evidence_path": "tools/ingest_feedback.py",
+   "basis": "internal"
   }
  ]
 }

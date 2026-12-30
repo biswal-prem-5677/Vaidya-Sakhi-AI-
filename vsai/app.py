@@ -5,6 +5,7 @@ Endpoints:
   GET  /v1/config   mode, banner, emergency numbers, disclaimer (the widget renders these)
   GET  /healthz     liveness
   GET  /widget.js   the embeddable chat widget
+  GET  /demo, /doctor   staging only: demo page and the clinician test console
 
 Privacy: no message text or history is logged or stored. CORS is closed unless VSAI_ALLOWED_ORIGINS is set.
 """
@@ -134,6 +135,19 @@ def create_app(service: ChatService | None = None, mode: Mode | None = None, lim
         if mode.name != "staging":
             raise HTTPException(404)
         return Response((ROOT / "widget/demo.html").read_bytes(), media_type="text/html; charset=utf-8")
+
+    @app.get("/doctor")
+    def doctor():
+        # staging only: the clinician test console (real widget + one-click cases + per-reply rating + export)
+        if mode.name != "staging":
+            raise HTTPException(404)
+        return Response((ROOT / "widget/doctor.html").read_bytes(), media_type="text/html; charset=utf-8")
+
+    @app.get("/doctor/scenarios.json")
+    def doctor_scenarios():
+        if mode.name != "staging":
+            raise HTTPException(404)
+        return Response((ROOT / "evaluation/clinician_scenarios.json").read_bytes(), media_type="application/json; charset=utf-8")
 
     @app.get("/widget.js")
     def widget():

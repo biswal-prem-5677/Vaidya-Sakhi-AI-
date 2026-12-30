@@ -74,7 +74,8 @@ Full guide, CSP notes, privacy duties of the host page and a go-live test list: 
 | AI model | A general-purpose model accessed through an API, steered by a safety prompt. **No medical model has been trained or fine-tuned** ([why](docs/MODEL.md)) |
 | Evidence base | 13 public sources, 49 evidence records, 5 of 26 medical areas; all awaiting clinical review ([coverage](sources/reports/coverage_matrix.json)) |
 | Draft sample conversations | 42 records (English, Hindi, Hinglish), unreviewed |
-| Clinical and native-language review | **Not done.** A one-file [review packet](docs/review/CLINICAL_REVIEW_PACKET.html) is ready for a doctor |
+| Clinician testing | A staging-only [test console](docs/CLINICIAN_TESTING.md) lets doctors try the assistant and rate replies in 10 to 15 minutes |
+| Formal clinical and native-language review | **Not done.** A one-file [review packet](docs/review/CLINICAL_REVIEW_PACKET.html) (resumable, can be split between reviewers) is ready |
 | Real-model safety evaluation | Tool ready ([`tools/eval_live.py`](tools/eval_live.py)); **not yet run**. Measured results so far: [docs/QUALITY_REPORT.md](docs/QUALITY_REPORT.md) |
 | Doctor search and booking | Not built (the host site provides its own directory) |
 | Regulatory, legal, security audit | Planned, not done ([roadmap](docs/REGULATORY_ROADMAP.md)) |
