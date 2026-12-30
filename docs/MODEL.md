@@ -26,4 +26,4 @@ Only after: (1) the retrieval-and-guardrails approach has been evaluated with a 
 Changing the model id, the prompt, the detector, the fixed messages or the filter patterns is a **safety change**: pull request, passing CI, a full run of [`tools/eval_live.py`](../tools/eval_live.py) against the exact model, reviewer sign-off, and a new approval record. Production mode enforces this by refusing to start when a signed-off file has changed ([DEPLOYMENT.md](DEPLOYMENT.md)).
 
 ## What would make the answers better today
-In priority order: run the live evaluation and fix what fails; verify more India-specific sources (21 of 26 areas have none); get the review done; add native-reviewed fixed messages and detector patterns for more languages; then consider the fine-tuning question with real data.
+In priority order: run the live evaluation and fix what fails; verify more India-specific sources (20 of 26 areas have none); get the review done; add native-reviewed fixed messages and detector patterns for more languages; then consider the fine-tuning question with real data.

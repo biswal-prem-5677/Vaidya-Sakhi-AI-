@@ -1,6 +1,8 @@
 {
   "evidence_by_domain": {
-    "cardiovascular": {},
+    "cardiovascular": {
+      "partially_verified": 5
+    },
     "diabetes": {
       "verified": 8
     },
@@ -10,7 +12,7 @@
     "respiratory": {},
     "infectious_disease": {
       "verified": 8,
-      "partially_verified": 19
+      "partially_verified": 23
     },
     "gastrointestinal": {
       "partially_verified": 6
@@ -44,7 +46,6 @@
     }
   },
   "domains_with_zero_coverage": [
-    "cardiovascular",
     "respiratory",
     "neurological",
     "dermatology",

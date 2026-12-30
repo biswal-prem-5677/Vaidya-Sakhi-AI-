@@ -12,8 +12,8 @@ Honest list, organised by area, as of the current `main`. If something here is w
 - The system prompt, including its self-harm and distorted-belief handling, is an unreviewed draft.
 
 ## Knowledge and evidence
-- 13 sources and 49 evidence records cover 5 of 26 medical areas (dengue, diabetes, hypertension, tuberculosis, diarrhoea, plus the Tele-MANAS and 112 services). 21 areas have none.
-- Most sources are global WHO pages, not Indian clinical guidelines. Only 4 sources were opened in full; the others were seen as search excerpts (`partially_verified`). All evidence is `pending` clinical review.
+- 19 sources and 58 evidence records cover 6 of 26 medical areas (dengue and malaria, diabetes, hypertension, tuberculosis, diarrhoea, heart attack and stroke, plus the Tele-MANAS and 112 services). 20 areas have none.
+- Most sources are global WHO pages, not Indian clinical guidelines. Only 4 of the 19 sources were opened in full; the others were seen as search excerpts (`partially_verified`). All evidence is `pending` clinical review.
 - Acute diabetes emergencies, heart attack and stroke first response, malaria, anaemia, asthma, maternal and child health and more are not covered ([missing sources](../sources/reports/missing_sources.md)).
 - Source licences are unreviewed. Sources can contradict themselves (for example paracetamol dosing within one national guideline), so dose content is excluded rather than resolved.
 - The NCVBDC dengue guideline was read from an AIIMS-hosted copy; the canonical copy was not compared.
