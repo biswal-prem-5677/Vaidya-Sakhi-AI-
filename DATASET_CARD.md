@@ -13,7 +13,7 @@ Giving clinicians and native-language reviewers concrete material to review; reg
 
 ## Composition and limits
 - All `synthetic: true`; all review statuses `pending`; `approved_for_training` and `approved_for_evaluation` false; `needs_verification` true.
-- 5 of 26 medical areas touched; sources are mostly global WHO pages; some only partially verified ([coverage](sources/reports/coverage_matrix.json)).
+- 6 of 26 medical areas touched; sources are mostly global WHO pages; some only partially verified ([coverage](sources/reports/coverage_matrix.json)).
 - Hindi and Hinglish text was written by AI and has had no native review.
 - Tiny and source-dominated, so train/validation/test splits are not meaningful ([DATASET_SPLITTING.md](docs/DATASET_SPLITTING.md)).
 - No real patient data; no personal data.

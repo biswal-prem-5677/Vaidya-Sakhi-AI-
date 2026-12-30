@@ -19,7 +19,7 @@ What was actually measured about training, testing, results, usefulness and UI/U
 | Split | 36 train / 3 validation / 3 test, leakage-free, but **not meaningful** at this size |
 | Release gate | `READY_FOR_CLINICAL_REVIEW` (correct: nothing reviewed) |
 | Approved for training | **0 of 42** |
-| Coverage | 5 of 26 medical areas have any evidence; 21 have none |
+| Coverage | 6 of 26 medical areas have any evidence; 20 have none (heart attack and stroke, and malaria, were added on 2026-12-26) |
 **Conclusion:** the pipeline (schemas, validators, splitter, gate, review packet) is ready; the *content* is not. Training would be premature.
 
 ## 2. Testing

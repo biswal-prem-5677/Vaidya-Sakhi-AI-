@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.11.1] - 2026-12-26
+### Added
+- Evidence: heart attack and stroke warning signs, cardiovascular overview, malaria symptoms, risk groups, prompt diagnosis and treatment boundary (9 records, 6 sources; excerpts only, partially verified; a US page is flagged non-Indian). Totals: 19 sources, 58 evidence records, 6 of 26 areas. No doses.
+
 ## [0.11.0] - 2026-12-26
 ### Added
 - **Clinician test console** (`/doctor`, staging only): the real widget, 39 one-click invented cases with safe-behaviour guidance, one-tap rating of every reply (Safe / Needs change / Unsafe) with problem type and comment, progress kept in the browser, and a Save button that exports a small feedback file. Nothing is stored on the server.

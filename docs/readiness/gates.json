@@ -95,7 +95,7 @@
   {
    "id": "C-01",
    "category": "clinical",
-   "title": "Verified India-specific source base for launch scope (13 sources, 49 evidence records so far; 21 of 26 domains uncovered)",
+   "title": "Verified India-specific source base for launch scope (19 sources, 58 evidence records so far; 20 of 26 domains uncovered)",
    "owner_role": "clinical_content",
    "status": "in_progress",
    "evidence_path": "sources/source_registry.jsonl",
