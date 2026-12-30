@@ -13,6 +13,7 @@ Everything is plain Markdown in this folder unless noted. If you are new, read t
 ## Safety and clinical
 - **[SAFETY_POLICY.md](SAFETY_POLICY.md)**: what the assistant may and must never do
 - [INTENDED_USE.md](INTENDED_USE.md): intended-use statement and claims policy (draft; shapes the regulatory position)
+- **[CLINICIAN_TESTING.md](CLINICIAN_TESTING.md)**: for doctors: test the assistant in 10 to 15 minutes, rate replies, send feedback
 - [CLINICAL_REVIEW_WORKFLOW.md](CLINICAL_REVIEW_WORKFLOW.md): how a doctor reviews and what "approved" means
 - [MULTILINGUAL_QA_WORKFLOW.md](MULTILINGUAL_QA_WORKFLOW.md): native-language review and voice checks
 - [SAFETY_EVALUATION_FRAMEWORK.md](SAFETY_EVALUATION_FRAMEWORK.md): how safety is tested, hard-fail rules

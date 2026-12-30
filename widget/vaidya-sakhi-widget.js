@@ -1,6 +1,8 @@
 /*! Vaidya Sakhi chat widget v0.2 (DRAFT, see docs/EMBEDDING.md)
  * Embed:  <script src="https://YOUR-SERVER/widget.js" data-api="https://YOUR-SERVER" defer></script>
- * Options (data- attributes or window.VaidyaSakhiConfig): api, mount (CSS selector for inline mode), lang (en|hi)
+ * Options (data- attributes or window.VaidyaSakhiConfig): api, mount (CSS selector for inline mode), lang (en|hi),
+ *   events (true = dispatch a 'vaidya-sakhi:exchange' event after each exchange; OFF by default, for clinician testing only:
+ *   it hands the message text to scripts on the host page, so never enable it on a public page)
  * Safety properties: renders all text with textContent (no HTML injection), stores nothing in cookies or
  * localStorage, keeps conversation in memory only, always shows a tap-to-call 112 strip, and shows urgent
  * (emergency / crisis) replies from their first line with one-tap call buttons.
@@ -169,6 +171,12 @@
     log.scrollTop = log.scrollTop + Math.max(delta, 0);
   }
 
+  // Opt-in, for the clinician test console only (see docs/CLINICIAN_TESTING.md). Off by default.
+  function emit(detail) {
+    if (!cfg.events) return;
+    try { window.dispatchEvent(new CustomEvent("vaidya-sakhi:exchange", { detail: detail })); } catch (e) { /* ignore */ }
+  }
+
   function speak(text) {
     if (!state.speak || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
@@ -206,7 +214,8 @@
         showReply(pending, reply, res.ok ? res.j : null);
         if (res.ok) { state.history.push({ role: "user", content: text }, { role: "assistant", content: reply }); }
         speak(reply);
-      }).catch(function () { showReply(pending, t("err"), null); })
+        emit({ message: text, reply: reply, outcome: res.ok && res.j ? res.j.outcome : "error", language: res.j ? res.j.language || null : null, ok: res.ok, at: Date.now() });
+      }).catch(function () { showReply(pending, t("err"), null); emit({ message: text, reply: t("err"), outcome: "error", language: null, ok: false, at: Date.now() }); })
       .then(function () { clearTimeout(timer); state.busy = false; send.disabled = false; ta.focus(); });
   }
 
@@ -242,5 +251,9 @@
   var target = mountSel ? document.querySelector(mountSel) : null;
   if (target) { panel.classList.add("inline"); target.appendChild(host); loadConfig(); }
   else { document.body.appendChild(host); }
-  window.VaidyaSakhi = { open: function () { setOpen(true); }, close: function () { setOpen(false); }, _root: root };
+  window.VaidyaSakhi = {
+    open: function () { setOpen(true); }, close: function () { setOpen(false); },
+    ask: function (text) { setOpen(true); submit(String(text || "")); },  // programmatic question (used by the test console)
+    _root: root
+  };
 })();

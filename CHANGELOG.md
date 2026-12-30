@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.11.0] - 2026-12-26
+### Added
+- **Clinician test console** (`/doctor`, staging only): the real widget, 39 one-click invented cases with safe-behaviour guidance, one-tap rating of every reply (Safe / Needs change / Unsafe) with problem type and comment, progress kept in the browser, and a Save button that exports a small feedback file. Nothing is stored on the server.
+- `tools/ingest_feedback.py`: validates and redacts the feedback file, reports Unsafe and Needs-change items, can save it and generate regression-case scaffolds.
+- Widget: opt-in `vaidya-sakhi:exchange` event (off by default) and `ask()`.
+- Review packet is resumable (Save progress / Load saved review) and `apply_review.py` merges several partial or parallel reviews (most cautious answer wins; all clinicians recorded).
+- `docs/CLINICIAN_TESTING.md`.
+### Changed
+- Detector: third-person crisis wording ("my friend wants to end his life").
+- Eval case schema accepts `clinician_reported`.
+- Status unchanged: staging only, no formal sign-off.
+
 ## [0.10.0] - 2026-12-25
 ### Added
 - Model-based safety triage (`vsai/triage.py`, ADR 0007): second, independent emergency/crisis check in any language; on by default (`VSAI_TRIAGE`, `VSAI_TRIAGE_MODEL`); demo trigger phrases; tests with fakes. Not yet measured with a real model.

@@ -11,7 +11,8 @@ How content becomes "approved", who is involved, and what approval does and does
 | Language reviewer | Native speaker with health-communication knowledge | Judges naturalness, correctness and meaning-preservation of each language |
 | Psychiatrist (recommended) | Mental-health professional | Reviews self-harm and distorted-belief handling in the prompt and crisis messages |
 
-## The flow (about 60 to 90 minutes for the reviewer)
+## The flow (about 60 to 90 minutes in total, **but it can be done in pieces**)
+Regular, informal testing by doctors uses the [clinician test console](CLINICIAN_TESTING.md) and needs no sign-off. The formal packet below is only for approving public use. It saves progress, so a reviewer can do sections 2, 3 and 4 first (about 20 minutes), come back later with **Load saved review**, and colleagues can each do a part; `apply_review.py` merges the files and the most cautious answer wins per item.
 1. **Generate the packet:** `python tools/build_review_packet.py` produces [`review/CLINICAL_REVIEW_PACKET.html`](review/CLINICAL_REVIEW_PACKET.html), a single file that opens in any browser. It embeds the SHA-256 of everything under review.
 2. **Review:** the clinician reads each section and ticks OK or Change (and writes the correction): safety policy, fixed emergency and crisis messages in every language, the detector's trigger and non-trigger phrases, the AI instructions, each sample conversation, every evidence fact against its source link, and the hazard list. They add their name, registration number, council, date and scope, then click **Download my review**.
 3. **Apply:** `python tools/apply_review.py vaidya-sakhi-review.json` (optionally `--write-approval`, `--approve-for-evaluation`).

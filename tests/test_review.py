@@ -121,3 +121,45 @@ def test_no_response_changes_nothing_approved(tree):
     apply_review.apply(r, tree)
     pilot = apply_review._rows(tree / "data/batches/pilot_v0_1.jsonl")
     assert all(x["review"]["clinical_review_status"] == "pending" and not x["review"]["approved_for_evaluation"] for x in pilot)
+
+
+# ---------- partial and multi-reviewer reviews ----------
+def test_partial_reviews_merge_most_cautious_wins_and_all_clinicians_are_recorded(tree):
+    a = full_review(tree)
+    b = full_review(tree)
+    b["reviewer"].update({"clinician.name": "Dr Second", "clinician.registration_number": "Y456", "clinician.council": "Other Council", "clinician.date": "2027-02-02"})
+    b["decisions"]["canned.EMERGENCY.hindi"] = "change"
+    b["comments"] = {"canned.EMERGENCY.hindi": "say 'sans' not 'saans'"}
+    m = apply_review.merge_reviews([a, b])
+    assert m["decisions"]["canned.EMERGENCY.hindi"] == "change"
+    assert m["comments"]["canned.EMERGENCY.hindi"].startswith("Dr Second:")
+    assert [e["name"] for e in m["extra_clinicians"]] == ["Dr Second"]
+    with pytest.raises(apply_review.ReviewRefused, match="canned.EMERGENCY.hindi"):
+        apply_review.apply(m, tree, write_approval=True)
+
+
+def test_two_clinicians_both_appear_in_the_launch_approval(tree):
+    a = full_review(tree)
+    b = full_review(tree)
+    b["reviewer"].update({"clinician.name": "Dr Second", "clinician.registration_number": "Y456", "clinician.council": "Other Council", "clinician.date": "2027-02-02"})
+    apply_review.apply(apply_review.merge_reviews([a, b]), tree, write_approval=True)
+    ap = json.loads((tree / "approvals/launch_approval.json").read_text(encoding="utf-8"))
+    assert [c["name"] for c in ap["clinical_reviewers"]] == ["Dr Example", "Dr Second"]
+    assert modes.load_mode(env={"VSAI_MODE": "production"}, approval_path=tree / "approvals/launch_approval.json").name == "production"
+
+
+def test_split_work_between_two_reviewers_merges_into_a_complete_review(tree):
+    full = full_review(tree)
+    first = {**full, "decisions": {k: v for k, v in full["decisions"].items() if k.startswith(("policy", "canned", "detector", "prompt"))}}
+    second = {**full, "decisions": {k: v for k, v in full["decisions"].items() if not k.startswith(("policy", "canned", "detector", "prompt"))}}
+    second["reviewer"] = {**full["reviewer"], "clinician.name": "Dr Evidence", "clinician.registration_number": "Z9", "clinician.council": "C", "clinician.date": "2027-03-01"}
+    m = apply_review.merge_reviews([first, second])
+    assert set(m["decisions"]) == set(full["decisions"])
+    assert apply_review.apply(m, tree, dry_run=True)["launch_blockers"] == []
+
+
+def test_merging_reviews_of_different_packets_is_refused(tree):
+    a, b = full_review(tree), full_review(tree)
+    b["hashes"] = {**b["hashes"], "prompts/assistant_system_prompt.md": "0" * 64}
+    with pytest.raises(apply_review.ReviewRefused, match="different versions"):
+        apply_review.merge_reviews([a, b])

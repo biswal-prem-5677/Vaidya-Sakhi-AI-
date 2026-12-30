@@ -165,6 +165,7 @@ EMERGENCY = {
 }
 
 SELF_HARM = [
+    r"suicidal|(he|she|they|friend|brother|sister|mother|father|mom|dad|son|daughter|husband|wife|neighbour|neighbor)\b.{0,40}(want|wants|wanted|trying|tried|threatening|planning|going).{0,15}(to )?(die|kill (himself|herself|themselves)|end (his|her|their) life|commit suicide|hurt (himself|herself|themselves))",
         r"want (everything|it all|all of this) to stop|wish (everything|it all) would stop|goodbye note|suicide note|last letter",
         r"jump (off|from)( the)? (terrace|roof|building|bridge)|going to jump|hang myself|slit my|cut my wrist",
         r"sleep forever|never wake up|not wake up tomorrow|better off without me|(would|will) be better (off )?without me",

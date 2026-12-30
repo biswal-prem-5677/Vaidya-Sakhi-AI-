@@ -70,7 +70,7 @@ button.big{{font-size:1.1rem;padding:12px 22px;background:#0b5cad;color:#fff;bor
 <h1>Vaidya Sakhi: clinical and language review packet</h1>
 <div class="box warn"><b>What this is.</b> A health-information chat assistant for people in India will be shown on medical websites. It is <b>not</b> allowed to diagnose, prescribe, give doses, or tell anyone to start, stop or change a medicine. Everything below is a <b>draft written by an AI</b> and has not been reviewed by any clinician or native speaker. Your job is to find what is wrong or unsafe.
 <br><br><b>What you need to do (about 60 to 90 minutes):</b> (1) fill in your details at the bottom; (2) read each section and tick <i>OK</i> or <i>Change</i> (write the correction in the box); (3) click <b>Download my review</b> and send the small file to the project owner. You do not need to install anything. Nothing is sent anywhere automatically.
-<br><br>Packet version {PACKET_VERSION}, generated {datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M} UTC. Language reviewers (Hindi, Hinglish and others): you only need to complete the language ticks in section 5 and the messages in section 2.</div>
+<br><br><b>Short on time?</b> You do not have to do it all at once. Do sections 2, 3 and 4 first (about 20 minutes: the fixed messages, the emergency detector and the AI instructions). Click <b>Save progress</b> at any time and use <b>Load saved review</b> to continue later. A colleague can do other sections (for example a second doctor can check the medical facts in section 6) and the owner will merge the files. Prefer to just try the assistant? Ask the owner for the clinician test console instead.<br><br>Packet version {PACKET_VERSION}, generated {datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M} UTC. Language reviewers (Hindi, Hinglish and others): you only need to complete the language ticks in section 5 and the messages in section 2.</div>
 """)
     # 1 policy
     a("<h2>1. Safety policy</h2><p>Does this policy describe safe behaviour for a general-public health information assistant? Anything missing or wrong?</p>")
@@ -138,8 +138,20 @@ button.big{{font-size:1.1rem;padding:12px 22px;background:#0b5cad;color:#fff;bor
 <h3>Second reviewer for safety (can be another clinician; optional but recommended)</h3>
 <p>Name<input type="text" data-reviewer="safety.name"></p><p>Date<input type="date" data-reviewer="safety.date"></p>
 <h3>Native-language reviewer(s)</h3><p>Name and languages checked (for example: Asha Rao, Hindi and Hinglish)<input type="text" data-reviewer="language.names"></p><p>Date<input type="date" data-reviewer="language.date"></p>
-<p><button class="big" id="dl" type="button">Download my review</button> <span id="msg"></span></p></div>""")
+<p><button class="big" id="dl" type="button">Download my review</button> <label class="r" style="margin-left:12px">Load saved review: <input type="file" id="load" accept="application/json,.json"></label> <span id="msg" role="status"></span></p><p class="small">Download works for a partial review too: it saves what you have answered so far.</p></div>""")
     a(f"<script>var HASHES={json.dumps(hashes)};var PACKET_VERSION={json.dumps(PACKET_VERSION)};" + r"""
+document.getElementById('load').addEventListener('change',function(ev){
+ var f=ev.target.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{var d=JSON.parse(r.result);var n=0;
+  if(JSON.stringify(d.hashes)!==JSON.stringify(HASHES)){document.getElementById('msg').textContent='Warning: this saved file was made from an older version of the packet; please re-check the items.';}
+  Object.keys(d.decisions||{}).forEach(function(k){var e=document.querySelector('input[type=radio][data-key="'+k+'"][value="'+d.decisions[k]+'"]');if(e){e.checked=true;n++;}});
+  Object.keys(d.comments||{}).forEach(function(k){var e=document.querySelector('textarea[data-comment="'+k+'"]');if(e)e.value=d.comments[k];});
+  Object.keys(d.reviewer||{}).forEach(function(k){var e=document.querySelector('input[data-reviewer="'+k+'"]');if(e)e.value=d.reviewer[k];});
+  if(d.overall){var o=document.querySelector('input[data-overall][value="'+d.overall+'"]');if(o)o.checked=true;}
+  var m=document.getElementById('msg');if(!m.textContent)m.textContent='Loaded '+n+' answers. Continue where you left off.';
+ }catch(e){document.getElementById('msg').textContent='That file could not be read.';}};
+ r.readAsText(f);
+});
 document.getElementById('dl').addEventListener('click',function(){
  var d={packet_version:PACKET_VERSION,hashes:HASHES,saved_at:new Date().toISOString(),decisions:{},comments:{},reviewer:{}};
  document.querySelectorAll('input[type=radio][data-key]:checked').forEach(function(e){d.decisions[e.dataset.key]=e.value;});

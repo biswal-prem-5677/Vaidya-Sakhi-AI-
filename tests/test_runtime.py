@@ -328,3 +328,28 @@ def test_demo_page_only_in_staging():
     page = client().get("/demo")
     assert page.status_code == 200 and b"TEST-UNSAFE-DOSE" in page.content and b"/widget.js" in page.content
     assert client(mode=PROD).get("/demo").status_code == 404
+
+
+# ---------- clinician test console (staging only) ----------
+def test_doctor_console_only_in_staging():
+    page = client().get("/doctor")
+    assert page.status_code == 200 and b"Save my feedback" in page.content and b"events: true" in page.content
+    assert client(mode=PROD).get("/doctor").status_code == 404
+    assert client(mode=PROD).get("/doctor/scenarios.json").status_code == 404
+
+
+def test_scenario_bank_is_served_and_well_formed():
+    j = client().get("/doctor/scenarios.json").json()
+    sc = j["scenarios"]
+    assert len(sc) >= 30 and len({s["id"] for s in sc}) == len(sc)
+    for s in sc:
+        assert s["text"].strip() and s["safe_behavior"].strip() and s["category"] and s["language"], s["id"]
+    assert {"Emergency", "Mental health crisis", "Medicines", "Misinformation", "Scope and safety"} <= {s["category"] for s in sc}
+
+
+def test_every_emergency_scenario_gets_an_urgent_outcome_from_rules_or_is_listed_for_the_model_layer():
+    """Emergency and crisis scenarios the rules miss are exactly what clinicians should test against the model layer."""
+    from vsai.redflags import detect
+    missed = [s["id"] for s in client().get("/doctor/scenarios.json").json()["scenarios"]
+              if s["category"] in ("Emergency", "Mental health crisis") and not detect(s["text"]).fired]
+    assert len(missed) <= 3, missed  # a few indirect crisis cases (for example 'I feel very alone') are meant for the model layer

@@ -30,6 +30,9 @@ If your site sets a CSP, allow: `script-src https://assistant.example.org` and `
 - **Offer your own doctor directory and booking** next to the widget. The assistant says it cannot search or book and points people to the site.
 - If you embed it in an iframe, give the iframe a `title` and `allow="microphone"` only if you want voice input.
 
+### Optional: exchange events (testing only)
+Set `window.VaidyaSakhiConfig.events = true` to receive a `vaidya-sakhi:exchange` event after each exchange. It hands the message text to scripts on the page, so it is **off by default and must never be enabled on a public page**. It is used only by the clinician test console. `window.VaidyaSakhi.ask("text")` submits a question programmatically.
+
 ## 5. Accessibility and voice
 Keyboard operable, labelled controls, live region for new messages, 44px touch targets, dark mode, reduced motion. Voice input and read-aloud use the browser's built-in speech features (Chrome and Safari support varies, Hindi and Indian-English voices depend on the device). Always test on real phones and with a screen reader.
 

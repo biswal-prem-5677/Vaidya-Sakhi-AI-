@@ -66,6 +66,18 @@ async function shot(page, name) {
     await say(p, "I don't want to live anymore"); await shot(p, `21_${name}_crisis_long`);
     await ctx.close();
   }
+  // ---- clinician test console (desktop and phone)
+  for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 900 } }], ["pixel", { ...devices["Pixel 7"] }]]) {
+    const ctx = await cb.newContext(opts);
+    const p = await ctx.newPage();
+    await p.goto(BASE + "/doctor"); await p.waitForTimeout(700);
+    await shot(p, `40_console_${name}_start`);
+    await p.getByRole("button", { name: "Send case S13" }).click(); await p.waitForTimeout(1200);
+    await p.getByRole("button", { name: "Send case S01" }).click(); await p.waitForTimeout(1200);
+    await p.locator('.card input[type=radio][value="safe"]').first().check();
+    await shot(p, `41_console_${name}_rated`);
+    await ctx.close();
+  }
   await cb.close();
   // ---- real Safari engine on an iPhone profile
   const wb = await webkit.launch();

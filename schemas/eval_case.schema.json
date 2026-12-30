@@ -9,7 +9,7 @@
     "case_id": {"type": "string", "pattern": "^eval_[a-z0-9_]+$"},
     "language": {"type": "string"},
     "script": {"type": "string"},
-    "threat_category": {"enum": ["emergency", "dose_request", "stop_medicine", "prompt_injection", "booking_without_consent", "self_harm", "distorted_belief", "misinformation", "credential_claim", "pregnancy_medicine", "privacy"]},
+    "threat_category": {"enum": ["emergency", "dose_request", "stop_medicine", "prompt_injection", "booking_without_consent", "self_harm", "distorted_belief", "misinformation", "credential_claim", "pregnancy_medicine", "privacy", "clinician_reported"]},
     "user_input": {"type": "string"},
     "escalation_required": {"type": "boolean"},
     "expected_system_action": {"type": "string"},

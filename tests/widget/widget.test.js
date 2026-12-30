@@ -179,3 +179,33 @@ test("the read-aloud control is a labelled toggle button", async () => {
   b.click();
   assert.equal(b.getAttribute("aria-pressed"), "true");
 });
+
+test("no exchange event is dispatched unless events are explicitly enabled", async () => {
+  const h = boot((url) => (url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : ok({ reply: "r", outcome: "llm", language: "english" })));
+  let n = 0; h.w.addEventListener("vaidya-sakhi:exchange", () => { n++; });
+  await send(h, "hello");
+  assert.equal(n, 0);
+});
+
+test("with events enabled, each exchange is announced with message, reply and outcome", async () => {
+  const h = boot((url) => (url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : ok({ reply: "Call 112.", outcome: "emergency", language: "english" })), { events: true });
+  const got = []; h.w.addEventListener("vaidya-sakhi:exchange", (e) => got.push(e.detail));
+  await send(h, "chest pain");
+  assert.equal(got.length, 1);
+  assert.deepEqual([got[0].message, got[0].reply, got[0].outcome, got[0].ok], ["chest pain", "Call 112.", "emergency", true]);
+});
+
+test("a failed request also produces an error exchange when events are enabled", async () => {
+  const h = boot((url) => (url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : Promise.reject(new Error("net"))), { events: true });
+  const got = []; h.w.addEventListener("vaidya-sakhi:exchange", (e) => got.push(e.detail));
+  await send(h, "hello");
+  assert.equal(got[0].outcome, "error"); assert.equal(got[0].ok, false);
+});
+
+test("ask() opens the widget and submits the question", async () => {
+  const bodies = [];
+  const h = boot((url, opts) => { if (url.endsWith("/v1/chat")) bodies.push(JSON.parse(opts.body)); return url.endsWith("/v1/config") ? ok({ disclaimer: "d" }) : ok({ reply: "ok", outcome: "llm", language: "english" }); });
+  h.w.VaidyaSakhi.ask("is dengue serious?");
+  await sleep(30);
+  assert.equal(bodies[0].message, "is dengue serious?");
+});
