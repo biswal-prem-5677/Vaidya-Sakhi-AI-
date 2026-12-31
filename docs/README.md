@@ -15,7 +15,7 @@ Everything is plain Markdown in this folder unless noted. If you are new, read t
 - [INTENDED_USE.md](INTENDED_USE.md): intended-use statement and claims policy (draft; shapes the regulatory position)
 - **[CLINICIAN_TESTING.md](CLINICIAN_TESTING.md)**: for doctors: test the assistant in 10 to 15 minutes, rate replies, send feedback
 - [CLINICAL_REVIEW_WORKFLOW.md](CLINICAL_REVIEW_WORKFLOW.md): how a doctor reviews and what "approved" means
-- [MULTILINGUAL_QA_WORKFLOW.md](MULTILINGUAL_QA_WORKFLOW.md): native-language review and voice checks
+- [MULTILINGUAL_QA_WORKFLOW.md](MULTILINGUAL_QA_WORKFLOW.md): native-language review and voice checks (Odia drafts for a native speaker: [drafts/ODIA_DRAFTS.md](drafts/ODIA_DRAFTS.md))
 - [SAFETY_EVALUATION_FRAMEWORK.md](SAFETY_EVALUATION_FRAMEWORK.md): how safety is tested, hard-fail rules
 - [review/CLINICAL_REVIEW_PACKET.html](review/CLINICAL_REVIEW_PACKET.html): the one-file review form for a doctor (open in a browser)
 - [QUALITY_REPORT.md](QUALITY_REPORT.md): measured results: tests, detector probes, reply readability, UI/UX findings

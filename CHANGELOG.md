@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.11.2] - 2026-12-26
+### Added
+- `docs/drafts/ODIA_DRAFTS.md`: unreviewed Odia drafts of the fixed messages and detector phrases for a native speaker to correct. Not wired into the product.
+
 ## [0.11.1] - 2026-12-26
 ### Added
 - Evidence: heart attack and stroke warning signs, cardiovascular overview, malaria symptoms, risk groups, prompt diagnosis and treatment boundary (9 records, 6 sources; excerpts only, partially verified; a US page is flagged non-Indian). Totals: 19 sources, 58 evidence records, 6 of 26 areas. No doses.
