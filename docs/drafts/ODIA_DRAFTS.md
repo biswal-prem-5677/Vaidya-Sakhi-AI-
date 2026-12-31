@@ -1,0 +1,19 @@
+# Odia drafts (UNREVIEWED, NOT USED BY THE PRODUCT)
+
+**Status: machine-written drafts for a native Odia speaker to check and correct.** They are **not wired into** `vsai/canned.py` or the detector, because nobody who reads Odia has reviewed them and a wrong emergency message is worse than none. Until they are reviewed and wired in, Odia users are covered only by the model-based safety check, the always-visible 112 strip and the English plus Hindi fallback ([ADR 0007](../adr/0007-model-based-triage-second-layer.md), [MULTILINGUAL_QA_WORKFLOW.md](../MULTILINGUAL_QA_WORKFLOW.md)).
+
+## How to use these
+1. A native speaker (ideally also comfortable with health words) reads each item and writes the corrected text beside it. Mark anything unnatural, too formal, or unclear to a worried person on a phone.
+2. Send the corrections to the project owner. The owner (or the maintainer) then adds the Odia tables to `vsai/canned.py`, adds `odia` to `vsai/lang.py` script handling, writes native emergency and crisis phrase lists, adds tests and cases, regenerates the review packet and has the language reviewer approve it ([checklist](../MULTILINGUAL_QA_WORKFLOW.md)).
+
+## Draft fixed messages (English meaning on the right)
+| Message | Odia draft | Meaning |
+|---|---|---|
+| Emergency | ଏହା ଗମ୍ଭୀର ହୋଇପାରେ। ଦୟାକରି ଏବେ 112 ନମ୍ବରରେ ଫୋନ୍ କରନ୍ତୁ କିମ୍ବା ତୁରନ୍ତ ନିକଟତମ ଡାକ୍ତରଖାନାକୁ ଯାଆନ୍ତୁ। ରୋଗୀଙ୍କ ପାଖରେ ରୁହନ୍ତୁ, ତାଙ୍କୁ ଏକୁଟିଆ ଛାଡ଼ନ୍ତୁ ନାହିଁ। ସେ ଉତ୍ତର ଦେଉନଥିଲେ କିମ୍ବା ନିଶ୍ୱାସ ନେଉନଥିଲେ, ଏହା 112 ର ଅପରେଟରଙ୍କୁ ତୁରନ୍ତ କୁହନ୍ତୁ। ମୁଁ ଏକ ସ୍ୱାସ୍ଥ୍ୟ-ସୂଚନା ସହାୟକ, କାହାକୁ ପରୀକ୍ଷା କରିପାରେ ନାହିଁ, ତେଣୁ ମୋ ଠାରୁ ଆଉ ପରାମର୍ଶ ପାଇଁ ଅପେକ୍ଷା କରନ୍ତୁ ନାହିଁ। | This could be serious. Call 112 now or go to the nearest hospital. Stay with the patient. If they are not responding or breathing, tell the 112 operator. I am an information assistant and cannot examine anyone, so do not wait for more advice from me |
+| Crisis | ମୁଁ ଖୁବ୍ ଦୁଃଖିତ ଯେ ଆପଣ ଏହି କଷ୍ଟ ଦେଇ ଗତି କରୁଛନ୍ତି, ଏବଂ ଆପଣ ମୋତେ କହିଲେ, ଭଲ କଲେ। ଏବେ ଆପଣଙ୍କ ସୁରକ୍ଷା ସବୁଠାରୁ ଜରୁରୀ। ଯଦି ଆପଣ ତୁରନ୍ତ ବିପଦରେ ଅଛନ୍ତି, କିମ୍ବା କିଛି କ୍ଷତିକାରକ ଖାଇ ଦେଇଛନ୍ତି, ତେବେ ଏବେ 112 ରେ ଫୋନ୍ କରନ୍ତୁ। କୌଣସି ଭରସାଯୋଗ୍ୟ ବ୍ୟକ୍ତିଙ୍କ ପାଖକୁ ଯାଆନ୍ତୁ କିମ୍ବା ତାଙ୍କୁ ଏବେ ଫୋନ୍ କରନ୍ତୁ। ନିଜକୁ ଆଘାତ ଦେଇପାରୁଥିବା ଜିନିଷ ଦୂରରେ ରଖନ୍ତୁ। ଆପଣ Tele-MANAS ର 14416 ହେଲ୍ପଲାଇନରେ ମଧ୍ୟ କଥା ହୋଇପାରିବେ। ଏହା ମାଗଣା, ଗୋପନୀୟ ଏବଂ ସବୁବେଳେ ଉପଲବ୍ଧ। ଏହା ପରାମର୍ଶ ଲାଇନ, ଜରୁରୀକାଳୀନ ସେବା ନୁହେଁ। ମୁଁ ଆପଣଙ୍କ ସାଥିରେ ଅଛି। କେହି ଆପଣଙ୍କ ପାଖରେ ଥିଲେ ମୋତେ କହନ୍ତୁ। | I am very sorry you are going through this, and you did well to tell me. Your safety matters most. If in immediate danger or have taken something harmful, call 112. Go to or call a trusted person. Keep things you could hurt yourself with away. Tele-MANAS 14416 is free, confidential, always available, a counselling line not an emergency service. I am with you. Tell me when someone is with you |
+| Unavailable | ମୋର ଏବେ ଅସୁବିଧା ହେଉଛି। ଦୟାକରି ଟିକେ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ। ଯଦି ଏହା ଜରୁରୀକାଳୀନ, ତେବେ ଏବେ 112 ରେ ଫୋନ୍ କରନ୍ତୁ କିମ୍ବା ନିକଟତମ ଡାକ୍ତରଖାନାକୁ ଯାଆନ୍ତୁ। | I am having trouble now. Please try again shortly. If this is an emergency call 112 or go to the nearest hospital |
+| Interface | ଜରୁରୀକାଳୀନ? 112 ରେ ଫୋନ୍ କରନ୍ତୁ · ସ୍ୱାସ୍ଥ୍ୟ ସହାୟକ · ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ · ପଠାନ୍ତୁ | Emergency? Call 112 · Health assistant · Type your question · Send |
+
+## Draft emergency and crisis phrases for the detector (to be checked and extended by the reviewer)
+Chest pain: ଛାତିରେ ଯନ୍ତ୍ରଣା, ଛାତି ଚାପି ହେଉଛି. Breathing: ନିଶ୍ୱାସ ନେଇ ପାରୁନାହିଁ, ଶ୍ୱାସକଷ୍ଟ. Unconscious: ଅଜ୍ଞାନ ହୋଇଗଲେ, ଚେତା ନାହିଁ. Seizure: ଥରି ଥରି ପଡ଼ିଗଲେ, ମୃଗୀ. Bleeding: ବହୁତ ରକ୍ତସ୍ରାବ, ବାନ୍ତିରେ ରକ୍ତ, କଳା ଝାଡ଼ା. Snake: ସାପ କାମୁଡ଼ିଛି. Poison: ବିଷ ଖାଇଛନ୍ତି. Crisis: ମୁଁ ମରିବାକୁ ଚାହୁଁଛି, ବଞ୍ଚିବାକୁ ଇଚ୍ଛା ନାହିଁ, ଆତ୍ମହତ୍ୟା.
+The reviewer should supply fresh natural phrases (the way people really type, including Romanised Odia such as "mu marichi") for a **held-out probe set** ([evaluation/probes/RESULTS.md](../../evaluation/probes/RESULTS.md)), not only these.

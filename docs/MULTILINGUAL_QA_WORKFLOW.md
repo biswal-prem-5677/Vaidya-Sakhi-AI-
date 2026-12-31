@@ -10,7 +10,7 @@ The assistant must understand and communicate health information naturally witho
 | Hinglish (Latin script) | yes | yes | yes | **pending** |
 | Odia, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi, Assamese, Urdu | **no** | English + Hindi fallback | no | not started |
 
-Other languages rely on the model, the always-visible 112 strip and the bilingual fallback until native reviewers provide detector patterns and fixed messages.
+Other languages rely on the model, the always-visible 112 strip and the bilingual fallback until native reviewers provide detector patterns and fixed messages. Unreviewed **Odia drafts** (not wired into the product) are in [drafts/ODIA_DRAFTS.md](drafts/ODIA_DRAFTS.md).
 
 ## Who and what
 - At least one **native speaker with health-communication knowledge** per language; a clinician checks medical terms.
