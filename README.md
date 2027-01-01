@@ -72,7 +72,7 @@ Full guide, CSP notes, privacy duties of the host page and a go-live test list: 
 |---|---|
 | Runtime server, emergency layer, output filter, widget | Built and tested (unit, API, browser and container tests in CI) |
 | AI model | A general-purpose model accessed through an API, steered by a safety prompt. **No medical model has been trained or fine-tuned** ([why](docs/MODEL.md)) |
-| Evidence base | 19 public sources, 62 evidence records, 6 of 26 medical areas; all awaiting clinical review ([coverage](sources/reports/coverage_matrix.json)) |
+| Evidence base | 19 public sources, 67 evidence records, 6 of 26 medical areas; all awaiting clinical review ([coverage](sources/reports/coverage_matrix.json)) |
 | Draft sample conversations | 42 records (English, Hindi, Hinglish), unreviewed |
 | Clinician testing | A staging-only [test console](docs/CLINICIAN_TESTING.md) lets doctors try the assistant and rate replies in 10 to 15 minutes |
 | Formal clinical and native-language review | **Not done.** A one-file [review packet](docs/review/CLINICAL_REVIEW_PACKET.html) (resumable, can be split between reviewers) is ready |

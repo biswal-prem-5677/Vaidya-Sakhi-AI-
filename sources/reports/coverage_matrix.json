@@ -15,7 +15,8 @@
       "partially_verified": 18
     },
     "gastrointestinal": {
-      "partially_verified": 6
+      "verified": 10,
+      "partially_verified": 1
     },
     "neurological": {},
     "dermatology": {},

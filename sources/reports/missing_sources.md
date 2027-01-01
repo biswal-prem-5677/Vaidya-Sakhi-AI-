@@ -19,3 +19,6 @@ Added (excerpts only, partially verified): WHO heart attack and cardiovascular f
 
 ## Update 2026-12-26 (later)
 The WHO tuberculosis fact sheet (12 Nov 2026) was opened in full and is now `verified`; 4 evidence records were added and 5 upgraded. Remaining `partially_verified` sources that should be opened in full next: WHO hypertension, diarrhoeal disease, malaria, heart attack and cardiovascular pages; the NCVBDC dengue guideline against its canonical copy.
+
+## Update 2026-12-31
+The WHO diarrhoeal disease fact sheet (7 Mar 2024) was opened in full and is now `verified`: 5 records upgraded (zinc course length and effect sizes deliberately not extracted), 5 added (definition, risk groups and types, full prevention list, intravenous fluids for severe dehydration, causes). Still `partially_verified` and worth opening in full next: WHO hypertension, malaria, heart attack and cardiovascular pages; the WHO TB topic page and diarrhoea topic page; the NCVBDC dengue guideline against its canonical copy.
