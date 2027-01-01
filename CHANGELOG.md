@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.11.4] - 2026-12-31
+### Changed
+- WHO diarrhoeal disease fact sheet (7 Mar 2024) opened in full and verified; 5 records upgraded, 5 added (definition, risk groups and types, prevention list, intravenous fluids for severe dehydration, causes); zinc regimen figures deliberately excluded. Totals: 19 sources (6 verified), 67 evidence records.
+
 ## [0.11.3] - 2026-12-26
 ### Changed
 - WHO tuberculosis fact sheet (12 Nov 2026) opened in full and verified; 5 evidence records upgraded to high extraction confidence, the medicine record now says stopping early is dangerous (resistance) without giving a schedule, and 4 facts added (prevention steps, BCG vaccine, rapid diagnostic tests, extrapulmonary TB and symptom-free spread). Totals: 19 sources (5 verified), 62 evidence records.
