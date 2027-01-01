@@ -6,7 +6,7 @@ Honest and short. Progress against production gates: `python tools/readiness_rep
 - [x] Governed repository: schemas, validators, CI, branch protection, secret scanning, decision records
 - [x] Runtime: deterministic emergency and crisis layer, output filter, staging/production gating, stateless server, embeddable widget
 - [x] Tests: Python, widget simulation, real browsers (Chromium, Firefox, Safari engine, phone sizes), accessibility scan, container smoke test
-- [x] Evidence base v1: 19 sources, 58 records (dengue, malaria, diabetes, hypertension, TB, diarrhoea, heart attack and stroke, Tele-MANAS, 112), no doses
+- [x] Evidence base v1: 19 sources, 62 records (dengue, malaria, diabetes, hypertension, TB, diarrhoea, heart attack and stroke, Tele-MANAS, 112), no doses
 - [x] Draft pilot dataset (42 records) and one-file clinician review packet with an apply tool
 - [x] Live-model evaluation tool and 15-case safety suite
 

@@ -11,8 +11,8 @@
     },
     "respiratory": {},
     "infectious_disease": {
-      "verified": 8,
-      "partially_verified": 23
+      "verified": 17,
+      "partially_verified": 18
     },
     "gastrointestinal": {
       "partially_verified": 6
