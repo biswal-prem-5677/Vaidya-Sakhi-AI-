@@ -16,3 +16,6 @@ Added: WHO diabetes fact sheet (opened in full, Nov 2026); WHO hypertension, tub
 
 ## Update 2026-12-26
 Added (excerpts only, partially verified): WHO heart attack and cardiovascular fact sheets, WHO EMRO cardiovascular topic, WHO malaria fact sheet and Q&A, and a US state health department page for stroke and heart-attack warning signs (not Indian; its emergency number must not be used). Still missing: Indian sources for heart attack and stroke first response; NCVBDC malaria guidance; acute diabetes emergencies; anaemia; asthma and COPD; maternal and child health; immunization; skin, eye and ENT basics.
+
+## Update 2026-12-26 (later)
+The WHO tuberculosis fact sheet (12 Nov 2026) was opened in full and is now `verified`; 4 evidence records were added and 5 upgraded. Remaining `partially_verified` sources that should be opened in full next: WHO hypertension, diarrhoeal disease, malaria, heart attack and cardiovascular pages; the NCVBDC dengue guideline against its canonical copy.

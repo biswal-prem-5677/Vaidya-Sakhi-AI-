@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.11.3] - 2026-12-26
+### Changed
+- WHO tuberculosis fact sheet (12 Nov 2026) opened in full and verified; 5 evidence records upgraded to high extraction confidence, the medicine record now says stopping early is dangerous (resistance) without giving a schedule, and 4 facts added (prevention steps, BCG vaccine, rapid diagnostic tests, extrapulmonary TB and symptom-free spread). Totals: 19 sources (5 verified), 62 evidence records.
+
 ## [0.11.2] - 2026-12-26
 ### Added
 - `docs/drafts/ODIA_DRAFTS.md`: unreviewed Odia drafts of the fixed messages and detector phrases for a native speaker to correct. Not wired into the product.
