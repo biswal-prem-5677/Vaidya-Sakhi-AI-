@@ -25,7 +25,7 @@ Runs as a non-root user with a health check on `/healthz`. Put it behind a TLS-t
 | `VSAI_LLM` | `anthropic` (default) or `demo` (stand-in model, **refused outside staging**) |
 | `VSAI_MODE` | `staging` (default) or `production` |
 | `VSAI_ALLOWED_ORIGINS` | comma-separated origins allowed to call the API (closed if empty) |
-| `VSAI_TRIAGE` | `on` (default) or `off`. Model-based emergency/crisis check before the main answer. Costs one extra short model call per message |
+| `VSAI_TRIAGE` | `on` (default) or `off`. Model-based emergency/crisis check before the main answer. Costs one extra short model call per message; **production requires `on`** |
 | `VSAI_TRIAGE_MODEL` | optional smaller, faster model id for that check (defaults to `VSAI_MODEL`) |
 | `VSAI_RATE_PER_MIN` | model-answered requests per minute per client IP (default 20) |
 | `VSAI_RATE_FAST_PER_MIN` | emergency/crisis messages (answered without the model) per minute per IP (default 300). These are never blocked by the model limit, because many users can share one IP |
@@ -36,13 +36,13 @@ With `VSAI_MODE=staging` the server also serves `/doctor` (the clinician test co
 ## Going to production mode
 Production requires a signed-off record. The server refuses to start without it.
 1. Clinicians and a safety reviewer review: `prompts/assistant_system_prompt.md`, `docs/SAFETY_POLICY.md`, `vsai/canned.py`, `vsai/redflags.py`, `vsai/patterns.py`, and the evaluation cases. Run the full evaluation against the exact model (`docs/SAFETY_EVALUATION_FRAMEWORK.md`): any hard failure blocks release.
-2. `cp approvals/launch_approval.template.json approvals/launch_approval.json`, then fill every field. Get hashes with `python tools/approval_hashes.py`.
+2. `cp approvals/launch_approval.template.json approvals/launch_approval.json`, then fill every field. Record the exact `VSAI_LLM`, `VSAI_MODEL`, `VSAI_TRIAGE` and effective `VSAI_TRIAGE_MODEL` values in `model_config`; the review packet captures these settings. Get the exact `model_config` and file hashes with `python tools/approval_hashes.py`. Text-file hashes normalize LF/CRLF line endings so approvals remain consistent between Windows review machines and Linux deployments.
 3. Merge it by pull request so the approval is attributable in git history.
-4. Set `VSAI_MODE=production`. Changing any covered file later makes the server refuse to start until re-approved (this is intended).
+4. Set `VSAI_MODE=production`. Changing any covered file or any signed model/provider/triage setting later makes the server refuse to start until re-approved (this is intended).
 Add `.github/CODEOWNERS` entries for a named clinical reviewer on these paths.
 
 ## Model and prompt change control
-Changing the model, the prompt, the detector, the canned text or the filter patterns is a safety change. Required: PR, passing CI, re-run of the full evaluation against the real model, reviewer sign-off, new approval hashes. Never hot-edit production.
+Changing the provider, primary model, triage enablement or triage model, prompt, detector, canned text or filter patterns is a safety change. Required: PR, passing CI, re-run of the full evaluation against the exact runtime configuration, reviewer sign-off and a new launch approval. Never hot-edit production.
 
 ## Monitoring (privacy-safe)
 Logs carry `outcome`, `language`, `mode`, `latency_ms` only. Alert on: spikes in `unavailable` (model outage), `filtered` (model drift or attack), and `emergency` / `self_harm` rates changing sharply. Do not add content logging; if you must sample conversations for quality review, do it only with explicit consent, a retention limit and a lawyer's sign-off.

@@ -1,8 +1,8 @@
 """Runtime modes.
 
 staging     (default) : everything works, every response is labelled as a test version, unreviewed evidence allowed.
-production            : refuses to start unless approvals/launch_approval.json is complete AND the SHA-256 of every
-                        safety-critical file still matches the hashes the reviewers signed off on.
+production            : refuses to start unless approvals/launch_approval.json is complete, every safety-critical
+                        file hash matches, and the provider/model/triage configuration is unchanged.
 
 This is a PROCEDURAL control: a person with write access could forge the file. Protect approvals/ with CODEOWNERS
 and branch protection (docs/DEPLOYMENT.md). It stops accidents (editing the prompt after sign-off, deploying
@@ -40,14 +40,31 @@ class Mode:
 
 
 def sha256_of(rel: str) -> str:
-    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+    # Normalize text line endings so approvals created on Windows match Linux deployments.
+    content = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(content).hexdigest()
 
 
 def current_hashes() -> dict:
     return {p: sha256_of(p) for p in REQUIRED_ARTIFACTS}
 
 
-def approval_problems(path: pathlib.Path = APPROVAL_PATH) -> list:
+def runtime_model_config(env=None) -> dict:
+    """Return the runtime model settings that a production approval must bind."""
+    env = os.environ if env is None else env
+    model_id = str(env.get("VSAI_MODEL", "")).strip()
+    provider = str(env.get("VSAI_LLM", "anthropic")).strip().lower() or "anthropic"
+    triage_enabled = str(env.get("VSAI_TRIAGE", "on")).strip().lower() != "off"
+    triage_model_id = (str(env.get("VSAI_TRIAGE_MODEL", "")).strip() or model_id) if triage_enabled else None
+    return {
+        "provider": provider,
+        "model_id": model_id,
+        "triage_enabled": triage_enabled,
+        "triage_model_id": triage_model_id,
+    }
+
+
+def approval_problems(path: pathlib.Path = APPROVAL_PATH, env=None) -> list:
     if not path.exists():
         return [f"{path.name} not found"]
     try:
@@ -78,6 +95,20 @@ def approval_problems(path: pathlib.Path = APPROVAL_PATH) -> list:
             problems.append(f"artifact not covered by approval: {rel}")
         elif signed[rel] != sha256_of(rel):
             problems.append(f"artifact changed after approval: {rel}")
+
+    env = os.environ if env is None else env
+    current_config = runtime_model_config(env)
+    approved_config = a.get("model_config")
+    if not current_config["model_id"]:
+        problems.append("VSAI_MODEL is not set")
+    if current_config["provider"] != "anthropic":
+        problems.append("production requires VSAI_LLM=anthropic")
+    if not current_config["triage_enabled"]:
+        problems.append("production requires VSAI_TRIAGE=on")
+    if not isinstance(approved_config, dict):
+        problems.append("model configuration not covered by approval")
+    elif approved_config != current_config:
+        problems.append("model configuration changed after approval")
     return problems
 
 
@@ -88,7 +119,7 @@ def load_mode(env=None, approval_path: pathlib.Path = APPROVAL_PATH) -> Mode:
         return Mode("staging", True,
                     "Test version. Not for real patients. In an emergency call 112.")
     if name == "production":
-        problems = approval_problems(approval_path)
+        problems = approval_problems(approval_path, env)
         if problems:
             raise StartupRefused("production mode refused: " + "; ".join(problems))
         return Mode("production", False, None)

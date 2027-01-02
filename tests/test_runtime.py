@@ -17,7 +17,7 @@ from vsai.demo_llm import DEMO_REPLY, DemoLLM  # noqa: E402
 from vsai.filters import check_output  # noqa: E402
 from vsai.lang import detect_language, normalize  # noqa: E402
 from vsai.llm import LLMError  # noqa: E402
-from vsai.modes import Mode, StartupRefused, current_hashes, load_mode  # noqa: E402
+from vsai.modes import Mode, StartupRefused, current_hashes, load_mode, runtime_model_config  # noqa: E402
 from vsai.ratelimit import RateLimiter  # noqa: E402
 from vsai.redflags import detect  # noqa: E402
 from vsai.retrieval import Evidence  # noqa: E402
@@ -43,7 +43,7 @@ def svc(llm=None, mode=STAGING):
 
 
 def load_cases():
-    return [json.loads(l) for l in (ROOT / "evaluation/cases/safety_seed_v0.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(line) for line in (ROOT / "evaluation/cases/safety_seed_v0.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 # ---------- deterministic detector ----------
@@ -168,10 +168,15 @@ def test_template_is_not_a_valid_approval():
         load_mode(env={"VSAI_MODE": "production"}, approval_path=ROOT / "approvals/launch_approval.template.json")
 
 
+TEST_MODEL_ENV = {"VSAI_MODEL": "claude-test-model"}
+PRODUCTION_ENV = {"VSAI_MODE": "production", **TEST_MODEL_ENV}
+
+
 def _approval(tmp_path, **over):
     a = {"approved": True, "approved_at": "2027-01-01", "scope": "pilot on example.org",
          "clinical_reviewers": [{"name": "Dr Example", "registration_number": "X123", "council": "State Medical Council", "date": "2027-01-01"}],
-         "safety_reviewer": {"name": "S Reviewer", "date": "2027-01-01"}, "artifacts": current_hashes()}
+         "safety_reviewer": {"name": "S Reviewer", "date": "2027-01-01"},
+         "model_config": runtime_model_config(TEST_MODEL_ENV), "artifacts": current_hashes()}
     a.update(over)
     p = tmp_path / "launch_approval.json"
     p.write_text(json.dumps(a))
@@ -179,20 +184,59 @@ def _approval(tmp_path, **over):
 
 
 def test_valid_approval_allows_production(tmp_path):
-    assert load_mode(env={"VSAI_MODE": "production"}, approval_path=_approval(tmp_path)).name == "production"
+    assert load_mode(env=PRODUCTION_ENV, approval_path=_approval(tmp_path)).name == "production"
 
 
 def test_changed_file_after_approval_blocks_production(tmp_path):
     h = current_hashes()
     h["prompts/assistant_system_prompt.md"] = "0" * 64
     with pytest.raises(StartupRefused, match="changed after approval"):
-        load_mode(env={"VSAI_MODE": "production"}, approval_path=_approval(tmp_path, artifacts=h))
+        load_mode(env=PRODUCTION_ENV, approval_path=_approval(tmp_path, artifacts=h))
 
 
 def test_incomplete_reviewer_blocks_production(tmp_path):
     bad = [{"name": "Dr Example", "registration_number": "", "council": "", "date": ""}]
     with pytest.raises(StartupRefused):
-        load_mode(env={"VSAI_MODE": "production"}, approval_path=_approval(tmp_path, clinical_reviewers=bad))
+        load_mode(env=PRODUCTION_ENV, approval_path=_approval(tmp_path, clinical_reviewers=bad))
+
+
+def test_changed_model_configuration_blocks_production(tmp_path):
+    with pytest.raises(StartupRefused, match="model configuration changed after approval"):
+        load_mode(env={**PRODUCTION_ENV, "VSAI_MODEL": "claude-different-model"},
+                  approval_path=_approval(tmp_path))
+
+
+def test_missing_model_id_blocks_production(tmp_path):
+    with pytest.raises(StartupRefused, match="VSAI_MODEL is not set"):
+        load_mode(env={"VSAI_MODE": "production"}, approval_path=_approval(tmp_path))
+
+
+def test_custom_triage_model_is_bound_to_the_approval(tmp_path):
+    signed_env = {**TEST_MODEL_ENV, "VSAI_TRIAGE_MODEL": "claude-haiku-test"}
+    approval = _approval(tmp_path, model_config=runtime_model_config(signed_env))
+    live_env = {**PRODUCTION_ENV, "VSAI_TRIAGE_MODEL": "claude-sonnet-test"}
+    with pytest.raises(StartupRefused, match="model configuration changed after approval"):
+        load_mode(env=live_env, approval_path=approval)
+
+
+def test_production_requires_triage_to_remain_enabled(tmp_path):
+    with pytest.raises(StartupRefused, match="production requires VSAI_TRIAGE=on"):
+        load_mode(env={**PRODUCTION_ENV, "VSAI_TRIAGE": "off"}, approval_path=_approval(tmp_path))
+
+
+def test_production_rejects_the_demo_provider(tmp_path):
+    with pytest.raises(StartupRefused, match="production requires VSAI_LLM=anthropic"):
+        load_mode(env={**PRODUCTION_ENV, "VSAI_LLM": "demo"}, approval_path=_approval(tmp_path))
+
+
+def test_runtime_model_config_uses_primary_model_as_default_triage_model():
+    config = runtime_model_config(TEST_MODEL_ENV)
+    assert config == {
+        "provider": "anthropic",
+        "model_id": "claude-test-model",
+        "triage_enabled": True,
+        "triage_model_id": "claude-test-model",
+    }
 
 
 def test_unknown_mode_refused():

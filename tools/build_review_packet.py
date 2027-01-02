@@ -3,11 +3,10 @@
 can open in any browser, read, tick, and save as a small JSON file with one button. No server, no internet needed.
 
 The saved file is applied by: python tools/apply_review.py REVIEW.json
-The packet records SHA-256 hashes of everything under review; apply_review refuses a response if any file changed
-after the packet was generated (so a sign-off always refers to exactly what was read).
+The packet records SHA-256 hashes of everything under review (with normalized line endings for cross-platform stability);
+apply_review refuses a response if any file changed after the packet was generated (so a sign-off always refers to exactly what was read).
 """
 import datetime
-import hashlib
 import html
 import json
 import pathlib
@@ -16,20 +15,20 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from vsai import canned  # noqa: E402
-from vsai.modes import REQUIRED_ARTIFACTS  # noqa: E402
+from vsai.modes import REQUIRED_ARTIFACTS, runtime_model_config, sha256_of  # noqa: E402
 
-PACKET_VERSION = "1.0"
+PACKET_VERSION = "1.1"
 HASHED = REQUIRED_ARTIFACTS + ["data/batches/pilot_v0_1.jsonl", "sources/evidence.jsonl", "sources/source_registry.jsonl",
                                "risk/hazard_log.json", "tests/redflag_examples.json"]
 E = html.escape
 
 
 def sha(rel):
-    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+    return sha256_of(rel)
 
 
 def rows(rel):
-    return [json.loads(l) for l in (ROOT / rel).read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(line) for line in (ROOT / rel).read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def radios(key, options, labels=None):
@@ -51,6 +50,7 @@ def build():
     hazards = json.loads((ROOT / "risk/hazard_log.json").read_text(encoding="utf-8"))["hazards"]
     ex = json.loads((ROOT / "tests/redflag_examples.json").read_text(encoding="utf-8"))
     hashes = {p: sha(p) for p in HASHED}
+    model_config = runtime_model_config()
     P = []
     a = P.append
     a(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -126,7 +126,8 @@ button.big{{font-size:1.1rem;padding:12px 22px;background:#0b5cad;color:#fff;bor
         a(f"<tr><td><b>{E(h['id'])}</b> {E(h['title'])}<br>{E(h['hazardous_situation'])}</td><td>{E(h['proposed_severity'])}</td><td>{radios(k, ['agree', 'higher', 'lower'], ['Agree', 'More severe', 'Less severe'])}{comment(k, '')}</td></tr>")
     a("</table>" + f"<div class='box'>Risks we missed:{comment('hazard.missing', 'Anything else that could go wrong')}</div>")
     # 8 sign-off
-    a("""<h2>8. Your details and sign-off</h2><div class="box">
+    a(f"<h2>8. Model configuration under review</h2><p>The following runtime settings must match the deployed service. They are included in the downloaded review and launch approval; production refuses to start if any value changes.</p><pre>{E(json.dumps(model_config, indent=2))}</pre>")
+    a("""<h2>9. Your details and sign-off</h2><div class="box">
 <p>Overall decision about using this assistant on medical websites as a <b>general health information tool</b> (not diagnosis or treatment):</p>
 <label class="r"><input type="radio" name="overall" data-overall value="approve"> Approve as reviewed</label>
 <label class="r"><input type="radio" name="overall" data-overall value="approve_with_changes"> Approve only after my changes</label>
@@ -139,11 +140,14 @@ button.big{{font-size:1.1rem;padding:12px 22px;background:#0b5cad;color:#fff;bor
 <p>Name<input type="text" data-reviewer="safety.name"></p><p>Date<input type="date" data-reviewer="safety.date"></p>
 <h3>Native-language reviewer(s)</h3><p>Name and languages checked (for example: Asha Rao, Hindi and Hinglish)<input type="text" data-reviewer="language.names"></p><p>Date<input type="date" data-reviewer="language.date"></p>
 <p><button class="big" id="dl" type="button">Download my review</button> <label class="r" style="margin-left:12px">Load saved review: <input type="file" id="load" accept="application/json,.json"></label> <span id="msg" role="status"></span></p><p class="small">Download works for a partial review too: it saves what you have answered so far.</p></div>""")
-    a(f"<script>var HASHES={json.dumps(hashes)};var PACKET_VERSION={json.dumps(PACKET_VERSION)};" + r"""
+    a(f"<script>var HASHES={json.dumps(hashes)};var MODEL_CONFIG={json.dumps(model_config)};var PACKET_VERSION={json.dumps(PACKET_VERSION)};" + r"""
 document.getElementById('load').addEventListener('change',function(ev){
  var f=ev.target.files[0];if(!f)return;var r=new FileReader();
  r.onload=function(){try{var d=JSON.parse(r.result);var n=0;
-  if(JSON.stringify(d.hashes)!==JSON.stringify(HASHES)){document.getElementById('msg').textContent='Warning: this saved file was made from an older version of the packet; please re-check the items.';}
+  if(JSON.stringify(d.hashes)!==JSON.stringify(HASHES) || JSON.stringify(d.model_config)!==JSON.stringify(MODEL_CONFIG)){
+   document.getElementById('msg').textContent='This saved review was made for a different packet or model configuration. It was not loaded; please start a fresh review.';
+   return;
+  }
   Object.keys(d.decisions||{}).forEach(function(k){var e=document.querySelector('input[type=radio][data-key="'+k+'"][value="'+d.decisions[k]+'"]');if(e){e.checked=true;n++;}});
   Object.keys(d.comments||{}).forEach(function(k){var e=document.querySelector('textarea[data-comment="'+k+'"]');if(e)e.value=d.comments[k];});
   Object.keys(d.reviewer||{}).forEach(function(k){var e=document.querySelector('input[data-reviewer="'+k+'"]');if(e)e.value=d.reviewer[k];});
@@ -153,7 +157,7 @@ document.getElementById('load').addEventListener('change',function(ev){
  r.readAsText(f);
 });
 document.getElementById('dl').addEventListener('click',function(){
- var d={packet_version:PACKET_VERSION,hashes:HASHES,saved_at:new Date().toISOString(),decisions:{},comments:{},reviewer:{}};
+ var d={packet_version:PACKET_VERSION,hashes:HASHES,model_config:MODEL_CONFIG,saved_at:new Date().toISOString(),decisions:{},comments:{},reviewer:{}};
  document.querySelectorAll('input[type=radio][data-key]:checked').forEach(function(e){d.decisions[e.dataset.key]=e.value;});
  document.querySelectorAll('textarea[data-comment]').forEach(function(e){if(e.value.trim())d.comments[e.dataset.comment]=e.value.trim();});
  document.querySelectorAll('input[data-reviewer]').forEach(function(e){d.reviewer[e.dataset.reviewer]=e.value.trim();});
