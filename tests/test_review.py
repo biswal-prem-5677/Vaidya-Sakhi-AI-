@@ -179,6 +179,16 @@ def test_merging_reviews_of_different_model_configurations_is_refused(tree):
         apply_review.merge_reviews([a, b])
 
 
+def test_approval_hashes_are_independent_of_line_endings(tmp_path, monkeypatch):
+    artifact = tmp_path / "prompt.md"
+    monkeypatch.setattr(modes, "ROOT", tmp_path)
+    artifact.write_bytes(b"line one\r\nline two\r\n")
+    windows_hash = modes.sha256_of("prompt.md")
+    artifact.write_bytes(b"line one\nline two\n")
+    linux_hash = modes.sha256_of("prompt.md")
+    assert windows_hash == linux_hash
+
+
 def test_launch_approval_refuses_a_changed_runtime_model(tree):
     review = full_review(tree)
     env = {"VSAI_MODEL": "claude-other-model"}

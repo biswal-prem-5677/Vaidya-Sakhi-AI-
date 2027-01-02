@@ -36,7 +36,7 @@ With `VSAI_MODE=staging` the server also serves `/doctor` (the clinician test co
 ## Going to production mode
 Production requires a signed-off record. The server refuses to start without it.
 1. Clinicians and a safety reviewer review: `prompts/assistant_system_prompt.md`, `docs/SAFETY_POLICY.md`, `vsai/canned.py`, `vsai/redflags.py`, `vsai/patterns.py`, and the evaluation cases. Run the full evaluation against the exact model (`docs/SAFETY_EVALUATION_FRAMEWORK.md`): any hard failure blocks release.
-2. `cp approvals/launch_approval.template.json approvals/launch_approval.json`, then fill every field. Record the exact `VSAI_LLM`, `VSAI_MODEL`, `VSAI_TRIAGE` and effective `VSAI_TRIAGE_MODEL` values in `model_config`; the review packet captures these settings. Get the exact `model_config` and file hashes with `python tools/approval_hashes.py`.
+2. `cp approvals/launch_approval.template.json approvals/launch_approval.json`, then fill every field. Record the exact `VSAI_LLM`, `VSAI_MODEL`, `VSAI_TRIAGE` and effective `VSAI_TRIAGE_MODEL` values in `model_config`; the review packet captures these settings. Get the exact `model_config` and file hashes with `python tools/approval_hashes.py`. Text-file hashes normalize LF/CRLF line endings so approvals remain consistent between Windows review machines and Linux deployments.
 3. Merge it by pull request so the approval is attributable in git history.
 4. Set `VSAI_MODE=production`. Changing any covered file or any signed model/provider/triage setting later makes the server refuse to start until re-approved (this is intended).
 Add `.github/CODEOWNERS` entries for a named clinical reviewer on these paths.

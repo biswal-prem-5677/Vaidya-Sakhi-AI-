@@ -3,11 +3,10 @@
 can open in any browser, read, tick, and save as a small JSON file with one button. No server, no internet needed.
 
 The saved file is applied by: python tools/apply_review.py REVIEW.json
-The packet records SHA-256 hashes of everything under review; apply_review refuses a response if any file changed
-after the packet was generated (so a sign-off always refers to exactly what was read).
+The packet records SHA-256 hashes of everything under review (with normalized line endings for cross-platform stability);
+apply_review refuses a response if any file changed after the packet was generated (so a sign-off always refers to exactly what was read).
 """
 import datetime
-import hashlib
 import html
 import json
 import pathlib
@@ -16,7 +15,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from vsai import canned  # noqa: E402
-from vsai.modes import REQUIRED_ARTIFACTS, runtime_model_config  # noqa: E402
+from vsai.modes import REQUIRED_ARTIFACTS, runtime_model_config, sha256_of  # noqa: E402
 
 PACKET_VERSION = "1.1"
 HASHED = REQUIRED_ARTIFACTS + ["data/batches/pilot_v0_1.jsonl", "sources/evidence.jsonl", "sources/source_registry.jsonl",
@@ -25,7 +24,7 @@ E = html.escape
 
 
 def sha(rel):
-    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+    return sha256_of(rel)
 
 
 def rows(rel):

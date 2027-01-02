@@ -40,7 +40,9 @@ class Mode:
 
 
 def sha256_of(rel: str) -> str:
-    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+    # Normalize text line endings so approvals created on Windows match Linux deployments.
+    content = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(content).hexdigest()
 
 
 def current_hashes() -> dict:

@@ -43,7 +43,8 @@ def _write(p, rows):
 
 
 def _sha(root, rel):
-    return hashlib.sha256((root / rel).read_bytes()).hexdigest()
+    content = (root / rel).read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(content).hexdigest()
 
 
 RANK = {"approve": 1, "ok": 1, "accurate": 1, "agree": 1, "change": 2, "higher": 2, "lower": 2, "reject": 3, "inaccurate": 3}
