@@ -7,6 +7,7 @@
 What it does
   * refuses if any reviewed file changed since the packet was generated (hash check)
   * refuses to mark anything approved unless the clinician's name, registration number, council and date are present
+  * binds launch approval to the exact provider, primary model and safety-triage model configuration in the packet
   * updates review statuses and reviewer lists on the pilot records and evidence records
   * never sets approved_for_training; sets approved_for_evaluation only with --approve-for-evaluation and only for
     records whose three reviews are approved, whose evidence is approved and whose sources are fully verified
@@ -23,7 +24,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from vsai import canned  # noqa: E402
-from vsai.modes import REQUIRED_ARTIFACTS  # noqa: E402
+from vsai.modes import REQUIRED_ARTIFACTS, runtime_model_config  # noqa: E402
 
 STATUS = {"approve": "approved", "ok": "approved", "accurate": "approved", "change": "in_review", "reject": "rejected",
           "inaccurate": "rejected"}
@@ -34,7 +35,7 @@ class ReviewRefused(Exception):
 
 
 def _rows(p):
-    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def _write(p, rows):
@@ -58,7 +59,11 @@ def merge_reviews(reviews):
     for r in reviews[1:]:
         if r.get("hashes") != base.get("hashes"):
             raise ReviewRefused("these review files were made from different versions of the packet and cannot be merged")
-    merged = {"packet_version": base.get("packet_version"), "hashes": base.get("hashes"), "decisions": {}, "comments": {}, "reviewer": {}, "overall": None, "extra_clinicians": []}
+        if r.get("model_config") != base.get("model_config"):
+            raise ReviewRefused("these review files were made for different model configurations and cannot be merged")
+    merged = {"packet_version": base.get("packet_version"), "hashes": base.get("hashes"),
+              "model_config": base.get("model_config"), "decisions": {}, "comments": {}, "reviewer": {},
+              "overall": None, "extra_clinicians": []}
     for r in reviews:
         who = (r.get("reviewer") or {}).get("clinician.name") or "reviewer"
         for k, v in (r.get("decisions") or {}).items():
@@ -88,7 +93,7 @@ def _clinician_complete(rv):
     return all(str(rv.get(f"clinician.{k}", "")).strip() for k in ("name", "registration_number", "council", "date"))
 
 
-def apply(review, root=ROOT, dry_run=False, write_approval=False, approve_for_evaluation=False):
+def apply(review, root=ROOT, dry_run=False, write_approval=False, approve_for_evaluation=False, env=None):
     for k in ("packet_version", "hashes", "decisions", "reviewer"):
         if k not in review:
             raise ReviewRefused(f"review file is missing '{k}'")
@@ -157,6 +162,18 @@ def apply(review, root=ROOT, dry_run=False, write_approval=False, approve_for_ev
         blockers.append("safety reviewer name and date missing")
     if not str(rv.get("scope", "")).strip():
         blockers.append("scope missing")
+    current_config = runtime_model_config(env)
+    reviewed_config = review.get("model_config")
+    if not isinstance(reviewed_config, dict):
+        blockers.append("model configuration missing from review packet")
+    elif reviewed_config != current_config:
+        blockers.append("runtime model configuration differs from the reviewed configuration")
+    if not current_config["model_id"]:
+        blockers.append("VSAI_MODEL is not set")
+    if current_config["provider"] != "anthropic":
+        blockers.append("production requires VSAI_LLM=anthropic")
+    if not current_config["triage_enabled"]:
+        blockers.append("production requires VSAI_TRIAGE=on")
     approval = None
     if write_approval:
         if blockers:
@@ -165,6 +182,7 @@ def apply(review, root=ROOT, dry_run=False, write_approval=False, approve_for_ev
                     "clinical_reviewers": [{"name": rv["clinician.name"], "registration_number": rv["clinician.registration_number"],
                                             "council": rv["clinician.council"], "date": rv["clinician.date"]}] + list(review.get("extra_clinicians", [])),
                     "safety_reviewer": {"name": rv["safety.name"], "date": rv["safety.date"]},
+                    "model_config": current_config,
                     "artifacts": {p: _sha(root, p) for p in REQUIRED_ARTIFACTS}}
 
     summary = {

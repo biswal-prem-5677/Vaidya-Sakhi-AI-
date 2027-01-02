@@ -1,4 +1,3 @@
-import copy
 import json
 import pathlib
 import re
@@ -39,18 +38,22 @@ def full_review(tree, answer=True):
     good = {"approve", "ok", "accurate", "agree"}
     dec = {k: next(v for v in vals if v in good) for k, vals in keys.items()}
     hashes = {p: apply_review._sha(tree, p) for p in build_review_packet.HASHED}
-    return {"packet_version": "1.0", "hashes": hashes, "decisions": dec, "comments": {}, "overall": "approve",
+    return {"packet_version": build_review_packet.PACKET_VERSION, "hashes": hashes,
+            "model_config": modes.runtime_model_config({"VSAI_MODEL": "claude-test-model"}),
+            "decisions": dec, "comments": {}, "overall": "approve",
             "reviewer": {"scope": "pilot on example.org", "clinician.name": "Dr Example", "clinician.registration_number": "X123",
                          "clinician.council": "State Medical Council", "clinician.date": "2027-02-01", "safety.name": "S Reviewer",
                          "safety.date": "2027-02-01", "language.names": "A Rao (Hindi, Hinglish)", "language.date": "2027-02-01"}}
 
 
-def test_packet_contains_every_scenario_evidence_and_hazard():
+def test_packet_contains_every_scenario_evidence_hazard_and_model_config():
     html = (ROOT / "docs/review/CLINICAL_REVIEW_PACKET.html").read_text(encoding="utf-8")
     for e in apply_review._rows(ROOT / "sources/evidence.jsonl"):
         assert f"evidence.{e['evidence_id']}" in html
     for r in apply_review._rows(ROOT / "data/batches/pilot_v0_1.jsonl"):
         assert f"pilot.{r['scenario_family_id']}.clinical" in html
+    assert "Model configuration under review" in html and "MODEL_CONFIG" in html
+    assert "model_config:MODEL_CONFIG" in html
     assert "Download my review" in html and "<script src" not in html and "http://" not in html.split("<script>")[1]
 
 
@@ -75,8 +78,9 @@ def test_full_approval_updates_statuses_and_stays_valid(tree):
 
 
 def test_launch_approval_written_and_accepted_by_production_mode(tree):
-    apply_review.apply(full_review(tree), tree, write_approval=True)
-    mode = modes.load_mode(env={"VSAI_MODE": "production"}, approval_path=tree / "approvals/launch_approval.json")
+    env = {"VSAI_MODE": "production", "VSAI_MODEL": "claude-test-model"}
+    apply_review.apply(full_review(tree), tree, write_approval=True, env=env)
+    mode = modes.load_mode(env=env, approval_path=tree / "approvals/launch_approval.json")
     assert mode.name == "production"
 
 
@@ -142,10 +146,12 @@ def test_two_clinicians_both_appear_in_the_launch_approval(tree):
     a = full_review(tree)
     b = full_review(tree)
     b["reviewer"].update({"clinician.name": "Dr Second", "clinician.registration_number": "Y456", "clinician.council": "Other Council", "clinician.date": "2027-02-02"})
-    apply_review.apply(apply_review.merge_reviews([a, b]), tree, write_approval=True)
+    env = {"VSAI_MODE": "production", "VSAI_MODEL": "claude-test-model"}
+    apply_review.apply(apply_review.merge_reviews([a, b]), tree, write_approval=True, env=env)
     ap = json.loads((tree / "approvals/launch_approval.json").read_text(encoding="utf-8"))
     assert [c["name"] for c in ap["clinical_reviewers"]] == ["Dr Example", "Dr Second"]
-    assert modes.load_mode(env={"VSAI_MODE": "production"}, approval_path=tree / "approvals/launch_approval.json").name == "production"
+    assert ap["model_config"] == modes.runtime_model_config(env)
+    assert modes.load_mode(env=env, approval_path=tree / "approvals/launch_approval.json").name == "production"
 
 
 def test_split_work_between_two_reviewers_merges_into_a_complete_review(tree):
@@ -155,7 +161,8 @@ def test_split_work_between_two_reviewers_merges_into_a_complete_review(tree):
     second["reviewer"] = {**full["reviewer"], "clinician.name": "Dr Evidence", "clinician.registration_number": "Z9", "clinician.council": "C", "clinician.date": "2027-03-01"}
     m = apply_review.merge_reviews([first, second])
     assert set(m["decisions"]) == set(full["decisions"])
-    assert apply_review.apply(m, tree, dry_run=True)["launch_blockers"] == []
+    env = {"VSAI_MODEL": "claude-test-model"}
+    assert apply_review.apply(m, tree, dry_run=True, env=env)["launch_blockers"] == []
 
 
 def test_merging_reviews_of_different_packets_is_refused(tree):
@@ -163,3 +170,25 @@ def test_merging_reviews_of_different_packets_is_refused(tree):
     b["hashes"] = {**b["hashes"], "prompts/assistant_system_prompt.md": "0" * 64}
     with pytest.raises(apply_review.ReviewRefused, match="different versions"):
         apply_review.merge_reviews([a, b])
+
+
+def test_merging_reviews_of_different_model_configurations_is_refused(tree):
+    a, b = full_review(tree), full_review(tree)
+    b["model_config"] = modes.runtime_model_config({"VSAI_MODEL": "claude-other-model"})
+    with pytest.raises(apply_review.ReviewRefused, match="different model configurations"):
+        apply_review.merge_reviews([a, b])
+
+
+def test_launch_approval_refuses_a_changed_runtime_model(tree):
+    review = full_review(tree)
+    env = {"VSAI_MODEL": "claude-other-model"}
+    with pytest.raises(apply_review.ReviewRefused, match="runtime model configuration differs"):
+        apply_review.apply(review, tree, write_approval=True, env=env)
+    assert not (tree / "approvals/launch_approval.json").exists()
+
+
+def test_launch_approval_refuses_an_unset_model_id(tree):
+    review = full_review(tree)
+    with pytest.raises(apply_review.ReviewRefused, match="VSAI_MODEL is not set"):
+        apply_review.apply(review, tree, write_approval=True, env={})
+    assert not (tree / "approvals/launch_approval.json").exists()

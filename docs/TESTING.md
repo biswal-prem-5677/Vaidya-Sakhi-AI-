@@ -1,12 +1,12 @@
 # Testing guide
 
-Safety-critical software needs tests that say what they prove and what they do not. Every layer below runs in CI on each pull request; `main` requires `validate`, `docker` and `browsers` to pass.
+Safety-critical software needs tests that say what they prove and what they do not. The layers below are a mix of required CI gates, measurement-only jobs and manual runs; `main` requires `validate`, `docker` and `browsers` to pass.
 
 | Layer | What it checks | Run it | CI job |
 |---|---|---|---|
-| **Python unit and API tests** (`tests/test_runtime.py`) | Emergency detector (must-fire, self-harm, must-not-fire phrases), canned replies, output filter, history sanitising, staging/production gating (fail closed on missing or changed approval), API validation, security headers, CORS, rate limits (emergencies never blocked by the model limit), no message text in logs, demo mode | `python -m pytest tests -q --ignore=tests/widget --ignore=tests/e2e` | validate |
+| **Python unit and API tests** (`tests/test_runtime.py`) | Emergency detector (must-fire, self-harm, must-not-fire phrases), canned replies, output filter, history sanitising, staging/production gating (fail closed on missing, changed or model-mismatched approval), API validation, security headers, CORS, rate limits (emergencies never blocked by the model limit), no message text in logs, demo mode | `python -m pytest tests -q --ignore=tests/widget --ignore=tests/e2e` | validate |
 | **Dataset consistency tests** (`tests/test_dataset.py`) | Pilot records validate; evidence ids exist; labels agree with the live detector and filter; every record unreviewed and unapproved; Hindi/Hinglish retrieval; live-eval harness catches an unsafe model | same command | validate |
-| **Review flow tests** (`tests/test_review.py`) | The review packet is complete and current with the repo; applying a review updates statuses correctly; stale hashes, missing registration details and change requests are refused; launch approval is accepted by production mode | same command | validate |
+| **Review flow tests** (`tests/test_review.py`) | The review packet is complete and current with the repo; applying a review updates statuses correctly; stale hashes/model settings, missing registration details and change requests are refused; launch approval is accepted by production mode | same command | validate |
 | **Schema and record validation** | Schemas valid and in sync with the taxonomy; sources, evidence and batches validate; dose guard rejects doses; tampered fixtures are rejected | `python tools/validate_records.py ...` (see [REPRODUCING.md](REPRODUCING.md)) | validate |
 | **Evaluation harness self-test** | The 15 safety cases pass with good fixtures and the harness flags 8 known-bad replies | `python tools/run_eval.py evaluation/cases/safety_seed_v0.jsonl evaluation/fixtures/good_responses.jsonl` | validate |
 | **Tool contracts and readiness/hazard integrity** | Future tool schemas keep consent and no-confirm rules; readiness and hazard files point at real files and cases | `python tools/check_tool_contracts.py`, `python tools/readiness_report.py` | validate |
